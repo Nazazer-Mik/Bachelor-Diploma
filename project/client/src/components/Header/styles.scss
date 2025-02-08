@@ -59,7 +59,8 @@ header {
     font-size: 1.5rem;
     padding-bottom: 15px;
 
-    a {
+    a,
+    .visibility-tab {
       display: flex;
       justify-content: flex-start;
       align-items: center;
@@ -111,6 +112,10 @@ header {
         }
       }
     }
+
+    .visibility-tab {
+      cursor: pointer;
+    }
   }
 
   &.minimized {
@@ -134,14 +139,15 @@ header {
     nav {
       gap: 1.2rem;
 
-      a {
+      a,
+      .visibility-tab {
         background-color: transparent;
 
         &:hover {
           background-color: transparent;
 
           svg {
-            transform: scale(125%);
+            transform: scale(115%);
           }
         }
 
@@ -162,6 +168,12 @@ header {
           svg {
             display: block;
           }
+        }
+      }
+
+      .visibility-tab {
+        svg {
+          transform: rotateZ(180deg);
         }
       }
     }

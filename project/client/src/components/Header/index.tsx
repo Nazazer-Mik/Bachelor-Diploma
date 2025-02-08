@@ -6,10 +6,10 @@ import { MdStickyNote2 } from "react-icons/md";
 import { FaUserGroup } from "react-icons/fa6";
 import { useState } from "react";
 import { IoIosHelpCircle } from "react-icons/io";
-import { TbHelpOctagonFilled } from "react-icons/tb";
+import { TbCircleArrowLeftFilled, TbHelpOctagonFilled } from "react-icons/tb";
 
 export default function Header() {
-  const [minimized, setMinimized] = useState(true);
+  const [minimized, setMinimized] = useState(false);
 
   return (
     <header className={`${minimized ? "minimized" : ""}`}>
@@ -49,6 +49,13 @@ export default function Header() {
           <RiArchive2Fill />
           <span>Archive</span>
         </Link>
+        <div
+          className="visibility-tab"
+          onClick={() => setMinimized(!minimized)}
+        >
+          <TbCircleArrowLeftFilled />
+          <span>Hide Bar</span>
+        </div>
         <Link to="/support">
           <TbHelpOctagonFilled />
           <span>
