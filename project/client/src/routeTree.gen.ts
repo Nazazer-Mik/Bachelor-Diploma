@@ -10,85 +10,202 @@
 
 // Import Routes
 
-import { Route as rootRoute } from './routes/__root'
-import { Route as AboutImport } from './routes/about'
-import { Route as IndexImport } from './routes/index'
+import { Route as rootRoute } from "./routes/__root";
+import { Route as UsersImport } from "./routes/users";
+import { Route as SupportImport } from "./routes/support";
+import { Route as ReportingImport } from "./routes/reporting";
+import { Route as ProjectsImport } from "./routes/projects";
+import { Route as GroupsImport } from "./routes/groups";
+import { Route as ArchiveImport } from "./routes/archive";
+import { Route as IndexImport } from "./routes/index";
 
 // Create/Update Routes
 
-const AboutRoute = AboutImport.update({
-  id: '/about',
-  path: '/about',
+const UsersRoute = UsersImport.update({
+  id: "/users",
+  path: "/users",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
+
+const SupportRoute = SupportImport.update({
+  id: "/support",
+  path: "/support",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const ReportingRoute = ReportingImport.update({
+  id: "/reporting",
+  path: "/reporting",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const ProjectsRoute = ProjectsImport.update({
+  id: "/projects",
+  path: "/projects",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const GroupsRoute = GroupsImport.update({
+  id: "/groups",
+  path: "/groups",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const ArchiveRoute = ArchiveImport.update({
+  id: "/archive",
+  path: "/archive",
+  getParentRoute: () => rootRoute,
+} as any);
 
 const IndexRoute = IndexImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRoute,
-} as any)
+} as any);
 
 // Populate the FileRoutesByPath interface
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexImport
-      parentRoute: typeof rootRoute
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutImport
-      parentRoute: typeof rootRoute
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/archive": {
+      id: "/archive";
+      path: "/archive";
+      fullPath: "/archive";
+      preLoaderRoute: typeof ArchiveImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/groups": {
+      id: "/groups";
+      path: "/groups";
+      fullPath: "/groups";
+      preLoaderRoute: typeof GroupsImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/projects": {
+      id: "/projects";
+      path: "/projects";
+      fullPath: "/projects";
+      preLoaderRoute: typeof ProjectsImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/reporting": {
+      id: "/reporting";
+      path: "/reporting";
+      fullPath: "/reporting";
+      preLoaderRoute: typeof ReportingImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/support": {
+      id: "/support";
+      path: "/support";
+      fullPath: "/support";
+      preLoaderRoute: typeof SupportImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/users": {
+      id: "/users";
+      path: "/users";
+      fullPath: "/users";
+      preLoaderRoute: typeof UsersImport;
+      parentRoute: typeof rootRoute;
+    };
   }
 }
 
 // Create and export the route tree
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  "/": typeof IndexRoute;
+  "/archive": typeof ArchiveRoute;
+  "/groups": typeof GroupsRoute;
+  "/projects": typeof ProjectsRoute;
+  "/reporting": typeof ReportingRoute;
+  "/support": typeof SupportRoute;
+  "/users": typeof UsersRoute;
 }
 
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  "/": typeof IndexRoute;
+  "/archive": typeof ArchiveRoute;
+  "/groups": typeof GroupsRoute;
+  "/projects": typeof ProjectsRoute;
+  "/reporting": typeof ReportingRoute;
+  "/support": typeof SupportRoute;
+  "/users": typeof UsersRoute;
 }
 
 export interface FileRoutesById {
-  __root__: typeof rootRoute
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  __root__: typeof rootRoute;
+  "/": typeof IndexRoute;
+  "/archive": typeof ArchiveRoute;
+  "/groups": typeof GroupsRoute;
+  "/projects": typeof ProjectsRoute;
+  "/reporting": typeof ReportingRoute;
+  "/support": typeof SupportRoute;
+  "/users": typeof UsersRoute;
 }
 
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
-  fileRoutesById: FileRoutesById
+  fileRoutesByFullPath: FileRoutesByFullPath;
+  fullPaths:
+    | "/"
+    | "/archive"
+    | "/groups"
+    | "/projects"
+    | "/reporting"
+    | "/support"
+    | "/users";
+  fileRoutesByTo: FileRoutesByTo;
+  to:
+    | "/"
+    | "/archive"
+    | "/groups"
+    | "/projects"
+    | "/reporting"
+    | "/support"
+    | "/users";
+  id:
+    | "__root__"
+    | "/"
+    | "/archive"
+    | "/groups"
+    | "/projects"
+    | "/reporting"
+    | "/support"
+    | "/users";
+  fileRoutesById: FileRoutesById;
 }
 
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  IndexRoute: typeof IndexRoute;
+  ArchiveRoute: typeof ArchiveRoute;
+  GroupsRoute: typeof GroupsRoute;
+  ProjectsRoute: typeof ProjectsRoute;
+  ReportingRoute: typeof ReportingRoute;
+  SupportRoute: typeof SupportRoute;
+  UsersRoute: typeof UsersRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-}
+  ArchiveRoute: ArchiveRoute,
+  GroupsRoute: GroupsRoute,
+  ProjectsRoute: ProjectsRoute,
+  ReportingRoute: ReportingRoute,
+  SupportRoute: SupportRoute,
+  UsersRoute: UsersRoute,
+};
 
 export const routeTree = rootRoute
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
 /* ROUTE_MANIFEST_START
 {
@@ -97,14 +214,34 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/about"
+        "/archive",
+        "/groups",
+        "/projects",
+        "/reporting",
+        "/support",
+        "/users"
       ]
     },
     "/": {
       "filePath": "index.tsx"
     },
-    "/about": {
-      "filePath": "about.tsx"
+    "/archive": {
+      "filePath": "archive.tsx"
+    },
+    "/groups": {
+      "filePath": "groups.tsx"
+    },
+    "/projects": {
+      "filePath": "projects.tsx"
+    },
+    "/reporting": {
+      "filePath": "reporting.tsx"
+    },
+    "/support": {
+      "filePath": "support.tsx"
+    },
+    "/users": {
+      "filePath": "users.tsx"
     }
   }
 }

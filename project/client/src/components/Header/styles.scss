@@ -1,8 +1,14 @@
 @use "../../styles/colors";
 
 header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
   background-color: colors.$light-cool;
-  box-shadow: 0 0 4px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 5px 4px rgba(0, 0, 0, 0.25);
+  // inset -1px -0.5px 2px 1px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
 
   .logo-section {
     display: flex;
@@ -15,7 +21,9 @@ header {
     padding-right: 25px;
 
     img {
-      max-width: 75px;
+      max-width: 85px;
+      border-radius: 100px;
+      pointer-events: none;
     }
 
     span {
@@ -23,6 +31,7 @@ header {
       color: colors.$text-heavy;
       font-weight: 800;
       font-size: 2.2rem;
+      pointer-events: none;
 
       em {
         font-style: normal;
@@ -32,10 +41,45 @@ header {
   }
 
   hr {
-    border-width: 2px;
+    border-width: 3px;
     border-bottom: 0px;
     border-radius: 20px;
     color: #bfc0c0;
     width: 90%;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-grow: 1;
+
+    font-family: "Jost", serif;
+    color: colors.$text-light;
+    font-size: 1.5rem;
+    padding-bottom: 15px;
+
+    a {
+      padding: 10px 25px;
+      transition: all 0.15s ease-out;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.15);
+      }
+
+      &:last-child {
+        cursor: default;
+        margin-top: auto;
+
+        &:hover {
+          background-color: inherit;
+        }
+
+        u {
+          cursor: pointer;
+        }
+      }
+    }
   }
 }
