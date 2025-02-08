@@ -2,15 +2,17 @@ import { Link } from "@tanstack/react-router";
 import { RiArchive2Fill, RiDashboardFill } from "react-icons/ri";
 import "./styles.scss";
 import { FaUser, FaVoteYea } from "react-icons/fa";
-import { HiUser, HiUserGroup } from "react-icons/hi";
-import { CgNotes } from "react-icons/cg";
-import { PiNoteFill, PiNotepadFill } from "react-icons/pi";
 import { MdStickyNote2 } from "react-icons/md";
 import { FaUserGroup } from "react-icons/fa6";
+import { useState } from "react";
+import { IoIosHelpCircle } from "react-icons/io";
+import { TbHelpOctagonFilled } from "react-icons/tb";
 
 export default function Header() {
+  const [minimized, setMinimized] = useState(true);
+
   return (
-    <header>
+    <header className={`${minimized ? "minimized" : ""}`}>
       <div className="logo-section">
         <img src="logo-main.jpg" alt="Logo image" />
         <span>
@@ -25,30 +27,33 @@ export default function Header() {
       <nav>
         <Link to="/">
           <RiDashboardFill />
-          Dashboard
+          <span>Dashboard</span>
         </Link>
         <Link to="/projects">
           <FaVoteYea />
-          Projects
+          <span>Projects</span>
         </Link>
         <Link to="/groups">
           <FaUserGroup />
-          Groups
+          <span>Groups</span>
         </Link>
         <Link to="/users">
           <FaUser />
-          Users
+          <span>Users</span>
         </Link>
         <Link to="/reporting">
           <MdStickyNote2 />
-          Reporting
+          <span>Reporting</span>
         </Link>
         <Link to="/archive">
           <RiArchive2Fill />
-          Archive
+          <span>Archive</span>
         </Link>
         <Link to="/support">
-          Need help? <u>Contact us!</u>
+          <TbHelpOctagonFilled />
+          <span>
+            Need help? <u>Contact us!</u>
+          </span>
         </Link>
       </nav>
     </header>
