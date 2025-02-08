@@ -5,5 +5,11 @@ export const Route = createFileRoute("/users")({
 });
 
 function RouteComponent() {
-  return <div>Hello "/users"!</div>;
+  return (
+    <div>
+      <button type="button" onClick={() => console.log("ok")}>
+        Whatever
+      </button>
+    </div>
+  );
 }
