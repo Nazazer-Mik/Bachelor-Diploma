@@ -68,7 +68,7 @@ header {
       position: relative;
 
       padding: 10px 25px;
-      transition: all 0.15s ease-out;
+      transition: background-color 0.15s ease-out;
 
       &:hover {
         background-color: rgba(0, 0, 0, 0.15);
@@ -161,7 +161,7 @@ header {
           border-radius: 50px;
           width: 2.2rem;
           height: 2.2rem;
-          transition: all 0.1s ease-out;
+          transition: transform 0.1s ease-out;
         }
 
         &:last-child {
@@ -169,6 +169,10 @@ header {
             display: block;
           }
         }
+      }
+
+      .visibility-tab:hover svg {
+        transform: rotateZ(180deg) scale(115%);
       }
 
       .visibility-tab {
