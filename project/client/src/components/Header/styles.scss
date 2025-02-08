@@ -61,6 +61,11 @@ header {
     padding-bottom: 15px;
 
     a {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 10px;
+
       padding: 10px 25px;
       transition: all 0.15s ease-out;
 
@@ -80,6 +85,10 @@ header {
           cursor: pointer;
         }
       }
+    }
+
+    svg {
+      //
     }
   }
 }
