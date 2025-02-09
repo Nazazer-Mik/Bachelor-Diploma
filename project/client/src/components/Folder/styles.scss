@@ -1,0 +1,40 @@
+@use "../../styles/colors";
+
+.folder {
+  .title-wrapper {
+    cursor: pointer;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 1.5rem;
+    width: fit-content;
+  }
+
+  svg {
+    transition: transform 0.2s ease-out;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  h4 {
+    font-family: "Montserrat", serif;
+    font-weight: 600;
+  }
+
+  .items-container {
+    overflow: hidden;
+    transition: height 0.2s ease-out;
+  }
+
+  &.folded {
+    svg {
+      transform: rotateZ(180deg);
+    }
+
+    .items-container {
+      height: 0;
+    }
+  }
+}

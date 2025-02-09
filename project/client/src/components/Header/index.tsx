@@ -5,7 +5,6 @@ import { FaUser, FaVoteYea } from "react-icons/fa";
 import { MdStickyNote2 } from "react-icons/md";
 import { FaUserGroup } from "react-icons/fa6";
 import { useState } from "react";
-import { IoIosHelpCircle } from "react-icons/io";
 import { TbCircleArrowLeftFilled, TbHelpOctagonFilled } from "react-icons/tb";
 
 export default function Header() {

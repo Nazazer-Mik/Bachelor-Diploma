@@ -1,0 +1,29 @@
+@use "../../styles/colors";
+
+.project-tile {
+  position: relative;
+  padding: 20px 30px;
+  margin-top: 4vh;
+  border-radius: 10px;
+  background-color: colors.$secondary-subtle;
+  font-size: 1.2rem;
+
+  p {
+    color: colors.$text-heavy;
+    font-family: "Noto Serif", serif;
+    font-weight: 700;
+    font-size: 1.1em;
+  }
+
+  span {
+    color: colors.$text-light;
+    font-family: "Open Sans", serif;
+    font-weight: 500;
+  }
+
+  .due-date {
+    position: absolute;
+    right: 20px;
+    bottom: 10px;
+  }
+}

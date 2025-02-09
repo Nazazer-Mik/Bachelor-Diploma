@@ -2,4 +2,9 @@
 
 .projects {
   background-color: colors.$light-fresh;
+  min-height: 100vh;
+
+  .projects-container {
+    padding: 50px 75px;
+  }
 }
