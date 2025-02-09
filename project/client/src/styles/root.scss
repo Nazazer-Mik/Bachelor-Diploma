@@ -1,4 +1,11 @@
 .body-container {
   display: flex;
   height: 100vh;
+
+  .main-part-wrapper {
+    flex-grow: 1;
+    height: inherit;
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
 }

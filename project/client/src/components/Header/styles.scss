@@ -4,10 +4,13 @@ header {
   display: flex;
   flex-direction: column;
   gap: 15px;
+  z-index: 20;
 
   background-color: colors.$light-cool;
   box-shadow: 0 0 5px 4px rgba(0, 0, 0, 0.25);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-width: none;
 
   .logo-section {
     display: flex;
@@ -159,14 +162,26 @@ header {
           background-color: colors.$light-fresh;
           padding: 5px;
           border-radius: 50px;
-          width: 2.2rem;
-          height: 2.2rem;
+          width: 2.3rem;
+          height: 2.3rem;
           transition: transform 0.1s ease-out;
         }
 
         &:last-child {
           svg {
             display: block;
+            cursor: pointer;
+          }
+        }
+
+        &.active {
+          svg {
+            background-color: colors.$cta-subtle;
+            color: colors.$light-fresh;
+          }
+
+          &::before {
+            content: none;
           }
         }
       }

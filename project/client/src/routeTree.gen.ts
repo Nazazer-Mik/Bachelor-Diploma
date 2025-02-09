@@ -18,6 +18,7 @@ import { Route as ProjectsImport } from "./routes/projects";
 import { Route as GroupsImport } from "./routes/groups";
 import { Route as ArchiveImport } from "./routes/archive";
 import { Route as IndexImport } from "./routes/index";
+import { Route as AuthenticationIndexImport } from "./routes/authentication/index";
 
 // Create/Update Routes
 
@@ -60,6 +61,12 @@ const ArchiveRoute = ArchiveImport.update({
 const IndexRoute = IndexImport.update({
   id: "/",
   path: "/",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const AuthenticationIndexRoute = AuthenticationIndexImport.update({
+  id: "/authentication/",
+  path: "/authentication/",
   getParentRoute: () => rootRoute,
 } as any);
 
@@ -116,6 +123,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof UsersImport;
       parentRoute: typeof rootRoute;
     };
+    "/authentication/": {
+      id: "/authentication/";
+      path: "/authentication";
+      fullPath: "/authentication";
+      preLoaderRoute: typeof AuthenticationIndexImport;
+      parentRoute: typeof rootRoute;
+    };
   }
 }
 
@@ -129,6 +143,7 @@ export interface FileRoutesByFullPath {
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
+  "/authentication": typeof AuthenticationIndexRoute;
 }
 
 export interface FileRoutesByTo {
@@ -139,6 +154,7 @@ export interface FileRoutesByTo {
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
+  "/authentication": typeof AuthenticationIndexRoute;
 }
 
 export interface FileRoutesById {
@@ -150,6 +166,7 @@ export interface FileRoutesById {
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
+  "/authentication/": typeof AuthenticationIndexRoute;
 }
 
 export interface FileRouteTypes {
@@ -161,7 +178,8 @@ export interface FileRouteTypes {
     | "/projects"
     | "/reporting"
     | "/support"
-    | "/users";
+    | "/users"
+    | "/authentication";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
@@ -170,7 +188,8 @@ export interface FileRouteTypes {
     | "/projects"
     | "/reporting"
     | "/support"
-    | "/users";
+    | "/users"
+    | "/authentication";
   id:
     | "__root__"
     | "/"
@@ -179,7 +198,8 @@ export interface FileRouteTypes {
     | "/projects"
     | "/reporting"
     | "/support"
-    | "/users";
+    | "/users"
+    | "/authentication/";
   fileRoutesById: FileRoutesById;
 }
 
@@ -191,6 +211,7 @@ export interface RootRouteChildren {
   ReportingRoute: typeof ReportingRoute;
   SupportRoute: typeof SupportRoute;
   UsersRoute: typeof UsersRoute;
+  AuthenticationIndexRoute: typeof AuthenticationIndexRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -201,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportingRoute: ReportingRoute,
   SupportRoute: SupportRoute,
   UsersRoute: UsersRoute,
+  AuthenticationIndexRoute: AuthenticationIndexRoute,
 };
 
 export const routeTree = rootRoute
@@ -219,7 +241,8 @@ export const routeTree = rootRoute
         "/projects",
         "/reporting",
         "/support",
-        "/users"
+        "/users",
+        "/authentication/"
       ]
     },
     "/": {
@@ -242,6 +265,9 @@ export const routeTree = rootRoute
     },
     "/users": {
       "filePath": "users.tsx"
+    },
+    "/authentication/": {
+      "filePath": "authentication/index.tsx"
     }
   }
 }

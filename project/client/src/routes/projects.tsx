@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "../styles/projects.scss";
+import TopBar from "../components/TopBar";
 
 export const Route = createFileRoute("/")({
   component: ProjectsComponent,
@@ -6,8 +8,9 @@ export const Route = createFileRoute("/")({
 
 function ProjectsComponent() {
   return (
-    <div className="p-2">
-      <h3>Welcome to Projects Page!</h3>
+    <div className="projects">
+      <TopBar />
+      wtf
     </div>
   );
 }
