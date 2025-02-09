@@ -1,0 +1,6 @@
+@use "../styles/colors.scss";
+
+.groups {
+  background-color: colors.$light-fresh;
+  min-height: 100vh;
+}

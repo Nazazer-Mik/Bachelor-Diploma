@@ -1,0 +1,14 @@
+@use "../styles/colors.scss";
+
+.users {
+  background-color: colors.$light-fresh;
+  min-height: 100vh;
+
+  .table-container {
+    padding: 4% 5%;
+
+    .user-container {
+      //
+    }
+  }
+}
