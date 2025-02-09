@@ -16,6 +16,28 @@ function ProjectsComponent() {
         <Folder name="Awaiting your vote">
           <ProjectTile
             title="Bridge over the river Nile, Africa"
+            description="Very interesting and not very long description of project. Maybe couple lines.Very interesting and not very long description of project. Maybe couple lines.Very interesting and not very long description of project. Maybe couple lines.Very interesting and not very long description of project. Maybe couple lines.Very interesting and not very long description of project. Maybe couple lines."
+            dueDate="Tomorrow"
+          />
+          <ProjectTile
+            title="Bridge over the river Nile, Africa"
+            description="Very interesting and not very long description of project. Maybe couple lines."
+            dueDate="Tomorrow"
+          />
+          <ProjectTile
+            title="Bridge over the river Nile, Africa"
+            description="Very interesting and not very long description of project. Maybe couple lines."
+            dueDate="Tomorrow"
+          />
+        </Folder>
+        <Folder name="Final votes pending">
+          <ProjectTile
+            title="Another example Bridge over the river Nile, Africa"
+            description="Very interesting and not very long description of project. Maybe couple lines."
+            dueDate="Tomorrow"
+          />
+          <ProjectTile
+            title="Bridge over the river Nile, Africa"
             description="Very interesting and not very long description of project. Maybe couple lines."
             dueDate="Tomorrow"
           />

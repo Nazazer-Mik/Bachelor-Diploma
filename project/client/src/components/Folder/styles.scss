@@ -1,6 +1,8 @@
 @use "../../styles/colors";
 
 .folder {
+  margin-bottom: 5vh;
+
   .title-wrapper {
     cursor: pointer;
     display: flex;
@@ -24,8 +26,12 @@
   }
 
   .items-container {
+    opacity: 1;
+
     overflow: hidden;
-    transition: height 0.2s ease-out;
+    transition: all 0.3s ease;
+    padding: 20px;
+    padding-top: 0;
   }
 
   &.folded {
@@ -35,6 +41,7 @@
 
     .items-container {
       height: 0;
+      opacity: 0;
     }
   }
 }

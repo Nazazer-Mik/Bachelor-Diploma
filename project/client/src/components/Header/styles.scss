@@ -11,6 +11,7 @@ header {
   overflow-x: hidden;
   overflow-y: scroll;
   scrollbar-width: none;
+  min-width: fit-content;
 
   .logo-section {
     display: flex;

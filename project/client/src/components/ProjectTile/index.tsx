@@ -13,8 +13,10 @@ export default function ProjectTile({
 }: ProjectTileProps) {
   return (
     <div className="project-tile">
-      <p>{title}</p>
-      <span>{description}</span>
+      <div className="text-wrapper">
+        <p>{title}</p>
+        <span className="description">{description}</span>
+      </div>
 
       <span className="due-date">Due {dueDate}</span>
     </div>
