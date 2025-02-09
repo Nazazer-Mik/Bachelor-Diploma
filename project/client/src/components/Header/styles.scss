@@ -27,6 +27,7 @@ header {
       max-width: 85px;
       border-radius: 100px;
       pointer-events: none;
+      user-select: none;
     }
 
     span {
@@ -34,7 +35,7 @@ header {
       color: colors.$text-heavy;
       font-weight: 800;
       font-size: 2.2rem;
-      pointer-events: none;
+      user-select: none;
 
       em {
         font-style: normal;
@@ -73,6 +74,8 @@ header {
 
       padding: 10px 25px;
       transition: background-color 0.15s ease-out;
+
+      user-select: none;
 
       &:hover {
         background-color: rgba(0, 0, 0, 0.15);
