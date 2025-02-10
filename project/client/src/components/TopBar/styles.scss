@@ -1,7 +1,6 @@
 @use "../../styles/colors";
 
 .top-bar {
-  background-color: colors.$secondary;
   width: 100%;
   padding: 10px;
 
@@ -11,6 +10,14 @@
 
   position: relative;
   z-index: 21;
+
+  &.main {
+    background-color: colors.$cta-bleak;
+  }
+
+  &.secondary {
+    background-color: colors.$secondary;
+  }
 
   input {
     background-color: colors.$light-cool;

@@ -1,0 +1,52 @@
+@use "../../styles/colors";
+
+.simple-table {
+  width: 100%;
+  font-family: "Roboto", serif;
+  font-size: 1.3rem;
+  background-color: #fcf8f7;
+
+  .logo svg {
+    width: 1.5em;
+    height: 1.5em;
+  }
+
+  thead {
+    color: colors.$text-heavy;
+    font-family: "Montserrat", serif;
+  }
+
+  tbody {
+    color: colors.$text-light;
+    text-align: center;
+
+    tr {
+      cursor: pointer;
+      border-bottom: 3px solid colors.$light-cool;
+    }
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    text-align: left;
+  }
+
+  tr {
+    transition: backdrop-filter 0.15s ease;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  tr:hover {
+    backdrop-filter: brightness(90%);
+  }
+
+  th {
+    padding: 20px 15px;
+    background-color: colors.$secondary-subtle;
+  }
+
+  td {
+    padding: 15px;
+  }
+}

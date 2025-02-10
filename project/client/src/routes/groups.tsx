@@ -8,7 +8,7 @@ export const Route = createFileRoute("/groups")({
 function RouteComponent() {
   return (
     <div className="projects">
-      <TopBar />
+      <TopBar color="main" />
     </div>
   );
 }

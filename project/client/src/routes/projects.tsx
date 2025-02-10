@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
 function ProjectsComponent() {
   return (
     <div className="projects">
-      <TopBar />
+      <TopBar color="secondary" />
       <div className="projects-container">
         <Folder name="Awaiting your vote">
           <ProjectTile
