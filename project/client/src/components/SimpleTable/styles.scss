@@ -4,7 +4,7 @@
   width: 100%;
   font-family: "Roboto", serif;
   font-size: 1.3rem;
-  background-color: #fcf8f7;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.1);
 
   .logo svg {
     width: 1.5em;
@@ -47,6 +47,6 @@
   }
 
   td {
-    padding: 15px;
+    padding: 20px 15px;
   }
 }
