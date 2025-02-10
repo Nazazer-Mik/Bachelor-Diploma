@@ -1,0 +1,22 @@
+@use "../../styles/colors";
+
+.sort-by {
+  width: fit-content;
+  font-family: "Inter", serif;
+  font-size: 1.15rem;
+
+  p {
+    display: inline-block;
+    font-weight: 600;
+    margin-right: 15px;
+  }
+
+  select {
+    padding: 7px 12px;
+    border: 2px solid colors.$text-light;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/users.scss";
 import TopBar from "../components/TopBar";
 import SimpleTable from "../components/SimpleTable";
+import SortBy from "../components/SortBy";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -13,6 +14,11 @@ function RouteComponent() {
       <TopBar color="secondary" />
 
       <div className="table-container">
+        <div className="sort-bar">
+          <SortBy
+            options={["First Name", "Last Name", "Role Up", "Role Down"]}
+          />
+        </div>
         <div className="user-container">
           <SimpleTable
             headings={["Full Name", "Email address", "Role"]}

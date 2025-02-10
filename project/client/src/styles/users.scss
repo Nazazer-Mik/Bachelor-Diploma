@@ -6,9 +6,15 @@
 
   .table-container {
     padding: 4% 5%;
+    padding-top: 2%;
 
-    .user-container {
-      //
+    .sort-bar {
+      width: 100%;
+      padding: 15px 25px;
+
+      & > * {
+        margin-left: auto;
+      }
     }
   }
 }
