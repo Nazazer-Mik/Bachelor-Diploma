@@ -9,12 +9,12 @@
   justify-content: flex-end;
 
   .tiles-bg {
-    padding: 7px 12px;
-
     display: flex;
     justify-content: center;
     gap: 7px;
     align-items: center;
+
+    position: relative;
 
     div {
       outline: none;
@@ -48,7 +48,6 @@
 
     &.list {
       div:nth-child(2) svg {
-        // background-color: colors.$secondary;
         color: colors.$light-fresh;
       }
     }

@@ -16,9 +16,11 @@ export default function ViewType({ viewState, containerWidth }: ViewTypeProps) {
   const floatingBg = useRef<HTMLDivElement | null>(null);
 
   const moveFloatingBg = (target: HTMLDivElement | null) => {
-    if (!floatingBg.current || !target) return;
-    floatingBg.current.style.left = target.getBoundingClientRect().left + "px";
-    console.log(target.getBoundingClientRect());
+    if (!floatingBg.current || !target || !listSvg.current) return;
+    floatingBg.current.style.left =
+      target.getBoundingClientRect().left -
+      listSvg.current.getBoundingClientRect().left +
+      "px";
   };
 
   useEffect(() => {
