@@ -29,7 +29,18 @@ export default function ViewType({ viewState, containerWidth }: ViewTypeProps) {
   };
 
   useEffect(() => {
-    moveFloatingBg(listSvg.current);
+    const handleResize = () => {
+      if (viewState.viewType === "list") {
+        moveFloatingBg(listSvg.current);
+      } else {
+        moveFloatingBg(gridSvg.current);
+      }
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+    return window.removeEventListener("resize", handleResize);
   }, [containerWidth]);
 
   return (

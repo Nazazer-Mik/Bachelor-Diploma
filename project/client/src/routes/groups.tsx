@@ -11,9 +11,10 @@ export const Route = createFileRoute("/groups")({
 
 function RouteComponent() {
   const [viewType, setViewType] = useState("list");
-  const [width, setWidth] = useState<number>();
+  const [width, setWidth] = useState(0);
   const container = useRef<HTMLDivElement | null>(null);
 
+  // Tracking container width for custom styling to work
   useEffect(() => {
     if (!container.current) return;
 
