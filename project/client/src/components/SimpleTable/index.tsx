@@ -1,13 +1,18 @@
 import { FaRegUserCircle } from "react-icons/fa";
 import "./styles.scss";
-import { Link } from "@tanstack/react-router";
+import InitAvatar from "../InitAvatar";
 
 interface SimpleTableProps {
   headings: string[];
   data: string[][];
+  useInitials: boolean;
 }
 
-export default function SimpleTable({ headings, data }: SimpleTableProps) {
+export default function SimpleTable({
+  headings,
+  data,
+  useInitials,
+}: SimpleTableProps) {
   const wrapHeadings = () => (
     <>
       <th></th>
@@ -22,7 +27,13 @@ export default function SimpleTable({ headings, data }: SimpleTableProps) {
       return (
         <tr>
           <td className="logo">
-            <FaRegUserCircle />
+            {useInitials ? (
+              <div className="initials">
+                <InitAvatar name={row[0]} />
+              </div>
+            ) : (
+              <FaRegUserCircle />
+            )}
           </td>
           {row.map((content) => (
             <td>{content}</td>

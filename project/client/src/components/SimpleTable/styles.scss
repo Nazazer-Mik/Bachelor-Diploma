@@ -35,6 +35,13 @@
     transition: backdrop-filter 0.15s ease;
     padding-top: 20px;
     padding-bottom: 20px;
+
+    .initials {
+      overflow: hidden;
+      width: 2rem;
+      height: 2rem;
+      font-size: 0.2rem;
+    }
   }
 
   tr:hover {

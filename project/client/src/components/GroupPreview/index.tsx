@@ -10,7 +10,9 @@ export default function GroupPreview({ name, members }: GroupPreivewProps) {
   return (
     <div className="group-card">
       <div className="avatar">
-        <InitAvatar name={name} />
+        <div className="cage">
+          <InitAvatar name={name} />
+        </div>
       </div>
       <div className="description">
         <h3>{name}</h3>

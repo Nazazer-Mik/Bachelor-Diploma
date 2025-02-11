@@ -3,6 +3,7 @@ import "../styles/users.scss";
 import TopBar from "../components/TopBar";
 import SimpleTable from "../components/SimpleTable";
 import SortBy from "../components/SortBy";
+import { FaRegUserCircle } from "react-icons/fa";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -31,6 +32,7 @@ function RouteComponent() {
               ["Zoia Medianyk", "zoya.medyanik@gmail.com", "Manager"],
               ["Zoia Medianyk", "zoya.medyanik@gmail.com", "Manager"],
             ]}
+            useInitials={false}
           />
         </div>
       </div>
