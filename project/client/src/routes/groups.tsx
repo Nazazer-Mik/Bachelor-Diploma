@@ -38,9 +38,9 @@ function RouteComponent() {
     ["2024-UAC-EE Prom", "81"],
     ["Distributed specialists East", "16"],
     ["Very important group", "21"],
+    ["Very important group Crab Dance", "21"],
     ["Very important group", "21"],
-    ["Very important group", "21"],
-    ["Very important group", "21"],
+    ["Very important group something", "21"],
   ];
 
   return (

@@ -1,4 +1,4 @@
-import { FaRegUserCircle } from "react-icons/fa";
+import InitAvatar from "../InitAvatar";
 import "./styles.scss";
 
 interface GroupPreivewProps {
@@ -10,7 +10,7 @@ export default function GroupPreview({ name, members }: GroupPreivewProps) {
   return (
     <div className="group-card">
       <div className="avatar">
-        <FaRegUserCircle />
+        <InitAvatar name={name} />
       </div>
       <div className="description">
         <h3>{name}</h3>

@@ -1,0 +1,25 @@
+@use "../../styles/colors";
+
+.init-avatar {
+  background-color: colors.$text-light;
+  padding: 2em;
+  overflow: hidden;
+
+  border-radius: 100em;
+
+  div {
+    width: 8em;
+    height: 8em;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    div {
+      font-family: "Plaster", serif;
+      color: colors.$light-fresh;
+      font-size: 4em;
+    }
+  }
+}
