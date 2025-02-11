@@ -4,17 +4,20 @@ import "../styles/groups.scss";
 import ViewType from "../components/ViewType";
 import SimpleTable from "../components/SimpleTable";
 import { useEffect, useRef, useState } from "react";
+import GroupPreview from "../components/GroupPreview";
 
 export const Route = createFileRoute("/groups")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const [viewType, setViewType] = useState("list");
+  // Grid OR List view of groups
+  const [viewType, setViewType] = useState<"list" | "grid">("list");
+
+  // Tracking container width for custom styling to work
   const [width, setWidth] = useState(0);
   const container = useRef<HTMLDivElement | null>(null);
 
-  // Tracking container width for custom styling to work
   useEffect(() => {
     if (!container.current) return;
 
@@ -30,14 +33,15 @@ function RouteComponent() {
     };
   }, [container.current]);
 
-  const tempData = {
-    h: ["Group Name", "Number of Members"],
-    d: [
-      ["2024-UAC-EE Prom", "81"],
-      ["Distributed specialists East", "16"],
-      ["Very important group", "21"],
-    ],
-  };
+  const tableHeaders = ["Group Name", "Number of Members"];
+  const tempData = [
+    ["2024-UAC-EE Prom", "81"],
+    ["Distributed specialists East", "16"],
+    ["Very important group", "21"],
+    ["Very important group", "21"],
+    ["Very important group", "21"],
+    ["Very important group", "21"],
+  ];
 
   return (
     <div className="groups">
@@ -47,7 +51,11 @@ function RouteComponent() {
           viewState={{ viewType, setViewType }}
           containerWidth={width}
         />
-        <SimpleTable headings={tempData.h} data={tempData.d} />
+        {viewType === "list" ? (
+          <SimpleTable headings={tableHeaders} data={tempData} />
+        ) : (
+          tempData.map((row) => <GroupPreview name={row[0]} members={row[1]} />)
+        )}
       </div>
     </div>
   );

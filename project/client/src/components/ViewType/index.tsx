@@ -1,18 +1,11 @@
 import { CgMenu, CgMenuGridO } from "react-icons/cg";
 import "./styles.scss";
-import {
-  Dispatch,
-  RefObject,
-  SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 
 interface ViewTypeProps {
   viewState: {
     viewType: string;
-    setViewType: Dispatch<SetStateAction<string>>;
+    setViewType: Dispatch<SetStateAction<"list" | "grid">>;
   };
   containerWidth: number;
 }
