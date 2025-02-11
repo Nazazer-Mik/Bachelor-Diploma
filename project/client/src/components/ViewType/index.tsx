@@ -1,9 +1,23 @@
 import { CgMenu, CgMenuGridO } from "react-icons/cg";
 import "./styles.scss";
-import { useRef, useState } from "react";
+import {
+  Dispatch,
+  RefObject,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-export default function ViewType() {
-  const [menuType, setMenuType] = useState("list");
+interface ViewTypeProps {
+  viewState: {
+    viewType: string;
+    setViewType: Dispatch<SetStateAction<string>>;
+  };
+  containerWidth: number;
+}
+
+export default function ViewType({ viewState, containerWidth }: ViewTypeProps) {
   const listSvg = useRef<HTMLDivElement | null>(null);
   const gridSvg = useRef<HTMLDivElement | null>(null);
   const floatingBg = useRef<HTMLDivElement | null>(null);
@@ -11,18 +25,23 @@ export default function ViewType() {
   const moveFloatingBg = (target: HTMLDivElement | null) => {
     if (!floatingBg.current || !target) return;
     floatingBg.current.style.left = target.getBoundingClientRect().left + "px";
+    console.log(target.getBoundingClientRect());
   };
+
+  useEffect(() => {
+    moveFloatingBg(listSvg.current);
+  }, [containerWidth]);
 
   return (
     <div className="view-type">
-      <div className={`tiles-bg ${menuType}`}>
+      <div className={`tiles-bg ${viewState.viewType}`}>
         <div className="floating-bg" ref={floatingBg}>
           <CgMenu />
         </div>
         <div ref={listSvg}>
           <CgMenu
             onClick={() => {
-              setMenuType("list");
+              viewState.setViewType("list");
               moveFloatingBg(listSvg.current);
             }}
           />
@@ -30,7 +49,7 @@ export default function ViewType() {
         <div ref={gridSvg}>
           <CgMenuGridO
             onClick={() => {
-              setMenuType("grid");
+              viewState.setViewType("grid");
               moveFloatingBg(gridSvg.current);
             }}
           />
