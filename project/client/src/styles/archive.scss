@@ -3,4 +3,34 @@
 .archive {
   background-color: colors.$light-fresh;
   min-height: 100vh;
+
+  .archive-container {
+    padding: 50px 75px;
+
+    .sort-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding-right: 5%;
+    }
+
+    .decision {
+      display: block;
+      margin-top: 25px;
+      font-size: 1.1em;
+      width: 100%;
+
+      hr {
+        // background-color: colors.$text-light;
+        background-color: colors.$cta-bleak;
+        border: none;
+        border-radius: 10px;
+        height: 3px;
+
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+    }
+  }
 }
