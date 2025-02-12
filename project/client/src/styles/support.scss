@@ -1,0 +1,148 @@
+@use "../styles/colors.scss";
+
+.support {
+  width: 100%;
+
+  h3 {
+    font-size: 1.7rem;
+    font-family: "Quicksand", serif;
+    margin-bottom: 25px;
+    font-weight: 500;
+  }
+
+  .top-welcome {
+    background-image: url("../assets/support-lamp-extended.jpg");
+    background-position: left;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 25vh;
+
+    h1 {
+      color: colors.$light-fresh;
+      font-family: "Montserrat", serif;
+      font-size: 3rem;
+      font-weight: 800;
+
+      line-height: 25vh;
+      padding-left: 5vw;
+
+      text-shadow: 0 0 5px rgba($color: colors.$text-light, $alpha: 0.75);
+      text-wrap: nowrap;
+      //   user-select: none;
+    }
+  }
+
+  .description {
+    padding: min(5vh, 5vw);
+    max-width: 70%;
+    padding-left: min(10vh, 10vw);
+
+    ul {
+      font-family: "Poppins", serif;
+      list-style-type: disc;
+      font-size: 1.2rem;
+      padding-left: 50px;
+
+      li {
+        margin-bottom: 20px;
+      }
+
+      strong {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .form-block {
+    width: 100%;
+    background-color: colors.$text-light;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    padding: min(7vh, 7vw);
+    padding-top: min(10vh, 10vw);
+
+    h3,
+    label {
+      color: colors.$light-fresh;
+    }
+
+    h3 {
+      display: block;
+      font-weight: 700;
+      text-decoration: underline colors.$secondary;
+    }
+
+    form {
+      width: 50%;
+
+      div {
+        margin-bottom: 25px;
+
+        & > label {
+          display: inline-block;
+          margin-bottom: 5px;
+        }
+      }
+
+      label {
+        font-family: "Open Sans", serif;
+        font-size: 1.15rem;
+        text-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+      }
+
+      input[type="text"],
+      textarea {
+        width: 100%;
+        background-color: colors.$light-fresh;
+        font-family: "Poppins", serif;
+        padding: 7px 12px;
+        font-size: 1.1em;
+        border-radius: 5px;
+        box-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+
+        &:focus {
+          outline: none;
+        }
+      }
+
+      textarea {
+        min-height: 20vh;
+      }
+
+      input[type="radio"] {
+        margin-right: 10px;
+      }
+
+      button {
+        padding: 10px 20px;
+        border-radius: 5px;
+        background-color: colors.$secondary;
+        cursor: pointer;
+        margin-top: 15px;
+
+        font-family: "Poppins", serif;
+        font-weight: 600;
+        color: colors.$light-fresh;
+        font-size: 1.1rem;
+
+        text-shadow: 0 0 3px rgba($color: colors.$text-light, $alpha: 0.4);
+
+        transition: filter 0.1s ease;
+
+        box-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+
+        &:hover {
+          filter: brightness(90%);
+        }
+
+        &:active {
+          filter: brightness(80%);
+        }
+      }
+    }
+  }
+}
