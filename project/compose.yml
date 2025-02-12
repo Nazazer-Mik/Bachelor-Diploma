@@ -1,6 +1,7 @@
 services:
   web:
-    build: .
+    build: ./client
+    container_name: takeavote-web
     ports:
       - "3001:3001"
     develop:
@@ -9,4 +10,16 @@ services:
           action: sync
           target: /app
         - path: ./client/package.json
+          action: rebuild
+  backend:
+    build: ./server
+    container_name: takeavote-server
+    ports:
+      - "3000:3000"
+    develop:
+      watch:
+        - path: ./server
+          action: sync
+          target: /app
+        - path: ./server/package.json
           action: rebuild
