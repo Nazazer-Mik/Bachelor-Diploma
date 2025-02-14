@@ -8,7 +8,7 @@ CREATE TABLE "organizations" (
 CREATE TABLE "credentials" (
 	"email" VARCHAR(255) PRIMARY KEY NOT NULL,
 	"password" VARCHAR(255) NOT NULL,
-	"refresh_token" TEXT NOT NULL
+	"refresh_token" TEXT
 );
 
 
