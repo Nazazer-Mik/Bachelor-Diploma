@@ -1,14 +1,29 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import ProjectModel from "../model/projectModel";
+import ValidationError from "../exceptions/validation-error";
 
 export default class ProjectController {
-  static async getAllProjects(req: Request, res: Response) {
+  static async getAllProjects(req: Request, res: Response, next: NextFunction) {
     try {
       const projects = await ProjectModel.getAll();
-      res.status(200).json(projects);
+      res.status(200).json({ projects });
     } catch (e) {
-      console.log(e);
-      res.status(500).json({ message: e });
+      next(e);
+    }
+  }
+
+  static async getProjectById(req: Request, res: Response, next: NextFunction) {
+    try {
+      const id = Number(req.params.id);
+
+      if (!id) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const project = await ProjectModel.getOne(id);
+      res.status(200).json({ project });
+    } catch (e) {
+      next(e);
     }
   }
 }

@@ -10,8 +10,8 @@ const port = process.env.PORT || 3000;
 app.use(express.json());
 app.use(ErrorMiddleware);
 
-app.use("/api/projects", projectRoutes);
+app.use("/projects", projectRoutes);
 
-app.listen(port, async () => {
+app.listen(port, () => {
   console.log(`TakeAVote listening on port ${port}`);
 });
