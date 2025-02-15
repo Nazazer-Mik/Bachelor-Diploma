@@ -1,11 +1,5 @@
 import { pool } from "./db";
 
-export interface Credentials {
-  email: string;
-  password: string;
-  refreshToken?: string;
-}
-
 export interface User {
   id?: number;
   first_name: string;
@@ -27,7 +21,14 @@ export interface UserDTO {
 
 export default class UserModel {
   static async getAll() {
-    const result = await pool.query("SELECT id, name FROM organizations;");
+    const result = await pool.query("SELECT * FROM users;");
+    return result.rows;
+  }
+
+  static async getByEmail(email: string) {
+    const result = await pool.query("SELECT * FROM users WHERE email_fk=$1;", [
+      email,
+    ]);
     return result.rows;
   }
 }

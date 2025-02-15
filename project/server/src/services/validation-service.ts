@@ -76,7 +76,6 @@ export default class CredentialsValidatorService {
     this.checkName(user.last_name, "Last");
     this.checkEmail(user.email);
     this.checkPassword(user.password);
-    this.checkRole(user.role);
   }
 
   static checkUserLoginData(user: UserDTO) {
