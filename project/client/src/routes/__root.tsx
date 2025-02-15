@@ -13,7 +13,7 @@ function RootComponent() {
   return (
     <>
       <div className="body-container">
-        {!location.match(/login|registration/i) && <Header />}
+        {!location.match(/login|registration|password/i) && <Header />}
 
         <div className="main-part-wrapper">
           <Outlet />

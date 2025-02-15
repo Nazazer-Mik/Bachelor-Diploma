@@ -15,6 +15,7 @@ import { Route as UsersImport } from "./routes/users";
 import { Route as SupportImport } from "./routes/support";
 import { Route as ReportingImport } from "./routes/reporting";
 import { Route as ProjectsImport } from "./routes/projects";
+import { Route as PasswordResetImport } from "./routes/password-reset";
 import { Route as GroupsImport } from "./routes/groups";
 import { Route as ArchiveImport } from "./routes/archive";
 import { Route as AuthenticationImport } from "./routes/_authentication";
@@ -45,6 +46,12 @@ const ReportingRoute = ReportingImport.update({
 const ProjectsRoute = ProjectsImport.update({
   id: "/projects",
   path: "/projects",
+  getParentRoute: () => rootRoute,
+} as any);
+
+const PasswordResetRoute = PasswordResetImport.update({
+  id: "/password-reset",
+  path: "/password-reset",
   getParentRoute: () => rootRoute,
 } as any);
 
@@ -117,6 +124,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof GroupsImport;
       parentRoute: typeof rootRoute;
     };
+    "/password-reset": {
+      id: "/password-reset";
+      path: "/password-reset";
+      fullPath: "/password-reset";
+      preLoaderRoute: typeof PasswordResetImport;
+      parentRoute: typeof rootRoute;
+    };
     "/projects": {
       id: "/projects";
       path: "/projects";
@@ -183,6 +197,7 @@ export interface FileRoutesByFullPath {
   "": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
+  "/password-reset": typeof PasswordResetRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
@@ -196,6 +211,7 @@ export interface FileRoutesByTo {
   "": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
+  "/password-reset": typeof PasswordResetRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
@@ -210,6 +226,7 @@ export interface FileRoutesById {
   "/_authentication": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
+  "/password-reset": typeof PasswordResetRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
@@ -225,6 +242,7 @@ export interface FileRouteTypes {
     | ""
     | "/archive"
     | "/groups"
+    | "/password-reset"
     | "/projects"
     | "/reporting"
     | "/support"
@@ -237,6 +255,7 @@ export interface FileRouteTypes {
     | ""
     | "/archive"
     | "/groups"
+    | "/password-reset"
     | "/projects"
     | "/reporting"
     | "/support"
@@ -249,6 +268,7 @@ export interface FileRouteTypes {
     | "/_authentication"
     | "/archive"
     | "/groups"
+    | "/password-reset"
     | "/projects"
     | "/reporting"
     | "/support"
@@ -263,6 +283,7 @@ export interface RootRouteChildren {
   AuthenticationRoute: typeof AuthenticationRouteWithChildren;
   ArchiveRoute: typeof ArchiveRoute;
   GroupsRoute: typeof GroupsRoute;
+  PasswordResetRoute: typeof PasswordResetRoute;
   ProjectsRoute: typeof ProjectsRoute;
   ReportingRoute: typeof ReportingRoute;
   SupportRoute: typeof SupportRoute;
@@ -274,6 +295,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticationRoute: AuthenticationRouteWithChildren,
   ArchiveRoute: ArchiveRoute,
   GroupsRoute: GroupsRoute,
+  PasswordResetRoute: PasswordResetRoute,
   ProjectsRoute: ProjectsRoute,
   ReportingRoute: ReportingRoute,
   SupportRoute: SupportRoute,
@@ -294,6 +316,7 @@ export const routeTree = rootRoute
         "/_authentication",
         "/archive",
         "/groups",
+        "/password-reset",
         "/projects",
         "/reporting",
         "/support",
@@ -315,6 +338,9 @@ export const routeTree = rootRoute
     },
     "/groups": {
       "filePath": "groups.tsx"
+    },
+    "/password-reset": {
+      "filePath": "password-reset.tsx"
     },
     "/projects": {
       "filePath": "projects.tsx"
