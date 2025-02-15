@@ -45,6 +45,14 @@ export default class CredentialsValidatorService {
     }
   }
 
+  static checkOrganization(org: string) {
+    if (!org) {
+      throw ValidationError.InvalidUserField(
+        `Please fill the Organization field.`
+      );
+    }
+  }
+
   static checkPassword(password: string) {
     if (!password) {
       throw ValidationError.InvalidUserField("Please fill the Password field.");

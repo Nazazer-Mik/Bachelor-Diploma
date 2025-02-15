@@ -4,10 +4,21 @@ import msLogo from "../assets/Microsoft-logo.png";
 import { useState } from "react";
 import $api from "../http/axios-client";
 import Organization from "../models/organization";
+import { useForm } from "react-hook-form";
+import { AxiosError } from "axios";
 
 async function fetchOrganizations() {
   return (await $api.get("organizations")).data;
 }
+
+type Inputs = {
+  first_name: string;
+  last_name: string;
+  email: string;
+  password: string;
+  organization: string;
+  role: string;
+};
 
 export const Route = createFileRoute("/_authentication/registration")({
   loader: fetchOrganizations,
@@ -19,59 +30,85 @@ function RouteComponent() {
     organizations: Organization[];
   };
   const [page, setPage] = useState(1);
+  const { register, handleSubmit } = useForm<Inputs>();
+  const [error, setError] = useState("");
 
   const showOrgs = () =>
     dataLoaded.organizations.map((o) => <option key={o.id}>{o.name}</option>);
+
+  const processNextAction = async (data: Inputs) => {
+    try {
+      console.log(data);
+      const response = await $api.post("authentication/registration", {
+        userData: data,
+        part: page,
+      });
+
+      setPage(page + 1);
+
+      setError("");
+    } catch (e) {
+      if (e instanceof AxiosError) {
+        if (e.status === 400) {
+          setError(e.response?.data.fieldInfo);
+        } else if (e.status === 500) {
+          setError(e.response?.data.message);
+        }
+      }
+    }
+  };
 
   return (
     <>
       <h1>Create Account</h1>
       <div className="form-container">
-        <form autoComplete="on">
+        <form autoComplete="on" onSubmit={handleSubmit(processNextAction)}>
           {page === 1 ? (
             <>
               <input
                 type="text"
                 placeholder="First Name"
-                name="first_name"
                 maxLength={25}
+                {...register("first_name")}
               />
               <input
                 type="text"
                 placeholder="Last Name"
-                name="last_name"
                 maxLength={25}
+                {...register("last_name")}
               />
               <input
                 type="email"
                 placeholder="Email"
-                name="email"
                 maxLength={50}
+                {...register("email")}
               />
               <input
                 type="password"
                 placeholder="Password"
-                name="password"
                 maxLength={25}
+                {...register("password")}
               />
             </>
           ) : (
             <>
               <label htmlFor="organization">Choose your organization:</label>
-              <select id="organizaiton" name="organization">
+              <select id="organizaiton" {...register("organization")}>
                 <option></option>
                 {showOrgs()}
               </select>
               <label htmlFor="role"> Specify your current role: </label>
               <input
                 type="text"
-                name="role"
                 id="role"
                 placeholder="Current Role"
                 maxLength={25}
+                {...register("role")}
               />
             </>
           )}
+
+          <div className="error-block">{error}</div>
 
           <div className="action-button">
             {page > 1 && (
@@ -86,14 +123,7 @@ function RouteComponent() {
                 Back
               </button>
             )}
-            <button
-              className="sign-form"
-              type={page === 1 ? "button" : "submit"}
-              onClick={(e) => {
-                e.preventDefault();
-                setPage(page + 1);
-              }}
-            >
+            <button className="sign-form" type="submit">
               {page === 1 ? "Next" : "Sign Up"}
             </button>
           </div>

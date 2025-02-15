@@ -4,7 +4,7 @@ import CredentialsValidatorService from "../services/validation-service";
 import ValidationError from "../exceptions/validation-error";
 import bcrypt from "bcrypt";
 import TokenService from "../services/token-service";
-import CredentialsModel from "../model/credentialsModel";
+import OrganizationModel from "../model/organizationModel";
 
 interface RegistrerReq {
   userData: UserDTO;
@@ -25,7 +25,14 @@ export default class AuthenticationController {
       }
 
       // Registration page 2 - 2 fields
+      CredentialsValidatorService.checkOrganization(userData.organization);
       CredentialsValidatorService.checkRole(userData.role);
+      const orgId = (await OrganizationModel.getByName(userData.organization))
+        .id;
+
+      if (!orgId) {
+        throw ValidationError.InvalidUserField("Organization doesn't exist.");
+      }
 
       // Check if user already exists
       const users = await UserModel.getByEmail(userData.email);
@@ -49,7 +56,10 @@ export default class AuthenticationController {
         refreshToken: (await tokens).refreshToken,
         activationLink,
       };
-      await UserModel.insertFullUser(userData, credentials);
+      await UserModel.insertFullUser(
+        { ...userData, organization: orgId.toString() },
+        credentials
+      );
 
       res.send("OK");
     } catch (e) {

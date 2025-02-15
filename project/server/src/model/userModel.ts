@@ -18,7 +18,7 @@ export interface UserDTO {
   email: string;
   password: string;
   role: string;
-  organization: number;
+  organization: string; // Name (Not ID)
 }
 
 export interface UserDataSafe {
@@ -68,6 +68,8 @@ export default class UserModel {
     } catch (e) {
       await client.query("ROLLBACK");
       throw e;
+    } finally {
+      client.release();
     }
   }
 

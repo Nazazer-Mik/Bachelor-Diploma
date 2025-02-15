@@ -14,7 +14,7 @@
   align-items: center;
 
   .auth-window {
-    width: 20vw;
+    width: 400px;
     background-color: colors.$light-fresh;
 
     border-radius: 5px;
@@ -95,6 +95,15 @@
           box-shadow: 3px 3px 3px rgba($color: #000000, $alpha: 0.2);
         }
       }
+    }
+
+    .error-block {
+      width: 100%;
+      text-align: center;
+      color: colors.$error;
+      font-family: "Inter", serif;
+      font-weight: 500;
+      font-size: 1.1rem;
     }
 
     form {
