@@ -1,74 +1,67 @@
-// class TokenService {
-//     static async generateTokens(payload: UserData) {
-//       const accessToken = await this.#generateAccessToken(payload);
-//       const refreshToken = await sign(
-//         { ...payload, exp: Math.floor(Date.now() / 1000) + 24 * 60 * 60 * 30 }, // Expires in 30 days
-//         process.env.JWT_REFRESH_KEY as string,
-//         process.env.JWT_ALG as any
-//       );
+import { UserDataSafe } from "../model/userModel";
+import jwt from "jsonwebtoken";
 
-//       return {
-//         accessToken,
-//         refreshToken,
-//       };
-//     }
+class TokenService {
+  static async generateTokens(payload: UserDataSafe) {
+    const accessToken = await this.#generateAccessToken(payload);
+    const refreshToken = await jwt.sign(
+      payload,
+      process.env.JWT_REFRESH_KEY as string,
+      { expiresIn: "30d" }
+    );
 
-//     static async saveToken(userId: ObjectId, refreshToken: string) {
-//       const found = await findTokenAndUpdate(client, userId, refreshToken);
-//       if (found) {
-//         return;
-//       }
+    return {
+      accessToken,
+      refreshToken,
+    };
+  }
 
-//       await insertNewToken(client, { userId, token: refreshToken });
-//     }
+  //   static async saveToken(userId: ObjectId, refreshToken: string) {
+  //     const found = await findTokenAndUpdate(client, userId, refreshToken);
+  //     if (found) {
+  //       return;
+  //     }
 
-//     static async getTokens(payload: UserData) {
-//       const accessToken = await this.#generateAccessToken(payload);
-//       const tokenRecord = await findTokenByUserId(client, payload.userId);
+  //     await insertNewToken(client, { userId, token: refreshToken });
+  //   }
 
-//       if (tokenRecord) {
-//         const refreshToken = tokenRecord.token;
-//         return { accessToken, refreshToken };
-//       }
+  //   static async getTokens(payload: UserData) {
+  //     const accessToken = await this.#generateAccessToken(payload);
+  //     const tokenRecord = await findTokenByUserId(client, payload.userId);
 
-//       throw new Error("No token found for user: " + payload.name);
-//     }
+  //     if (tokenRecord) {
+  //       const refreshToken = tokenRecord.token;
+  //       return { accessToken, refreshToken };
+  //     }
 
-//     static async removeToken(refreshToken: string) {
-//       await removeToken(client, refreshToken);
-//     }
+  //     throw new Error("No token found for user: " + payload.name);
+  //   }
 
-//     static async validateAccessToken(token: string) {
-//       try {
-//         return await verify(
-//           token,
-//           process.env.JWT_ACCESS_KEY as string,
-//           process.env.JWT_ALG as SignatureAlgorithm
-//         );
-//       } catch (e) {
-//         return null;
-//       }
-//     }
+  //   static async removeToken(refreshToken: string) {
+  //     await removeToken(client, refreshToken);
+  //   }
 
-//     static async validateRefreshToken(token: string) {
-//       try {
-//         return await verify(
-//           token,
-//           process.env.JWT_REFRESH_KEY as string,
-//           process.env.JWT_ALG as SignatureAlgorithm
-//         );
-//       } catch (e) {
-//         return null;
-//       }
-//     }
+  //   static async validateAccessToken(token: string) {
+  //     try {
+  //       return await verify(token, process.env.JWT_ACCESS_KEY as string);
+  //     } catch (e) {
+  //       return null;
+  //     }
+  //   }
 
-//     static async #generateAccessToken(payload: UserData) {
-//       return await sign(
-//         { ...payload, exp: Math.floor(Date.now() / 1000) + 60 * 30 }, // Expires in 30 minutes
-//         process.env.JWT_ACCESS_KEY as string,
-//         process.env.JWT_ALG as any
-//       );
-//     }
-//   }
+  //   static async validateRefreshToken(token: string) {
+  //     try {
+  //       return await verify(token, process.env.JWT_REFRESH_KEY as string);
+  //     } catch (e) {
+  //       return null;
+  //     }
+  //   }
 
-//   export default TokenService;
+  static async #generateAccessToken(payload: UserDataSafe) {
+    return await jwt.sign(payload, process.env.JWT_ACCESS_KEY as string, {
+      expiresIn: "30m",
+    });
+  }
+}
+
+export default TokenService;

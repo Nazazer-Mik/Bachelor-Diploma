@@ -3,6 +3,8 @@ import UserModel, { UserDTO } from "../model/userModel";
 import CredentialsValidatorService from "../services/validation-service";
 import ValidationError from "../exceptions/validation-error";
 import bcrypt from "bcrypt";
+import TokenService from "../services/token-service";
+import CredentialsModel from "../model/credentialsModel";
 
 interface RegistrerReq {
   userData: UserDTO;
@@ -33,10 +35,21 @@ export default class AuthenticationController {
         );
       }
 
-      // Hashing password
+      // Prepare password, activation link and tokens
       const hashedPassword = await bcrypt.hash(userData.password, 8);
+      const activationLink = crypto.randomUUID();
+      const tokens = TokenService.generateTokens(
+        UserModel.covertToSafe(userData)
+      );
 
-      //
+      // Insert everything into DB
+      const credentials = {
+        email: userData.email,
+        password: hashedPassword,
+        refreshToken: (await tokens).refreshToken,
+        activationLink,
+      };
+      await UserModel.insertFullUser(userData, credentials);
 
       res.send("OK");
     } catch (e) {

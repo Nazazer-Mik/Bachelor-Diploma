@@ -9,6 +9,7 @@ CREATE TABLE "credentials" (
 	"email" VARCHAR(255) PRIMARY KEY NOT NULL,
 	"password" VARCHAR(255) NOT NULL,
 	"refresh_token" TEXT,
+	"activationLink" TEXT,
 	"active" BOOLEAN DEFAULT "false"
 );
 
@@ -99,3 +100,4 @@ CREATE TABLE "logs" (
 );
 
 ALTER TABLE "logs" ALTER COLUMN "time" SET DEFAULT NOW();
+GRANT ALL ON SEQUENCE users_id_seq TO server_access;
