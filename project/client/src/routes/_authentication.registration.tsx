@@ -30,32 +30,46 @@ function RouteComponent() {
         <form autoComplete="on">
           {page === 1 ? (
             <>
-              <input type="text" placeholder="First Name" name="signup-name" />
+              <input
+                type="text"
+                placeholder="First Name"
+                name="first_name"
+                maxLength={25}
+              />
               <input
                 type="text"
                 placeholder="Last Name"
-                name="signup-surname"
+                name="last_name"
+                maxLength={25}
               />
               <input
                 type="email"
                 placeholder="Email"
-                name="signup-name-email"
+                name="email"
+                maxLength={50}
               />
               <input
                 type="password"
                 placeholder="Password"
-                name="signup-name-email"
+                name="password"
+                maxLength={25}
               />
             </>
           ) : (
             <>
               <label htmlFor="organization">Choose your organization:</label>
-              <select id="organizaiton">
+              <select id="organizaiton" name="organization">
                 <option></option>
                 {showOrgs()}
               </select>
               <label htmlFor="role"> Specify your current role: </label>
-              <input type="text" id="role" placeholder="Current Role" />
+              <input
+                type="text"
+                name="role"
+                id="role"
+                placeholder="Current Role"
+                maxLength={25}
+              />
             </>
           )}
 

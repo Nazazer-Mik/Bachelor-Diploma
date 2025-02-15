@@ -5,6 +5,7 @@ import cors from "cors";
 
 import projectRoutes from "./routes/projectRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
+import authenticationRoutes from "./routes/authenticationRouter";
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
@@ -15,10 +16,12 @@ app.use(
   })
 );
 app.use(express.json());
-app.use(ErrorMiddleware);
 
 app.use("/projects", projectRoutes);
 app.use("/organizations", organizationRoutes);
+app.use("/authentication", authenticationRoutes);
+
+app.use(ErrorMiddleware);
 
 app.listen(port, () => {
   console.log(`TakeAVote listening on port ${port}`);

@@ -8,7 +8,9 @@ function ErrorMiddleware(
   next: NextFunction
 ) {
   if (err instanceof ValidationError) {
-    res.status(err.status).json({ message: err.message });
+    res
+      .status(err.status)
+      .json({ message: err.message, fieldInfo: err.fieldInfo });
   } else {
     console.log("Unexpected error! " + err);
     res.status(500).json({ message: "Unexpected server error raised." });
