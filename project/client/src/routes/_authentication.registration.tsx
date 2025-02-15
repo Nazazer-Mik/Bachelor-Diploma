@@ -6,6 +6,7 @@ import $api from "../http/axios-client";
 import Organization from "../models/organization";
 import { useForm } from "react-hook-form";
 import { AxiosError } from "axios";
+import { SiTicktick } from "react-icons/si";
 
 async function fetchOrganizations() {
   return (await $api.get("organizations")).data;
@@ -60,10 +61,10 @@ function RouteComponent() {
 
   return (
     <>
-      <h1>Create Account</h1>
+      {page !== 3 && <h1>Create Account</h1>}
       <div className="form-container">
         <form autoComplete="on" onSubmit={handleSubmit(processNextAction)}>
-          {page === 1 ? (
+          {page === 1 && (
             <>
               <input
                 type="text"
@@ -90,7 +91,8 @@ function RouteComponent() {
                 {...register("password")}
               />
             </>
-          ) : (
+          )}
+          {page === 2 && (
             <>
               <label htmlFor="organization">Choose your organization:</label>
               <select id="organizaiton" {...register("organization")}>
@@ -107,26 +109,28 @@ function RouteComponent() {
               />
             </>
           )}
-
-          <div className="error-block">{error}</div>
-
-          <div className="action-button">
-            {page > 1 && (
-              <button
-                className="sign-form"
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPage(page - 1);
-                }}
-              >
-                Back
-              </button>
-            )}
-            <button className="sign-form" type="submit">
-              {page === 1 ? "Next" : "Sign Up"}
-            </button>
-          </div>
+          {page !== 3 && (
+            <>
+              <div className="error-block">{error}</div>
+              <div className="action-button">
+                {page > 1 && (
+                  <button
+                    className="sign-form"
+                    type="button"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setPage(page - 1);
+                    }}
+                  >
+                    Back
+                  </button>
+                )}
+                <button className="sign-form" type="submit">
+                  {page === 1 ? "Next" : "Sign Up"}
+                </button>
+              </div>
+            </>
+          )}
         </form>
 
         {page === 1 && (
@@ -145,6 +149,17 @@ function RouteComponent() {
               </button>
             </div>
           </>
+        )}
+
+        {page === 3 && (
+          <div className="reg-success">
+            <SiTicktick />
+            <h2>Congratulations!</h2>
+            <p>
+              You have successfully registered! Please check your email for the
+              verification link and <Link to="/login"> log in.</Link>
+            </p>
+          </div>
         )}
       </div>
     </>

@@ -182,4 +182,27 @@
       }
     }
   }
+
+  .reg-success {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    svg {
+      font-size: 2rem;
+      color: colors.$secondary;
+    }
+
+    h2 {
+      font-family: "Montserrat", serif;
+      color: colors.$text-heavy;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin-top: 0 !important;
+    }
+  }
 }
