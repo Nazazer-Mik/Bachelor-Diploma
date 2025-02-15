@@ -1,4 +1,6 @@
 INSERT INTO "organizations" ("name", "domain") VALUES ('test-org', 'mytests.com');
+INSERT INTO "organizations" ("name", "domain") VALUES ('Parsnip Original', 'parsnip.com');
+INSERT INTO "organizations" ("name", "domain") VALUES ('Tree Cutters', 'treecutters.com');
 
 INSERT INTO "credentials" ("email", "password") VALUES ('naz@gmail.com', 'strong');
 INSERT INTO "credentials" ("email", "password") VALUES ('carpet@gmail.com', 'strong2');

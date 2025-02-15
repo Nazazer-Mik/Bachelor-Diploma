@@ -3,6 +3,7 @@ import express, { Express, Request, Response } from "express";
 import ErrorMiddleware from "./middlewares/error-middleware";
 
 import projectRoutes from "./routes/projectRoutes";
+import organizationRoutes from "./routes/organizationRoutes";
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
@@ -11,6 +12,7 @@ app.use(express.json());
 app.use(ErrorMiddleware);
 
 app.use("/projects", projectRoutes);
+app.use("/organizations", organizationRoutes);
 
 app.listen(port, () => {
   console.log(`TakeAVote listening on port ${port}`);
