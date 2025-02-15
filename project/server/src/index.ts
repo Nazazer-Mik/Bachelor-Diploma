@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express, { Express, Request, Response } from "express";
 import ErrorMiddleware from "./middlewares/error-middleware";
+import cors from "cors";
 
 import projectRoutes from "./routes/projectRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
@@ -8,6 +9,11 @@ import organizationRoutes from "./routes/organizationRoutes";
 const app: Express = express();
 const port = process.env.PORT || 3000;
 
+app.use(
+  cors({
+    origin: "http://localhost:3001",
+  })
+);
 app.use(express.json());
 app.use(ErrorMiddleware);
 

@@ -102,6 +102,11 @@
         margin-bottom: 15px;
       }
 
+      label {
+        font-family: "Poppins", serif;
+        color: colors.$text-heavy;
+      }
+
       input,
       select {
         display: block;

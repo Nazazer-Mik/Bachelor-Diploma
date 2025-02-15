@@ -2,13 +2,26 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/authentication.scss";
 import msLogo from "../assets/Microsoft-logo.png";
 import { useState } from "react";
+import $api from "../http/axios-client";
+import Organization from "../models/organization";
+
+async function fetchOrganizations() {
+  return (await $api.get("organizations")).data;
+}
 
 export const Route = createFileRoute("/_authentication/registration")({
+  loader: fetchOrganizations,
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const dataLoaded = Route.useLoaderData() as {
+    organizations: Organization[];
+  };
   const [page, setPage] = useState(1);
+
+  const showOrgs = () =>
+    dataLoaded.organizations.map((o) => <option key={o.id}>{o.name}</option>);
 
   return (
     <>
@@ -38,8 +51,8 @@ function RouteComponent() {
             <>
               <label htmlFor="organization">Choose your organization:</label>
               <select id="organizaiton">
-                <option>Ardingly</option>
-                <option>Something else</option>
+                <option></option>
+                {showOrgs()}
               </select>
               <label htmlFor="role"> Specify your current role: </label>
               <input type="text" id="role" placeholder="Current Role" />
