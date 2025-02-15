@@ -8,7 +8,7 @@ export default class AuthenticationController {
       const userData: UserDTO = req.body;
       CredentialsValidatorService.checkUserRegistrationData(userData);
 
-      res.status(200).json({});
+      res.send("OK");
     } catch (e) {
       next(e);
     }
