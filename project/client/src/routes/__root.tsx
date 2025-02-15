@@ -13,8 +13,8 @@ function RootComponent() {
   return (
     <>
       <div className="body-container">
-        {/* Use conditional rendering for auth pages */}
-        <Header />
+        {!location.match(/login|registration/i) && <Header />}
+
         <div className="main-part-wrapper">
           <Outlet />
         </div>

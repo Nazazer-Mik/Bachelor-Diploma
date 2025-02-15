@@ -17,8 +17,10 @@ import { Route as ReportingImport } from "./routes/reporting";
 import { Route as ProjectsImport } from "./routes/projects";
 import { Route as GroupsImport } from "./routes/groups";
 import { Route as ArchiveImport } from "./routes/archive";
+import { Route as AuthenticationImport } from "./routes/_authentication";
 import { Route as IndexImport } from "./routes/index";
-import { Route as AuthenticationIndexImport } from "./routes/authentication/index";
+import { Route as AuthenticationRegistrationImport } from "./routes/_authentication.registration";
+import { Route as AuthenticationLoginImport } from "./routes/_authentication.login";
 
 // Create/Update Routes
 
@@ -58,16 +60,29 @@ const ArchiveRoute = ArchiveImport.update({
   getParentRoute: () => rootRoute,
 } as any);
 
+const AuthenticationRoute = AuthenticationImport.update({
+  id: "/_authentication",
+  getParentRoute: () => rootRoute,
+} as any);
+
 const IndexRoute = IndexImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => rootRoute,
 } as any);
 
-const AuthenticationIndexRoute = AuthenticationIndexImport.update({
-  id: "/authentication/",
-  path: "/authentication/",
-  getParentRoute: () => rootRoute,
+const AuthenticationRegistrationRoute = AuthenticationRegistrationImport.update(
+  {
+    id: "/registration",
+    path: "/registration",
+    getParentRoute: () => AuthenticationRoute,
+  } as any
+);
+
+const AuthenticationLoginRoute = AuthenticationLoginImport.update({
+  id: "/login",
+  path: "/login",
+  getParentRoute: () => AuthenticationRoute,
 } as any);
 
 // Populate the FileRoutesByPath interface
@@ -79,6 +94,13 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/";
       preLoaderRoute: typeof IndexImport;
+      parentRoute: typeof rootRoute;
+    };
+    "/_authentication": {
+      id: "/_authentication";
+      path: "";
+      fullPath: "";
+      preLoaderRoute: typeof AuthenticationImport;
       parentRoute: typeof rootRoute;
     };
     "/archive": {
@@ -123,106 +145,139 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof UsersImport;
       parentRoute: typeof rootRoute;
     };
-    "/authentication/": {
-      id: "/authentication/";
-      path: "/authentication";
-      fullPath: "/authentication";
-      preLoaderRoute: typeof AuthenticationIndexImport;
-      parentRoute: typeof rootRoute;
+    "/_authentication/login": {
+      id: "/_authentication/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof AuthenticationLoginImport;
+      parentRoute: typeof AuthenticationImport;
+    };
+    "/_authentication/registration": {
+      id: "/_authentication/registration";
+      path: "/registration";
+      fullPath: "/registration";
+      preLoaderRoute: typeof AuthenticationRegistrationImport;
+      parentRoute: typeof AuthenticationImport;
     };
   }
 }
 
 // Create and export the route tree
 
+interface AuthenticationRouteChildren {
+  AuthenticationLoginRoute: typeof AuthenticationLoginRoute;
+  AuthenticationRegistrationRoute: typeof AuthenticationRegistrationRoute;
+}
+
+const AuthenticationRouteChildren: AuthenticationRouteChildren = {
+  AuthenticationLoginRoute: AuthenticationLoginRoute,
+  AuthenticationRegistrationRoute: AuthenticationRegistrationRoute,
+};
+
+const AuthenticationRouteWithChildren = AuthenticationRoute._addFileChildren(
+  AuthenticationRouteChildren
+);
+
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
+  "": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
-  "/authentication": typeof AuthenticationIndexRoute;
+  "/login": typeof AuthenticationLoginRoute;
+  "/registration": typeof AuthenticationRegistrationRoute;
 }
 
 export interface FileRoutesByTo {
   "/": typeof IndexRoute;
+  "": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
-  "/authentication": typeof AuthenticationIndexRoute;
+  "/login": typeof AuthenticationLoginRoute;
+  "/registration": typeof AuthenticationRegistrationRoute;
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute;
   "/": typeof IndexRoute;
+  "/_authentication": typeof AuthenticationRouteWithChildren;
   "/archive": typeof ArchiveRoute;
   "/groups": typeof GroupsRoute;
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
   "/users": typeof UsersRoute;
-  "/authentication/": typeof AuthenticationIndexRoute;
+  "/_authentication/login": typeof AuthenticationLoginRoute;
+  "/_authentication/registration": typeof AuthenticationRegistrationRoute;
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | "/"
+    | ""
     | "/archive"
     | "/groups"
     | "/projects"
     | "/reporting"
     | "/support"
     | "/users"
-    | "/authentication";
+    | "/login"
+    | "/registration";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
+    | ""
     | "/archive"
     | "/groups"
     | "/projects"
     | "/reporting"
     | "/support"
     | "/users"
-    | "/authentication";
+    | "/login"
+    | "/registration";
   id:
     | "__root__"
     | "/"
+    | "/_authentication"
     | "/archive"
     | "/groups"
     | "/projects"
     | "/reporting"
     | "/support"
     | "/users"
-    | "/authentication/";
+    | "/_authentication/login"
+    | "/_authentication/registration";
   fileRoutesById: FileRoutesById;
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
+  AuthenticationRoute: typeof AuthenticationRouteWithChildren;
   ArchiveRoute: typeof ArchiveRoute;
   GroupsRoute: typeof GroupsRoute;
   ProjectsRoute: typeof ProjectsRoute;
   ReportingRoute: typeof ReportingRoute;
   SupportRoute: typeof SupportRoute;
   UsersRoute: typeof UsersRoute;
-  AuthenticationIndexRoute: typeof AuthenticationIndexRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticationRoute: AuthenticationRouteWithChildren,
   ArchiveRoute: ArchiveRoute,
   GroupsRoute: GroupsRoute,
   ProjectsRoute: ProjectsRoute,
   ReportingRoute: ReportingRoute,
   SupportRoute: SupportRoute,
   UsersRoute: UsersRoute,
-  AuthenticationIndexRoute: AuthenticationIndexRoute,
 };
 
 export const routeTree = rootRoute
@@ -236,17 +291,24 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
+        "/_authentication",
         "/archive",
         "/groups",
         "/projects",
         "/reporting",
         "/support",
-        "/users",
-        "/authentication/"
+        "/users"
       ]
     },
     "/": {
       "filePath": "index.tsx"
+    },
+    "/_authentication": {
+      "filePath": "_authentication.tsx",
+      "children": [
+        "/_authentication/login",
+        "/_authentication/registration"
+      ]
     },
     "/archive": {
       "filePath": "archive.tsx"
@@ -266,8 +328,13 @@ export const routeTree = rootRoute
     "/users": {
       "filePath": "users.tsx"
     },
-    "/authentication/": {
-      "filePath": "authentication/index.tsx"
+    "/_authentication/login": {
+      "filePath": "_authentication.login.tsx",
+      "parent": "/_authentication"
+    },
+    "/_authentication/registration": {
+      "filePath": "_authentication.registration.tsx",
+      "parent": "/_authentication"
     }
   }
 }
