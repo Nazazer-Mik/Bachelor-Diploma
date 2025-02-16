@@ -27,6 +27,7 @@ function RouteComponent() {
       localStorage.setItem("userData", JSON.stringify(userData));
 
       setError("");
+      console.log(response.data.accessToken);
       await navigate({ to: "/" });
     } catch (e) {
       console.log(e);

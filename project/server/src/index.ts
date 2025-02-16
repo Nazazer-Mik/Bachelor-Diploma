@@ -14,6 +14,7 @@ const port = process.env.PORT || 3000;
 
 app.use(
   cors({
+    credentials: true,
     origin: process.env.CLIENT_ADDRESS,
   })
 );
@@ -21,7 +22,7 @@ app.use(cookieParser());
 app.use(express.json());
 
 app.use("/projects", AuthMiddleware, projectRoutes);
-app.use("/organizations", AuthMiddleware, organizationRoutes);
+app.use("/organizations", organizationRoutes);
 app.use("/authentication", authenticationRoutes);
 
 app.use(ErrorMiddleware);

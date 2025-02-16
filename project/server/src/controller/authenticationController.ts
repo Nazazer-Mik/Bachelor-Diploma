@@ -129,15 +129,14 @@ export default class AuthenticationController {
       const tokens = await TokenService.generateTokens(userDTO.toSafe());
       await TokenService.saveToken(credentialsDTO.email, tokens.refreshToken);
 
-      res.cookie("accessToken", tokens.accessToken, {
-        maxAge: 1000 * 60 * 30,
-      }); // 30 minutes
       res.cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
         maxAge: 1000 * 3600 * 24 * 7,
       }); // 7 days
 
-      res.status(200).json({ userData: userDTO.toSafe() });
+      res
+        .status(200)
+        .json({ userData: userDTO.toSafe(), accessToken: tokens.accessToken });
     } catch (e) {
       console.log("Login Error: " + e);
       next(e);
@@ -201,15 +200,14 @@ export default class AuthenticationController {
         tokens.refreshToken
       );
 
-      res.cookie("accessToken", tokens.accessToken, {
-        maxAge: 1000 * 60 * 30,
-      }); // 30 minutes
       res.cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
         maxAge: 1000 * 3600 * 24 * 7,
       }); // 7 days
 
-      res.status(200).json({ userData: userDTO.toSafe() });
+      res
+        .status(200)
+        .json({ userData: userDTO.toSafe(), accessToken: tokens.accessToken });
     } catch (e) {
       console.log("Refresh Token Error: " + e);
       next(e);
