@@ -39,4 +39,11 @@ export default class CredentialsModel {
       [email]
     );
   }
+
+  static async activateUser(activationLink: string) {
+    await pool.query(
+      "UPDATE credentials SET active=TRUE WHERE activationLink=$1",
+      [activationLink]
+    );
+  }
 }

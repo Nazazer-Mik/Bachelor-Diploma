@@ -12,4 +12,11 @@ export default class ApiError extends Error {
       "Email address is not activated. Please check your mailbox for activation link."
     );
   }
+
+  static InvalidActivationLink() {
+    return new ApiError(
+      403,
+      "Invalid activation link. Please contact IT Support."
+    );
+  }
 }

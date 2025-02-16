@@ -66,7 +66,7 @@ export default class AuthenticationController {
       const mailClient = new MailService();
       await mailClient.sendActivationMail(
         userDTO.email,
-        `${process.env.API_URL}/activate/${activationLink}`,
+        `${process.env.API_URL}/authentication/activate/${activationLink}`,
         userDTO.first_name
       );
 
@@ -153,6 +153,23 @@ export default class AuthenticationController {
       }
 
       res.send("OK");
+    } catch (e) {
+      console.log("Logout Error: " + e);
+      next(e);
+    }
+  }
+
+  static async activateUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const activationLink = req.params.link as string;
+
+      if (!activationLink) {
+        throw ApiError.InvalidActivationLink();
+      }
+
+      CredentialsModel.activateUser(activationLink);
+
+      res.redirect(process.env.CLIENT_ADDRESS + "/login");
     } catch (e) {
       console.log("Logout Error: " + e);
       next(e);
