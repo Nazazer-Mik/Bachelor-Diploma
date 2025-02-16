@@ -2,6 +2,7 @@ import "dotenv/config";
 import express, { Express, Request, Response } from "express";
 import ErrorMiddleware from "./middlewares/error-middleware";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 
 import projectRoutes from "./routes/projectRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
@@ -15,6 +16,7 @@ app.use(
     origin: process.env.CLIENT_ADDRESS,
   })
 );
+app.use(cookieParser());
 app.use(express.json());
 
 app.use("/projects", projectRoutes);

@@ -1,8 +1,8 @@
-import { UserDataSafe } from "../model/userModel";
 import jwt from "jsonwebtoken";
+import { SafeUser } from "../dtos/userDTO";
 
 class TokenService {
-  static async generateTokens(payload: UserDataSafe) {
+  static async generateTokens(payload: SafeUser) {
     const accessToken = await this.#generateAccessToken(payload);
     const refreshToken = await jwt.sign(
       payload,
@@ -57,7 +57,7 @@ class TokenService {
   //     }
   //   }
 
-  static async #generateAccessToken(payload: UserDataSafe) {
+  static async #generateAccessToken(payload: SafeUser) {
     return await jwt.sign(payload, process.env.JWT_ACCESS_KEY as string, {
       expiresIn: "30m",
     });

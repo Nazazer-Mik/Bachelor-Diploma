@@ -1,5 +1,5 @@
+import UserDTO from "../dtos/userDTO";
 import ValidationError from "../exceptions/validation-error";
-import { UserDTO } from "../model/userModel";
 
 const nameRegExp = /^[A-Za-z\s]{2,}$/;
 
@@ -79,11 +79,16 @@ export default class CredentialsValidatorService {
     }
   }
 
-  static checkUserRegistrationData(user: UserDTO) {
-    this.checkName(user.first_name, "Fisrt");
-    this.checkName(user.last_name, "Last");
-    this.checkEmail(user.email);
-    this.checkPassword(user.password);
+  static checkUserRegistrationData(user: UserDTO, part: number) {
+    if (part === 1) {
+      this.checkName(user.first_name, "Fisrt");
+      this.checkName(user.last_name, "Last");
+      this.checkEmail(user.email);
+      this.checkPassword(user.password);
+    } else {
+      this.checkOrganization(user.organizationName);
+      this.checkRole(user.role);
+    }
   }
 
   static checkUserLoginData(user: UserDTO) {

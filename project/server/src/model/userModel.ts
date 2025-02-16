@@ -1,6 +1,8 @@
 import { PoolClient } from "pg";
-import CredentialsModel, { Credentials } from "./credentialsModel";
+import CredentialsModel from "./credentialsModel";
 import { pool } from "./db";
+import UserDTO from "../dtos/userDTO";
+import CredentialsDTO from "../dtos/credentialsDTO";
 
 export interface User {
   id?: number;
@@ -10,22 +12,6 @@ export interface User {
   role: string;
   organization_fk?: number;
   created?: string;
-}
-
-export interface UserDTO {
-  first_name: string;
-  last_name: string;
-  email: string;
-  password: string;
-  role: string;
-  organization: string; // Name (Not ID)
-}
-
-export interface UserDataSafe {
-  first_name: string;
-  last_name: string;
-  email: string;
-  role: string;
 }
 
 export default class UserModel {
@@ -49,19 +35,19 @@ export default class UserModel {
         user.last_name,
         user.email,
         user.role,
-        user.organization,
+        user.organizationId,
       ]
     );
   }
 
   // insert brand new user Transaction
-  static async insertFullUser(user: UserDTO, c: Credentials) {
+  static async insertFullUser(user: UserDTO, credentials: CredentialsDTO) {
     const client = await pool.connect();
 
     try {
       await client.query("BEGIN");
 
-      await CredentialsModel.insertOne(c, client);
+      await CredentialsModel.insertOne(credentials, client);
       await this.insertOne(user, client);
 
       await client.query("COMMIT");
@@ -71,14 +57,5 @@ export default class UserModel {
     } finally {
       client.release();
     }
-  }
-
-  static covertToSafe(user: UserDTO): UserDataSafe {
-    return {
-      first_name: user.first_name,
-      last_name: user.last_name,
-      email: user.email,
-      role: user.role,
-    };
   }
 }
