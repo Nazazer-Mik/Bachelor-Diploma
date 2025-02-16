@@ -21,7 +21,7 @@ export default class CredentialsModel {
 
   static async insertOne(c: CredentialsDTO, client: PoolClient) {
     await client.query(
-      `INSERT INTO "credentials" ("email", "password", "activationLink") VALUES ($1, $2, $3);`,
+      `INSERT INTO "credentials" ("email", "password", "activation_link") VALUES ($1, $2, $3);`,
       [c.email, c.hashedPassword, c.activationLink]
     );
   }
@@ -35,14 +35,14 @@ export default class CredentialsModel {
 
   static async removeRefreshToken(email: string) {
     await pool.query(
-      "UPDATE credentials SET refresh_token=NULL WHERE email=$1",
+      "UPDATE credentials SET refresh_token=NULL WHERE email=$1;",
       [email]
     );
   }
 
   static async activateUser(activationLink: string) {
     await pool.query(
-      "UPDATE credentials SET active=TRUE WHERE activationLink=$1",
+      "UPDATE credentials SET active=TRUE WHERE activation_link=$1;",
       [activationLink]
     );
   }

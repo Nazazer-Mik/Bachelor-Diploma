@@ -167,7 +167,7 @@ export default class AuthenticationController {
         throw ApiError.InvalidActivationLink();
       }
 
-      CredentialsModel.activateUser(activationLink);
+      await CredentialsModel.activateUser(activationLink);
 
       res.redirect(process.env.CLIENT_ADDRESS + "/login");
     } catch (e) {
