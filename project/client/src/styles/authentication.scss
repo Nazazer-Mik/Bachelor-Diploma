@@ -111,6 +111,10 @@
         margin-bottom: 15px;
       }
 
+      .inputs > * {
+        margin-bottom: 15px;
+      }
+
       label {
         font-family: "Poppins", serif;
         color: colors.$text-heavy;
@@ -199,10 +203,12 @@
       font-family: "Montserrat", serif;
       color: colors.$text-heavy;
       font-size: 1.5rem;
+      font-weight: 500;
     }
 
     p {
       margin-top: 0 !important;
+      margin-bottom: 25px;
     }
   }
 }

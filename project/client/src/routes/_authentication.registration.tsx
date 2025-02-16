@@ -64,51 +64,55 @@ function RouteComponent() {
       {page !== 3 && <h1>Create Account</h1>}
       <div className="form-container">
         <form autoComplete="on" onSubmit={handleSubmit(processNextAction)}>
-          {page === 1 && (
-            <>
-              <input
-                type="text"
-                placeholder="First Name"
-                maxLength={25}
-                {...register("first_name")}
-              />
-              <input
-                type="text"
-                placeholder="Last Name"
-                maxLength={25}
-                {...register("last_name")}
-              />
-              <input
-                type="email"
-                placeholder="Email"
-                maxLength={50}
-                {...register("email")}
-              />
-              <input
-                type="password"
-                placeholder="Password"
-                maxLength={25}
-                {...register("password")}
-              />
-            </>
-          )}
-          {page === 2 && (
-            <>
-              <label htmlFor="organization">Choose your organization:</label>
-              <select id="organizaiton" {...register("organization")}>
-                <option></option>
-                {showOrgs()}
-              </select>
-              <label htmlFor="role"> Specify your current role: </label>
-              <input
-                type="text"
-                id="role"
-                placeholder="Current Role"
-                maxLength={25}
-                {...register("role")}
-              />
-            </>
-          )}
+          <div
+            style={{ height: page === 1 ? "auto" : 0, overflow: "hidden" }}
+            className="inputs"
+          >
+            <input
+              type="text"
+              placeholder="First Name"
+              maxLength={25}
+              {...register("first_name")}
+            />
+            <input
+              type="text"
+              placeholder="Last Name"
+              maxLength={25}
+              {...register("last_name")}
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              maxLength={50}
+              {...register("email")}
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              maxLength={25}
+              {...register("password")}
+            />
+          </div>
+
+          <div
+            style={{ height: page === 2 ? "auto" : 0, overflow: "hidden" }}
+            className="inputs"
+          >
+            <label htmlFor="organization">Choose your organization:</label>
+            <select id="organizaiton" {...register("organization")}>
+              <option></option>
+              {showOrgs()}
+            </select>
+            <label htmlFor="role"> Specify your current role: </label>
+            <input
+              type="text"
+              id="role"
+              placeholder="Current Role"
+              maxLength={25}
+              {...register("role")}
+            />
+          </div>
+
           {page !== 3 && (
             <>
               <div className="error-block">{error}</div>
