@@ -1,3 +1,4 @@
+import CredentialsDTO from "../dtos/credentialsDTO";
 import UserDTO from "../dtos/userDTO";
 import ValidationError from "../exceptions/validation-error";
 
@@ -91,8 +92,12 @@ export default class CredentialsValidatorService {
     }
   }
 
-  static checkUserLoginData(user: UserDTO) {
-    this.checkEmail(user.email);
-    this.checkPassword(user.password);
+  static checkUserLoginData(user: UserDTO | CredentialsDTO) {
+    try {
+      this.checkEmail(user.email);
+      this.checkPassword(user.password as string);
+    } catch (e) {
+      throw ValidationError.InvalidUserField("Invalid syntax of credentials.");
+    }
   }
 }

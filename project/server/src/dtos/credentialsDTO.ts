@@ -1,6 +1,7 @@
 export default class CredentialsDTO {
   email: string;
-  password: string;
+  password?: string;
+  hashedPassword?: string;
   refreshToken?: string;
   activationLink?: string;
   active?: boolean;
@@ -8,6 +9,7 @@ export default class CredentialsDTO {
   constructor(model: any) {
     this.email = model.email;
     this.password = model.password;
+    this.hashedPassword = model.hashedPassword;
     this.refreshToken = model.refreshToken;
     this.activationLink = model.activationLink;
   }

@@ -7,6 +7,8 @@ import TokenService from "../services/token-service";
 import OrganizationModel from "../model/organizationModel";
 import UserDTO from "../dtos/userDTO";
 import CredentialsDTO from "../dtos/credentialsDTO";
+import CredentialsModel, { Credentials } from "../model/credentialsModel";
+import ApiError from "../exceptions/api-error";
 
 export interface UserInput {
   first_name: string;
@@ -62,7 +64,7 @@ export default class AuthenticationController {
       // Insert everything into DB (Transaction)
       const credentialsDTO = new CredentialsDTO({
         email: userDTO.email,
-        password: hashedPassword,
+        hashedPassword,
         activationLink,
       });
       await UserModel.insertFullUser(userDTO, credentialsDTO);
@@ -73,12 +75,66 @@ export default class AuthenticationController {
       next(e);
     }
   }
+
+  static async loginUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const credentialsDTO = new CredentialsDTO(req.body);
+
+      // Validate format
+      CredentialsValidatorService.checkUserLoginData(credentialsDTO);
+
+      // Check user exists
+      const credentialsRecords = await CredentialsModel.getByEmail(
+        credentialsDTO.email
+      );
+      if (credentialsRecords.length === 0) {
+        throw ValidationError.InvalidUserField(
+          "This email address is not registered."
+        );
+      }
+
+      // Check passwords match
+      const record: Credentials = credentialsRecords[0];
+      const passwordsSame = await bcrypt.compare(
+        credentialsDTO.password as string,
+        record.password as string
+      );
+
+      if (!passwordsSame) {
+        throw ValidationError.InvalidUserField(
+          "Invalid syntax of credentials."
+        );
+      }
+
+      // Check user confirmed email address
+      if (!record.active) {
+        throw ApiError.EmailNotVerified();
+      }
+
+      // Get user data
+      const userDTO = new UserDTO(
+        (await UserModel.getByEmail(credentialsDTO.email))[0]
+      );
+
+      // Generate tokens and save refreshToken
+      const tokens = await TokenService.generateTokens(userDTO.toSafe());
+      await CredentialsModel.replaceRefreshToken(
+        credentialsDTO.email,
+        tokens.refreshToken
+      );
+
+      res.cookie("accessToken", tokens.accessToken, {
+        maxAge: 1000 * 60 * 30,
+      }); // 30 minutes
+      res.cookie("refreshToken", tokens.refreshToken, {
+        httpOnly: true,
+        maxAge: 1000 * 3600 * 24 * 7,
+      }); // 7 days
+
+      res.status(200).json({ userData: userDTO.toSafe() });
+    } catch (e) {
+      console.log("Registration Error: " + e);
+      next(e);
+    }
+  }
 }
-
-// For LOGIN ONLY
-// const tokens = await TokenService.generateTokens(userDTO.toSafe());
-
-// res.cookie("refreshToken", tokens.refreshToken, {
-//     httpOnly: true,
-//     maxAge: 1000 * 3600 * 24 * 30,
-//   }); // 30d

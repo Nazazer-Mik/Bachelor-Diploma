@@ -7,7 +7,7 @@ class TokenService {
     const refreshToken = await jwt.sign(
       payload,
       process.env.JWT_REFRESH_KEY as string,
-      { expiresIn: "30d" }
+      { expiresIn: "7d" }
     );
 
     return {
@@ -43,7 +43,7 @@ class TokenService {
 
   //   static async validateAccessToken(token: string) {
   //     try {
-  //       return await verify(token, process.env.JWT_ACCESS_KEY as string);
+  //       return await jwt.verify(token, process.env.JWT_ACCESS_KEY as string);
   //     } catch (e) {
   //       return null;
   //     }
@@ -51,7 +51,7 @@ class TokenService {
 
   //   static async validateRefreshToken(token: string) {
   //     try {
-  //       return await verify(token, process.env.JWT_REFRESH_KEY as string);
+  //       return await jwt.verify(token, process.env.JWT_REFRESH_KEY as string);
   //     } catch (e) {
   //       return null;
   //     }

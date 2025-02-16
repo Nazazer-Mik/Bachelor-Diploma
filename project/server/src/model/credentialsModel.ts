@@ -1,19 +1,35 @@
 import { PoolClient } from "pg";
 import { pool } from "./db";
+import CredentialsDTO from "../dtos/credentialsDTO";
 
 export interface Credentials {
   email: string;
-  password: string;
+  password?: string;
   refreshToken?: string;
   activationLink?: string;
   active?: boolean;
 }
 
 export default class CredentialsModel {
-  static async insertOne(c: Credentials, client: PoolClient) {
+  static async getByEmail(email: string) {
+    const result = await pool.query(
+      "SELECT * FROM credentials WHERE email=$1;",
+      [email]
+    );
+    return result.rows;
+  }
+
+  static async insertOne(c: CredentialsDTO, client: PoolClient) {
     await client.query(
       `INSERT INTO "credentials" ("email", "password", "activationLink") VALUES ($1, $2, $3);`,
-      [c.email, c.password, c.activationLink]
+      [c.email, c.hashedPassword, c.activationLink]
+    );
+  }
+
+  static async replaceRefreshToken(email: string, token: string) {
+    await pool.query(
+      "UPDATE credentials SET refresh_token=$1 WHERE email=$2;",
+      [token, email]
     );
   }
 }
