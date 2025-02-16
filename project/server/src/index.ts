@@ -7,6 +7,7 @@ import cookieParser from "cookie-parser";
 import projectRoutes from "./routes/projectRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
 import authenticationRoutes from "./routes/authenticationRouter";
+import AuthMiddleware from "./middlewares/auth-middleware";
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
@@ -19,8 +20,8 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 
-app.use("/projects", projectRoutes);
-app.use("/organizations", organizationRoutes);
+app.use("/projects", AuthMiddleware, projectRoutes);
+app.use("/organizations", AuthMiddleware, organizationRoutes);
 app.use("/authentication", authenticationRoutes);
 
 app.use(ErrorMiddleware);

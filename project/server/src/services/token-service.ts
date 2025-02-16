@@ -37,13 +37,13 @@ class TokenService {
     await CredentialsModel.removeRefreshToken(email);
   }
 
-  //   static async validateAccessToken(token: string) {
-  //     try {
-  //       return await jwt.verify(token, process.env.JWT_ACCESS_KEY as string);
-  //     } catch (e) {
-  //       return null;
-  //     }
-  //   }
+  static async validateAccessToken(token: string) {
+    try {
+      return await jwt.verify(token, process.env.JWT_ACCESS_KEY as string);
+    } catch (e) {
+      return null;
+    }
+  }
 
   static async validateRefreshToken(token: string) {
     try {

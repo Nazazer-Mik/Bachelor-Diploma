@@ -201,6 +201,9 @@ export default class AuthenticationController {
         tokens.refreshToken
       );
 
+      res.cookie("accessToken", tokens.accessToken, {
+        maxAge: 1000 * 60 * 30,
+      }); // 30 minutes
       res.cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
         maxAge: 1000 * 3600 * 24 * 7,
