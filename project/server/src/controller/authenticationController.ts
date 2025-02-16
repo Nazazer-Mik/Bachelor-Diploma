@@ -55,28 +55,30 @@ export default class AuthenticationController {
         );
       }
 
-      // Prepare password, activation link and tokens
+      // Prepare password and activation link
       const hashedPassword = await bcrypt.hash(userDTO.password, 8);
       const activationLink = crypto.randomUUID();
-      const tokens = await TokenService.generateTokens(userDTO.toSafe());
 
       // Insert everything into DB (Transaction)
       const credentialsDTO = new CredentialsDTO({
         email: userDTO.email,
         password: hashedPassword,
-        refreshToken: tokens.refreshToken,
         activationLink,
       });
       await UserModel.insertFullUser(userDTO, credentialsDTO);
 
-      res.cookie("refreshToken", tokens.refreshToken, {
-        httpOnly: true,
-        maxAge: 1000 * 3600 * 24 * 30,
-      }); // 30d
-
       res.send("OK");
     } catch (e) {
+      console.log("Registration Error: " + e);
       next(e);
     }
   }
 }
+
+// For LOGIN ONLY
+// const tokens = await TokenService.generateTokens(userDTO.toSafe());
+
+// res.cookie("refreshToken", tokens.refreshToken, {
+//     httpOnly: true,
+//     maxAge: 1000 * 3600 * 24 * 30,
+//   }); // 30d

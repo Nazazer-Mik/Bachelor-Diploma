@@ -12,8 +12,8 @@ export interface Credentials {
 export default class CredentialsModel {
   static async insertOne(c: Credentials, client: PoolClient) {
     await client.query(
-      `INSERT INTO "credentials" ("email", "password", "refresh_token", "activationLink") VALUES ($1, $2, $3, $4);`,
-      [c.email, c.password, c.refreshToken, c.activationLink]
+      `INSERT INTO "credentials" ("email", "password", "activationLink") VALUES ($1, $2, $3);`,
+      [c.email, c.password, c.activationLink]
     );
   }
 }
