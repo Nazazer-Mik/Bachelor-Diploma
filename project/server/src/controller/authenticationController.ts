@@ -9,6 +9,7 @@ import UserDTO from "../dtos/userDTO";
 import CredentialsDTO from "../dtos/credentialsDTO";
 import CredentialsModel, { Credentials } from "../model/credentialsModel";
 import ApiError from "../exceptions/api-error";
+import MailService from "../services/mail-service";
 
 export interface UserInput {
   first_name: string;
@@ -61,6 +62,14 @@ export default class AuthenticationController {
       const hashedPassword = await bcrypt.hash(userDTO.password, 8);
       const activationLink = crypto.randomUUID();
 
+      // Send activation email
+      const mailClient = new MailService();
+      await mailClient.sendActivationMail(
+        userDTO.email,
+        `${process.env.API_URL}/activate/${activationLink}`,
+        userDTO.first_name
+      );
+
       // Insert everything into DB (Transaction)
       const credentialsDTO = new CredentialsDTO({
         email: userDTO.email,
@@ -107,9 +116,9 @@ export default class AuthenticationController {
       }
 
       // Check user confirmed email address
-      //   if (!record.active) {
-      //     throw ApiError.EmailNotVerified();
-      //   }
+      if (!record.active) {
+        throw ApiError.EmailNotVerified();
+      }
 
       // Get user data
       const userDTO = new UserDTO(
