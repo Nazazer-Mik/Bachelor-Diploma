@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
 import { SafeUser } from "../dtos/userDTO";
+import CredentialsModel from "../model/credentialsModel";
 
 class TokenService {
   static async generateTokens(payload: SafeUser) {
@@ -16,14 +17,9 @@ class TokenService {
     };
   }
 
-  //   static async saveToken(userId: ObjectId, refreshToken: string) {
-  //     const found = await findTokenAndUpdate(client, userId, refreshToken);
-  //     if (found) {
-  //       return;
-  //     }
-
-  //     await insertNewToken(client, { userId, token: refreshToken });
-  //   }
+  static async saveToken(email: string, refreshToken: string) {
+    await CredentialsModel.replaceRefreshToken(email, refreshToken);
+  }
 
   //   static async getTokens(payload: UserData) {
   //     const accessToken = await this.#generateAccessToken(payload);
@@ -37,9 +33,9 @@ class TokenService {
   //     throw new Error("No token found for user: " + payload.name);
   //   }
 
-  //   static async removeToken(refreshToken: string) {
-  //     await removeToken(client, refreshToken);
-  //   }
+  static async removeToken(email: string) {
+    await CredentialsModel.removeRefreshToken(email);
+  }
 
   //   static async validateAccessToken(token: string) {
   //     try {

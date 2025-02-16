@@ -32,4 +32,11 @@ export default class CredentialsModel {
       [token, email]
     );
   }
+
+  static async removeRefreshToken(email: string) {
+    await pool.query(
+      "UPDATE credentials SET refresh_token=NULL WHERE email=$1",
+      [email]
+    );
+  }
 }

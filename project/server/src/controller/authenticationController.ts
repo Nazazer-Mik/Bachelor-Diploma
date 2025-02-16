@@ -107,9 +107,9 @@ export default class AuthenticationController {
       }
 
       // Check user confirmed email address
-      if (!record.active) {
-        throw ApiError.EmailNotVerified();
-      }
+      //   if (!record.active) {
+      //     throw ApiError.EmailNotVerified();
+      //   }
 
       // Get user data
       const userDTO = new UserDTO(
@@ -118,10 +118,7 @@ export default class AuthenticationController {
 
       // Generate tokens and save refreshToken
       const tokens = await TokenService.generateTokens(userDTO.toSafe());
-      await CredentialsModel.replaceRefreshToken(
-        credentialsDTO.email,
-        tokens.refreshToken
-      );
+      await TokenService.saveToken(credentialsDTO.email, tokens.refreshToken);
 
       res.cookie("accessToken", tokens.accessToken, {
         maxAge: 1000 * 60 * 30,
@@ -134,6 +131,21 @@ export default class AuthenticationController {
       res.status(200).json({ userData: userDTO.toSafe() });
     } catch (e) {
       console.log("Login Error: " + e);
+      next(e);
+    }
+  }
+
+  static async logoutUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const email = req.query.email as string;
+
+      if (email) {
+        await TokenService.removeToken(email);
+      }
+
+      res.send("OK");
+    } catch (e) {
+      console.log("Logout Error: " + e);
       next(e);
     }
   }
