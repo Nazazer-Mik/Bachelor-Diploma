@@ -133,7 +133,7 @@ export default class AuthenticationController {
 
       res.status(200).json({ userData: userDTO.toSafe() });
     } catch (e) {
-      console.log("Registration Error: " + e);
+      console.log("Login Error: " + e);
       next(e);
     }
   }

@@ -11,6 +11,12 @@ function RouteComponent() {
       <div className="auth-window">
         <Outlet />
       </div>
+      <div className="logo-section">
+        <img src="logo-main.jpg" alt="Logo image" />
+        <span>
+          Take<em>@</em>Vote
+        </span>
+      </div>
     </div>
   );
 }
