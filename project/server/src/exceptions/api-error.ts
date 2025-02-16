@@ -19,4 +19,8 @@ export default class ApiError extends Error {
       "Invalid activation link. Please contact IT Support."
     );
   }
+
+  static UnauthorizedError() {
+    return new ApiError(401, "User is unauthorized.");
+  }
 }

@@ -46,4 +46,14 @@ export default class CredentialsModel {
       [activationLink]
     );
   }
+
+  static async getCredentialsByRefreshToken(
+    refreshToken: string
+  ): Promise<Credentials> {
+    const result = await pool.query(
+      "SELECT * FROM credentials WHERE refresh_token=$1;",
+      [refreshToken]
+    );
+    return result.rows[0];
+  }
 }
