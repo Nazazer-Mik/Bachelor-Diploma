@@ -17,12 +17,12 @@ export const Route = createRootRoute({
 function RootComponent() {
   const navigate = useNavigate({ from: "/" });
   const location = useLocation().pathname;
-  const accessToken = useAuthStore((state) => state.accessToken);
   const checkAuth = useAuthStore((state) => state.checkAuth);
 
   useEffect(() => {
     (async () => {
       let authed = false;
+      const accessToken = localStorage.getItem("accessToken");
 
       if (accessToken) {
         authed = await checkAuth();

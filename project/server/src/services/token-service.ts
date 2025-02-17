@@ -21,18 +21,6 @@ class TokenService {
     await CredentialsModel.replaceRefreshToken(email, refreshToken);
   }
 
-  //   static async getTokens(payload: UserData) {
-  //     const accessToken = await this.#generateAccessToken(payload);
-  //     const tokenRecord = await findTokenByUserId(client, payload.userId);
-
-  //     if (tokenRecord) {
-  //       const refreshToken = tokenRecord.token;
-  //       return { accessToken, refreshToken };
-  //     }
-
-  //     throw new Error("No token found for user: " + payload.name);
-  //   }
-
   static async removeToken(email: string) {
     await CredentialsModel.removeRefreshToken(email);
   }

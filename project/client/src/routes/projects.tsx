@@ -3,12 +3,21 @@ import "../styles/projects.scss";
 import TopBar from "../components/TopBar";
 import Folder from "../components/Folder";
 import ProjectTile from "../components/ProjectTile";
+import $api from "../http/axios-client";
+
+async function loadProjects() {
+  return await $api.get("projects");
+}
 
 export const Route = createFileRoute("/")({
+  loader: loadProjects,
   component: ProjectsComponent,
 });
 
 function ProjectsComponent() {
+  const projects = Route.useLoaderData();
+  console.log(projects);
+
   return (
     <div className="projects">
       <TopBar color="secondary" />

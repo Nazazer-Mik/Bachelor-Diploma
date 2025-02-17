@@ -9,7 +9,6 @@ import { Dispatch, SetStateAction } from "react";
 type authStoreState = {
   user: UserDataSafe | null;
   isAuth: boolean;
-  accessToken: string | null;
 };
 
 type authStoreAction = {
@@ -25,88 +24,87 @@ type authStoreAction = {
 
 const useAuthStore = create<authStoreState & authStoreAction>()(
   devtools(
-    persist(
-      (set, get) => ({
-        user: null,
-        isAuth: false,
-        accessToken: null,
-        login: async (email: string, password: string) => {
-          try {
-            const response = await $api.post("authentication/login", {
-              email,
-              password,
-            });
-            const userData = response.data.userData as UserDataSafe;
-            const accessToken = response.data.accessToken;
+    (set, get) => ({
+      user: null,
+      isAuth: false,
+      accessToken: null,
+      login: async (email: string, password: string) => {
+        try {
+          const response = await $api.post("authentication/login", {
+            email,
+            password,
+          });
+          const userData = response.data.userData as UserDataSafe;
+          const accessToken = response.data.accessToken;
 
-            set((state) => ({
-              user: userData,
-              accessToken,
-              isAuth: true,
-            }));
+          set((state) => ({
+            user: userData,
+            isAuth: true,
+          }));
+          localStorage.setItem("accessToken", accessToken);
 
-            return "";
-          } catch (e) {
-            console.log(e);
+          return "";
+        } catch (e) {
+          console.log(e);
 
-            if (e instanceof AxiosError) {
-              if (e.status === 400) {
-                return e.response?.data.fieldInfo;
-              } else if (e.status === 403) {
-                return e.response?.data.message;
-              }
+          if (e instanceof AxiosError) {
+            if (e.status === 400) {
+              return e.response?.data.fieldInfo;
+            } else if (e.status === 403) {
+              return e.response?.data.message;
             }
           }
-        },
-        register: async (
-          data: registrationFieldInputs,
-          page: number,
-          setPage: Dispatch<SetStateAction<number>>
-        ) => {
-          try {
-            const response = await $api.post("authentication/registration", {
-              userData: data,
-              part: page,
-            });
+        }
+      },
+      register: async (
+        data: registrationFieldInputs,
+        page: number,
+        setPage: Dispatch<SetStateAction<number>>
+      ) => {
+        try {
+          const response = await $api.post("authentication/registration", {
+            userData: data,
+            part: page,
+          });
 
-            setPage(page + 1);
+          setPage(page + 1);
 
-            return "";
-          } catch (e) {
-            if (e instanceof AxiosError) {
-              if (e.status === 400) {
-                return e.response?.data.fieldInfo;
-              } else if (e.status === 500) {
-                return e.response?.data.message;
-              }
+          return "";
+        } catch (e) {
+          if (e instanceof AxiosError) {
+            if (e.status === 400) {
+              return e.response?.data.fieldInfo;
+            } else if (e.status === 500) {
+              return e.response?.data.message;
             }
           }
-        },
-        checkAuth: async () => {
-          try {
-            const response = await $api.get("authentication/refresh");
+        }
+      },
+      checkAuth: async () => {
+        try {
+          const response = await $api.get("authentication/refresh");
 
-            set((state) => ({
-              user: response.data.userData,
-              accessToken: response.data.accessToken,
-              isAuth: true,
-            }));
+          set((state) => ({
+            user: response.data.userData,
+            isAuth: true,
+          }));
+          localStorage.setItem("accessToken", response.data.accessToken);
 
-            return true;
-          } catch (e) {
-            console.log(e);
-            get().logout();
-            return false;
-          }
-        },
-        logout: () =>
-          set(() => ({ user: null, isAuth: false, accessToken: null })),
-      }),
-      {
-        name: "auth-storage",
-        partialize: (state) => ({ accessToken: state.accessToken }),
-      }
-    )
+          return true;
+        } catch (e) {
+          console.log(e);
+          get().logout();
+          return false;
+        }
+      },
+      logout: () => {
+        localStorage.removeItem("accessToken");
+        set(() => ({ user: null, isAuth: false }));
+      },
+    }),
+    {
+      name: "auth-storage",
+    }
   )
 );
 
