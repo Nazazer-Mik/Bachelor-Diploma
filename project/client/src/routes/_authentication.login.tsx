@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import $api from "../http/axios-client";
 import { AxiosError } from "axios";
 import { UserDataSafe } from "../models/user";
+import useAuthStore from "../store/authStore";
 
 type Inputs = {
   email: string;
@@ -19,27 +20,14 @@ function RouteComponent() {
   const { register, handleSubmit } = useForm<Inputs>();
   const [error, setError] = useState("");
   const navigate = useNavigate({ from: "/login" });
+  const login = useAuthStore((state) => state.login);
 
   const processLogin = async (data: Inputs) => {
-    try {
-      const response = await $api.post("authentication/login", data);
-      const userData = response.data.userData as UserDataSafe;
-      const accessToken = response.data.accessToken;
-      // localStorage.setItem("userData", JSON.stringify(userData));
-      // localStorage.setItem("accessToken", accessToken);
+    const result = await login(data.email, data.password);
+    setError(result);
 
-      setError("");
+    if (!result) {
       await navigate({ to: "/" });
-    } catch (e) {
-      console.log(e);
-
-      if (e instanceof AxiosError) {
-        if (e.status === 400) {
-          setError(e.response?.data.fieldInfo);
-        } else if (e.status === 403) {
-          setError(e.response?.data.message);
-        }
-      }
     }
   };
 

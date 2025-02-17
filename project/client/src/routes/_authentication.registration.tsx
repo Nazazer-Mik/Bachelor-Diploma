@@ -7,12 +7,13 @@ import Organization from "../models/organization";
 import { useForm } from "react-hook-form";
 import { AxiosError } from "axios";
 import { SiTicktick } from "react-icons/si";
+import useAuthStore from "../store/authStore";
 
 async function fetchOrganizations() {
   return (await $api.get("organizations")).data;
 }
 
-type Inputs = {
+export type registrationFieldInputs = {
   first_name: string;
   last_name: string;
   email: string;
@@ -31,31 +32,16 @@ function RouteComponent() {
     organizations: Organization[];
   };
   const [page, setPage] = useState(1);
-  const { register, handleSubmit } = useForm<Inputs>();
+  const { register, handleSubmit } = useForm<registrationFieldInputs>();
   const [error, setError] = useState("");
+  const registration = useAuthStore((state) => state.register);
 
   const showOrgs = () =>
     dataLoaded.organizations.map((o) => <option key={o.id}>{o.name}</option>);
 
-  const processNextAction = async (data: Inputs) => {
-    try {
-      const response = await $api.post("authentication/registration", {
-        userData: data,
-        part: page,
-      });
-
-      setPage(page + 1);
-
-      setError("");
-    } catch (e) {
-      if (e instanceof AxiosError) {
-        if (e.status === 400) {
-          setError(e.response?.data.fieldInfo);
-        } else if (e.status === 500) {
-          setError(e.response?.data.message);
-        }
-      }
-    }
+  const processNextAction = async (data: registrationFieldInputs) => {
+    const result = await registration(data, page, setPage);
+    setError(result);
   };
 
   return (
