@@ -24,10 +24,11 @@ function RouteComponent() {
     try {
       const response = await $api.post("authentication/login", data);
       const userData = response.data.userData as UserDataSafe;
-      localStorage.setItem("userData", JSON.stringify(userData));
+      const accessToken = response.data.accessToken;
+      // localStorage.setItem("userData", JSON.stringify(userData));
+      // localStorage.setItem("accessToken", accessToken);
 
       setError("");
-      console.log(response.data.accessToken);
       await navigate({ to: "/" });
     } catch (e) {
       console.log(e);
@@ -35,6 +36,8 @@ function RouteComponent() {
       if (e instanceof AxiosError) {
         if (e.status === 400) {
           setError(e.response?.data.fieldInfo);
+        } else if (e.status === 403) {
+          setError(e.response?.data.message);
         }
       }
     }

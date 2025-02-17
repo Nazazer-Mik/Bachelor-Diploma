@@ -2,6 +2,8 @@ import { Outlet, createRootRoute, useLocation } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/router-devtools";
 import Header from "../components/Header";
 import "../styles/root.scss";
+import { useEffect } from "react";
+import useAuthStore from "../store/authStore";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -9,6 +11,14 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   const location = useLocation().pathname;
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const checkAuth = useAuthStore((state) => state.checkAuth);
+
+  useEffect(() => {
+    if (accessToken) {
+      checkAuth();
+    }
+  }, []);
 
   return (
     <>

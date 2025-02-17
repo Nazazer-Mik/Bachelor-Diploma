@@ -39,7 +39,6 @@ function RouteComponent() {
 
   const processNextAction = async (data: Inputs) => {
     try {
-      console.log(data);
       const response = await $api.post("authentication/registration", {
         userData: data,
         part: page,
