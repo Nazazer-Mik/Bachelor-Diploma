@@ -13,13 +13,14 @@ type authStoreState = {
 };
 
 type authStoreAction = {
-  checkAuth: () => void;
+  checkAuth: () => Promise<boolean>;
   login: (email: string, password: string) => Promise<string>;
   register: (
     data: registrationFieldInputs,
     page: number,
     setPage: Dispatch<SetStateAction<number>>
   ) => Promise<string>;
+  logout: () => void;
 };
 
 const useAuthStore = create<authStoreState & authStoreAction>()(
@@ -82,11 +83,24 @@ const useAuthStore = create<authStoreState & authStoreAction>()(
           }
         },
         checkAuth: async () => {
-          // SEND REFRESH TOKEN /authentication/refresh
-          // SUCCESS: UPDATE STORE
-          // CATCH: REDIRECT TO LOGIN PAGE
-          console.log("SEND REFRESH TOKEN");
+          try {
+            const response = await $api.get("authentication/refresh");
+
+            set((state) => ({
+              user: response.data.userData,
+              accessToken: response.data.accessToken,
+              isAuth: true,
+            }));
+
+            return true;
+          } catch (e) {
+            console.log(e);
+            get().logout();
+            return false;
+          }
         },
+        logout: () =>
+          set(() => ({ user: null, isAuth: false, accessToken: null })),
       }),
       {
         name: "auth-storage",
