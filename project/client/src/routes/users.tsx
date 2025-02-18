@@ -20,6 +20,7 @@ function RouteComponent() {
 
   const setPageSize = useUsersStore((state) => state.setPageSize);
   const setPageNumber = useUsersStore((state) => state.setPageNumber);
+  const setSortBy = useUsersStore((state) => state.setSortBy);
 
   useEffect(() => {
     fetchUsers();
@@ -33,9 +34,9 @@ function RouteComponent() {
         <div className="sort-bar">
           <SortBox
             name="Sort By"
-            options={["First Name", "Last Name", "Role Up", "Role Down"]}
-            property="First Name"
-            setProperty={() => {}}
+            options={["First Name", "Last Name", "Join date"]}
+            property={pageSettings.sort}
+            setProperty={setSortBy}
           />
           <SortBox
             name="Users per page"

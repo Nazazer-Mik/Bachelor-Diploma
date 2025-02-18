@@ -7,6 +7,7 @@ type usersStoreState = {
   resultSettings: {
     pageNumber: number;
     pageSize: number;
+    sort: string;
   };
 
   users: string[][] | null;
@@ -17,6 +18,7 @@ type usersStoreAction = {
   fetchUsers: () => void;
   setPageSize: (val: any) => void;
   setPageNumber: (num: number) => void;
+  setSortBy: (val: string) => void;
 };
 
 const useUsersStore = create<usersStoreState & usersStoreAction>()(
@@ -26,6 +28,7 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
         resultSettings: {
           pageNumber: 1,
           pageSize: 25,
+          sort: "first_name",
         },
         totalPages: 1,
         users: null,
@@ -52,6 +55,7 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
         setPageSize: (val: any) =>
           set((state) => ({
             resultSettings: {
+              ...state.resultSettings,
               pageNumber: 1,
               pageSize: Number(val),
             },
@@ -59,8 +63,19 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
         setPageNumber: (num: number) => {
           set((state) => ({
             resultSettings: {
+              ...state.resultSettings,
               pageNumber: num,
-              pageSize: state.resultSettings.pageSize,
+            },
+          }));
+        },
+        setSortBy: (val: string) => {
+          let field = val.toLowerCase().replaceAll(" ", "_");
+          field = field === "join_date" ? "created" : field;
+
+          set((state) => ({
+            resultSettings: {
+              ...state.resultSettings,
+              sort: field,
             },
           }));
         },

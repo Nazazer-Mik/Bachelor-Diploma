@@ -61,10 +61,14 @@ export default class UserModel {
 
   static async getPagesMainData(
     pageNumber: number,
-    pageSize: number
+    pageSize: number,
+    sort: string
   ): Promise<Omit<User, "organization_fk" | "created">[]> {
+    const orderTypes = ["first_name", "last_name", "created"];
+    const order = orderTypes.includes(sort) ? sort : "id";
+
     const result = await pool.query(
-      "SELECT id, first_name, last_name, role, email_fk FROM users OFFSET $1 LIMIT $2;",
+      `SELECT id, first_name, last_name, role, email_fk FROM users ORDER BY ${order} OFFSET $1 LIMIT $2;`,
       [pageSize * (pageNumber - 1), pageSize]
     );
 

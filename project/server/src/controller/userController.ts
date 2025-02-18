@@ -5,7 +5,7 @@ import ValidationError from "../exceptions/validation-error";
 export default class UserController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
     try {
-      const { pageSize, pageNumber } = req.query;
+      const { pageSize, pageNumber, sort } = req.query;
 
       if (!pageNumber || !pageSize) {
         throw ValidationError.InvalidReqParams();
@@ -13,7 +13,8 @@ export default class UserController {
 
       const users = await UserModel.getPagesMainData(
         Number(pageNumber),
-        Number(pageSize)
+        Number(pageSize),
+        String(sort)
       );
       const usersConverted = users.map((u) => ({
         id: u.id,
