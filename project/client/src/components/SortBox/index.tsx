@@ -18,7 +18,9 @@ export default function SortBox({
       <p>{name}</p>
       <select onChange={(e) => setProperty(e.target.value)} value={property}>
         {options.map((o) => (
-          <option key={o}>{o}</option>
+          <option key={o} value={o}>
+            {o}
+          </option>
         ))}
       </select>
     </div>

@@ -64,8 +64,10 @@ export default class UserModel {
     pageSize: number,
     sort: string
   ): Promise<Omit<User, "organization_fk" | "created">[]> {
+    const field = sort.toLowerCase().replace(" ", "_");
+
     const orderTypes = ["first_name", "last_name", "created"];
-    const order = orderTypes.includes(sort) ? sort : "id";
+    const order = orderTypes.includes(field) ? field : "id";
 
     const result = await pool.query(
       `SELECT id, first_name, last_name, role, email_fk FROM users ORDER BY ${order} OFFSET $1 LIMIT $2;`,

@@ -69,13 +69,10 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
           }));
         },
         setSortBy: (val: string) => {
-          let field = val.toLowerCase().replaceAll(" ", "_");
-          field = field === "join_date" ? "created" : field;
-
           set((state) => ({
             resultSettings: {
               ...state.resultSettings,
-              sort: field,
+              sort: val,
             },
           }));
         },
