@@ -1,0 +1,44 @@
+import {
+  IoIosArrowDropleftCircle,
+  IoIosArrowDroprightCircle,
+} from "react-icons/io";
+import "./styles.scss";
+
+export default function PagePanel({
+  currentPage,
+  totalPages,
+  setPage,
+}: {
+  currentPage: number;
+  totalPages: number;
+  setPage: (num: number) => void;
+}) {
+  const generatePages = () => {
+    const collection = [];
+
+    const startPage = Math.max(currentPage - 2, 1);
+    const endPage = Math.min(currentPage + 2, totalPages);
+
+    for (let i = startPage; i <= endPage; i++) {
+      collection.push(
+        <div
+          onClick={() => setPage(i)}
+          className={i === currentPage ? "current" : ""}
+        >
+          {i}
+        </div>
+      );
+    }
+
+    return collection;
+  };
+  return (
+    <div className="pages-container">
+      <div className="pages-wrapper">
+        <IoIosArrowDropleftCircle onClick={() => setPage(currentPage - 1)} />
+        {generatePages()}
+        <IoIosArrowDroprightCircle onClick={() => setPage(currentPage + 1)} />
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,44 @@
+@use "../../styles/colors";
+
+.pages-container {
+  width: 100%;
+  padding: 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .pages-wrapper {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 30px;
+
+    font-size: 1.5rem;
+
+    svg {
+      cursor: pointer;
+      color: colors.$cta-subtle;
+      font-size: 1.5em;
+    }
+
+    div {
+      cursor: pointer;
+      font-family: "Inter", serif;
+      color: colors.$text-heavy;
+
+      font-size: 0.9em;
+    }
+
+    .current {
+      border-radius: 50px;
+      background-color: colors.$cta-bleak;
+      color: colors.$light-fresh;
+
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      line-height: 30px;
+    }
+  }
+}

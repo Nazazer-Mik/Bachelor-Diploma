@@ -70,4 +70,9 @@ export default class UserModel {
 
     return result.rows;
   }
+
+  static async countTotalAmount() {
+    const result = await pool.query("SELECT COUNT(id) FROM users;");
+    return result.rows[0].count;
+  }
 }

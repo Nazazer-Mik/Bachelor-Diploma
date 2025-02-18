@@ -17,6 +17,7 @@ function RouteComponent() {
           <SortBox
             name="Sort By"
             options={["Latest date", "Oldest date", "Title"]}
+            property={"Latest date"}
             setProperty={() => {}}
           />
         </div>

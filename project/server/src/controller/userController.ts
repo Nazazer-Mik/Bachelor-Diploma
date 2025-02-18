@@ -22,7 +22,13 @@ export default class UserController {
         role: u.role,
       }));
 
-      res.status(200).json(usersConverted);
+      const totalUsers = await UserModel.countTotalAmount();
+      const totalPages = Math.ceil(totalUsers / Number(pageSize));
+
+      res.status(200).json({
+        users: usersConverted,
+        totalPages,
+      });
     } catch (e) {
       console.log(e);
       next(e);

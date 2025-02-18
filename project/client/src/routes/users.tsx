@@ -5,6 +5,7 @@ import SimpleTable from "../components/SimpleTable";
 import { useEffect } from "react";
 import useUsersStore from "../store/usersStore";
 import SortBox from "../components/SortBox";
+import PagePanel from "../components/PagePanel";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -12,9 +13,13 @@ export const Route = createFileRoute("/users")({
 
 function RouteComponent() {
   const pageSettings = useUsersStore((state) => state.resultSettings);
+  const maxPages = useUsersStore((state) => state.totalPages);
+
   const users = useUsersStore((state) => state.users);
   const fetchUsers = useUsersStore((state) => state.fetchUsers);
+
   const setPageSize = useUsersStore((state) => state.setPageSize);
+  const setPageNumber = useUsersStore((state) => state.setPageNumber);
 
   useEffect(() => {
     fetchUsers();
@@ -29,11 +34,13 @@ function RouteComponent() {
           <SortBox
             name="Sort By"
             options={["First Name", "Last Name", "Role Up", "Role Down"]}
+            property="First Name"
             setProperty={() => {}}
           />
           <SortBox
             name="Users per page"
-            options={["10", "20", "30", "50"]}
+            options={["3", "10", "20", "30", "50"]}
+            property={String(pageSettings.pageSize)}
             setProperty={setPageSize}
           />
         </div>
@@ -43,6 +50,11 @@ function RouteComponent() {
             data={users}
             useInitials={false}
             idPresent={true}
+          />
+          <PagePanel
+            currentPage={pageSettings.pageNumber}
+            totalPages={maxPages}
+            setPage={setPageNumber}
           />
         </div>
       </div>
