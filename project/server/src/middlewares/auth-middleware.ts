@@ -3,7 +3,7 @@ import ApiError from "../exceptions/api-error";
 import TokenService from "../services/token-service";
 import { SafeUser } from "../dtos/userDTO";
 
-interface AuthRequest extends Request {
+export interface AuthRequest extends Request {
   user?: SafeUser;
 }
 

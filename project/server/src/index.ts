@@ -11,6 +11,7 @@ import userRoutes from "./routes/userRoutes";
 import groupRoutes from "./routes/groupRoutes";
 
 import AuthMiddleware from "./middlewares/auth-middleware";
+import SupportController from "./controller/supportController";
 
 const app: Express = express();
 const port = process.env.PORT || 3000;
@@ -29,6 +30,7 @@ app.use("/organizations", organizationRoutes);
 app.use("/users", AuthMiddleware, userRoutes);
 app.use("/authentication", authenticationRoutes);
 app.use("/groups", AuthMiddleware, groupRoutes);
+app.use("/support", AuthMiddleware, SupportController.sendSupportEmail);
 
 app.use(ErrorMiddleware);
 
