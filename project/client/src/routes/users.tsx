@@ -39,7 +39,7 @@ function RouteComponent() {
           />
           <SortBox
             name="Users per page"
-            options={["3", "10", "20", "30", "50"]}
+            options={["10", "20", "30", "50"]}
             property={String(pageSettings.pageSize)}
             setProperty={setPageSize}
           />

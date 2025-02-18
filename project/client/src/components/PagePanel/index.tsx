@@ -13,6 +13,14 @@ export default function PagePanel({
   totalPages: number;
   setPage: (num: number) => void;
 }) {
+  const clamp = (n: number, min: number, max: number) =>
+    Math.min(Math.max(n, min), max);
+
+  const switchPage = (newPage: number) => {
+    const numberVerified = clamp(newPage, 1, totalPages);
+    setPage(numberVerified);
+  };
+
   const generatePages = () => {
     const collection = [];
 
@@ -35,9 +43,11 @@ export default function PagePanel({
   return (
     <div className="pages-container">
       <div className="pages-wrapper">
-        <IoIosArrowDropleftCircle onClick={() => setPage(currentPage - 1)} />
+        <IoIosArrowDropleftCircle onClick={() => switchPage(currentPage - 1)} />
         {generatePages()}
-        <IoIosArrowDroprightCircle onClick={() => setPage(currentPage + 1)} />
+        <IoIosArrowDroprightCircle
+          onClick={() => switchPage(currentPage + 1)}
+        />
       </div>
     </div>
   );

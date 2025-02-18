@@ -52,19 +52,14 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
         setPageSize: (val: any) =>
           set((state) => ({
             resultSettings: {
-              pageNumber: state.resultSettings.pageNumber,
+              pageNumber: 1,
               pageSize: Number(val),
             },
           })),
         setPageNumber: (num: number) => {
-          const clamp = (n: number, min: number, max: number) =>
-            Math.min(Math.max(n, min), max);
-
-          const numberVerified = clamp(num, 1, get().totalPages);
-
           set((state) => ({
             resultSettings: {
-              pageNumber: numberVerified,
+              pageNumber: num,
               pageSize: state.resultSettings.pageSize,
             },
           }));
