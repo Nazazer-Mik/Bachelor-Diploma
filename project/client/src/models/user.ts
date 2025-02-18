@@ -4,3 +4,10 @@ export interface UserDataSafe {
   email: string;
   role: string;
 }
+
+export interface UserDataTable {
+  id: string;
+  fullName: string;
+  email: string;
+  role: string;
+}

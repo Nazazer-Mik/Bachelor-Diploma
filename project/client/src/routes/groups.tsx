@@ -56,6 +56,7 @@ function RouteComponent() {
             headings={tableHeaders}
             data={tempData}
             useInitials={true}
+            idPresent={false}
           />
         ) : (
           tempData.map((row) => <GroupPreview name={row[0]} members={row[1]} />)

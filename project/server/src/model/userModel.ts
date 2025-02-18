@@ -58,4 +58,16 @@ export default class UserModel {
       client.release();
     }
   }
+
+  static async getPagesMainData(
+    pageNumber: number,
+    pageSize: number
+  ): Promise<Omit<User, "organization_fk" | "created">[]> {
+    const result = await pool.query(
+      "SELECT id, first_name, last_name, role, email_fk FROM users OFFSET $1 LIMIT $2;",
+      [pageSize * (pageNumber - 1), pageSize]
+    );
+
+    return result.rows;
+  }
 }

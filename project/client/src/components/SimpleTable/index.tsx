@@ -4,14 +4,16 @@ import InitAvatar from "../InitAvatar";
 
 interface SimpleTableProps {
   headings: string[];
-  data: string[][];
+  data: string[][] | null;
   useInitials: boolean;
+  idPresent: boolean;
 }
 
 export default function SimpleTable({
   headings,
   data,
   useInitials,
+  idPresent = false,
 }: SimpleTableProps) {
   const wrapHeadings = () => (
     <>
@@ -23,19 +25,20 @@ export default function SimpleTable({
   );
 
   const wrapContents = () =>
-    data.map((row) => {
+    data &&
+    data.map((row, i) => {
       return (
-        <tr>
+        <tr key={row[0]}>
           <td className="logo">
             {useInitials ? (
               <div className="initials">
-                <InitAvatar name={row[0]} />
+                <InitAvatar name={row[Number(idPresent)]} />
               </div>
             ) : (
               <FaRegUserCircle />
             )}
           </td>
-          {row.map((content) => (
+          {(idPresent ? row.slice(1, row.length) : row).map((content) => (
             <td>{content}</td>
           ))}
         </tr>

@@ -3,13 +3,23 @@ import "../styles/users.scss";
 import TopBar from "../components/TopBar";
 import SimpleTable from "../components/SimpleTable";
 import SortBy from "../components/SortBy";
-import { FaRegUserCircle } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import $api from "../http/axios-client";
+import useUsersStore from "../store/usersStore";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const pageSettings = useUsersStore((state) => state.resultSettings);
+  const users = useUsersStore((state) => state.users);
+  const fetchUsers = useUsersStore((state) => state.fetchUsers);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [pageSettings]);
+
   return (
     <div className="users">
       <TopBar color="secondary" />
@@ -23,16 +33,9 @@ function RouteComponent() {
         <div className="user-container">
           <SimpleTable
             headings={["Full Name", "Email address", "Role"]}
-            data={[
-              [
-                "Nazar Mikhailychenko",
-                "nazar.mikhailichenko05@gmail.com",
-                "IT Technician",
-              ],
-              ["Zoia Medianyk", "zoya.medyanik@gmail.com", "Manager"],
-              ["Zoia Medianyk", "zoya.medyanik@gmail.com", "Manager"],
-            ]}
+            data={users}
             useInitials={false}
+            idPresent={true}
           />
         </div>
       </div>
