@@ -26,6 +26,11 @@ INSERT INTO "users" ("first_name", "last_name", "email_fk", "role", "organizatio
 ('Maria', 'Thompson', 'maria.thompson@example.com', 'Sales Consultant', 3),
 ('Nathan', 'Lee', 'nathan.lee@example.com', 'Marketing Strategist', 1);
 
+INSERT INTO "groups" ("name") VALUES 
+('West Sussex General'),
+('Higher Management'),
+('Legal Team');
+
 INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
 VALUES ('Project over river Nile', 'Whatever happens there I dont know.', '2025-03-19 00:00:00', 4, 'New');
 

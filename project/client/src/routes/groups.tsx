@@ -5,12 +5,26 @@ import ViewType from "../components/ViewType";
 import SimpleTable from "../components/SimpleTable";
 import { useEffect, useRef, useState } from "react";
 import GroupPreview from "../components/GroupPreview";
+import $api from "../http/axios-client";
+import { Group } from "../models/group";
+
+async function fetchGroups() {
+  const { groups } = (await $api.get("groups")).data;
+  return groups;
+}
 
 export const Route = createFileRoute("/groups")({
+  loader: fetchGroups,
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const groupsReceived = Route.useLoaderData() as Group[];
+
+  // TEMPORARY MEASURE
+  const groups = groupsReceived.map((g) => [String(g.id), g.name, "99"]);
+  // -----------------
+
   // Grid OR List view of groups
   const [viewType, setViewType] = useState<"list" | "grid">("list");
 
@@ -33,16 +47,6 @@ function RouteComponent() {
     };
   }, [container.current]);
 
-  const tableHeaders = ["Group Name", "Number of Members"];
-  const tempData = [
-    ["2024-UAC-EE Prom", "81"],
-    ["Distributed specialists East", "16"],
-    ["Very important group", "21"],
-    ["Very important group Crab Dance", "21"],
-    ["Very important group", "21"],
-    ["Very important group something", "21"],
-  ];
-
   return (
     <div className="groups">
       <TopBar color="secondary" />
@@ -53,13 +57,13 @@ function RouteComponent() {
         />
         {viewType === "list" ? (
           <SimpleTable
-            headings={tableHeaders}
-            data={tempData}
+            headings={["Group Name", "Number of Members"]}
+            data={groups}
             useInitials={true}
-            idPresent={false}
+            idPresent={true}
           />
         ) : (
-          tempData.map((row) => <GroupPreview name={row[0]} members={row[1]} />)
+          groups.map((row) => <GroupPreview name={row[1]} members={row[2]} />)
         )}
       </div>
     </div>

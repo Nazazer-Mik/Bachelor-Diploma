@@ -8,6 +8,7 @@ import projectRoutes from "./routes/projectRoutes";
 import organizationRoutes from "./routes/organizationRoutes";
 import authenticationRoutes from "./routes/authenticationRouter";
 import userRoutes from "./routes/userRoutes";
+import groupRoutes from "./routes/groupRoutes";
 
 import AuthMiddleware from "./middlewares/auth-middleware";
 
@@ -27,6 +28,7 @@ app.use("/projects", AuthMiddleware, projectRoutes);
 app.use("/organizations", organizationRoutes);
 app.use("/users", AuthMiddleware, userRoutes);
 app.use("/authentication", authenticationRoutes);
+app.use("/groups", AuthMiddleware, groupRoutes);
 
 app.use(ErrorMiddleware);
 
