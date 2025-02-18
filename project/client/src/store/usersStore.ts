@@ -13,6 +13,7 @@ type usersStoreState = {
 
 type usersStoreAction = {
   fetchUsers: () => void;
+  setPageSize: (val: any) => void;
 };
 
 const useUsersStore = create<usersStoreState & usersStoreAction>()(
@@ -41,6 +42,13 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
           ]);
           set(() => ({ users: convertedList }));
         },
+        setPageSize: (val: any) =>
+          set((state) => ({
+            resultSettings: {
+              pageNumber: state.resultSettings.pageNumber,
+              pageSize: Number(val),
+            },
+          })),
       }),
       {
         name: "users-storage",

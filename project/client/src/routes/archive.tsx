@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TopBar from "../components/TopBar";
 import "../styles/archive.scss";
-import SortBy from "../components/SortBy";
 import ProjectTile from "../components/ProjectTile";
+import SortBox from "../components/SortBox";
 
 export const Route = createFileRoute("/archive")({
   component: RouteComponent,
@@ -14,7 +14,11 @@ function RouteComponent() {
       <TopBar color="main" />
       <div className="archive-container">
         <div className="sort-bar">
-          <SortBy options={["Latest date", "Oldest date", "Title"]} />
+          <SortBox
+            name="Sort By"
+            options={["Latest date", "Oldest date", "Title"]}
+            setProperty={() => {}}
+          />
         </div>
 
         <div>
