@@ -22,6 +22,7 @@
     "@tanstack/react-router": "^1.99.13",
     "@tanstack/router-devtools": "^1.99.13",
     "axios": "^1.7.9",
+    "motion": "^12.4.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.54.2",

@@ -55,7 +55,9 @@
 
   .form-block {
     width: 100%;
+    min-height: 80vh;
     background-color: colors.$text-light;
+    overflow: hidden;
 
     display: flex;
     justify-content: center;
@@ -142,6 +144,38 @@
         &:active {
           filter: brightness(80%);
         }
+      }
+    }
+
+    .success-window {
+      border-radius: 10px;
+      background-color: colors.$text-light;
+      box-shadow: 0 0 5px colors.$text-heavy;
+
+      padding: 25px 50px;
+      max-width: 30%;
+      text-align: center;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+
+      overflow: hidden;
+
+      svg {
+        color: colors.$secondary;
+        width: 50px;
+        height: 50px;
+
+        margin-top: 20px;
+        margin-bottom: 20px;
+      }
+
+      p {
+        color: colors.$light-fresh;
+        font-family: "Open Sans", serif;
       }
     }
   }
