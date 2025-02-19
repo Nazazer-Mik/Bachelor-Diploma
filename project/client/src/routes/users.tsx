@@ -22,13 +22,16 @@ function RouteComponent() {
   const setPageNumber = useUsersStore((state) => state.setPageNumber);
   const setSortBy = useUsersStore((state) => state.setSortBy);
 
+  const search = useUsersStore((state) => state.searchCriteria);
+  const setSearch = useUsersStore((state) => state.setSearchCriteria);
+
   useEffect(() => {
     fetchUsers();
-  }, [pageSettings]);
+  }, [pageSettings, search]);
 
   return (
     <div className="users">
-      <TopBar color="secondary" />
+      <TopBar color="secondary" search={search} setSearch={setSearch} />
 
       <div className="table-container">
         <div className="sort-bar">

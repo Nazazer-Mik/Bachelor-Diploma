@@ -12,6 +12,7 @@ type usersStoreState = {
 
   users: string[][] | null;
   totalPages: number;
+  searchCriteria: string;
 };
 
 type usersStoreAction = {
@@ -19,6 +20,7 @@ type usersStoreAction = {
   setPageSize: (val: any) => void;
   setPageNumber: (num: number) => void;
   setSortBy: (val: string) => void;
+  setSearchCriteria: (val: string) => void;
 };
 
 const useUsersStore = create<usersStoreState & usersStoreAction>()(
@@ -31,12 +33,14 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
           sort: "first_name",
         },
         totalPages: 1,
+        searchCriteria: "",
         users: null,
         fetchUsers: async () => {
           const usersData = (
             await $api.get("users", {
               params: {
                 ...get().resultSettings,
+                search: get().searchCriteria,
               },
             })
           ).data as { users: UserDataTable[]; totalPages: number };
@@ -75,6 +79,9 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
               sort: val,
             },
           }));
+        },
+        setSearchCriteria: (val: string) => {
+          set(() => ({ searchCriteria: val }));
         },
       }),
       {

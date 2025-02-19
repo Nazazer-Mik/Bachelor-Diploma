@@ -31,8 +31,20 @@ INSERT INTO "groups" ("name") VALUES
 ('Higher Management'),
 ('Legal Team');
 
-INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
-VALUES ('Project over river Nile', 'Whatever happens there I dont know.', '2025-03-19 00:00:00', 4, 'New');
+
 
 INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
-VALUES ('Very important project lorem ipsum', 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.', '2026-10-01 00:00:00', 1, 'Waiting for participants');
+VALUES ('Bridge Expansion Initiative', 'Extending the main bridge for better traffic flow.', '2025-06-10 00:00:00', 18, 'New');
+
+INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
+VALUES ('City Park Revitalization', 'Renovation and expansion of the central city park.', '2025-07-25 00:00:00', 19, 'New');
+
+INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
+VALUES ('Underground Metro Project', 'Developing a new underground metro line.', '2025-09-30 00:00:00', 20, 'New');
+
+INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
+VALUES ('Smart Traffic System', 'Implementing AI-powered traffic management solutions.', '2025-12-15 00:00:00', 21, 'New');
+
+INSERT INTO "projects" ("name", "description", "deadline_date", "owner_fk", "status") 
+VALUES ('Renewable Energy Initiative', 'Developing a solar and wind energy farm.', '2026-02-28 00:00:00', 22, 'New');
+

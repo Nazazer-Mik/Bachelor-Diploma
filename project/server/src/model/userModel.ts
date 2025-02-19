@@ -62,7 +62,8 @@ export default class UserModel {
   static async getPagesMainData(
     pageNumber: number,
     pageSize: number,
-    sort: string
+    sort: string,
+    search: string
   ): Promise<Omit<User, "organization_fk" | "created">[]> {
     const field = sort.toLowerCase().replace(" ", "_");
 
@@ -70,15 +71,27 @@ export default class UserModel {
     const order = orderTypes.includes(field) ? field : "id";
 
     const result = await pool.query(
-      `SELECT id, first_name, last_name, role, email_fk FROM users ORDER BY ${order} OFFSET $1 LIMIT $2;`,
-      [pageSize * (pageNumber - 1), pageSize]
+      `SELECT id, first_name, last_name, role, email_fk FROM users \
+      WHERE first_name ILIKE $3 || '%' \
+        OR last_name ILIKE $3 || '%' \
+        OR (first_name || ' ' || last_name) ILIKE '%' || $3 || '%' \
+      ORDER BY ${order} \
+      OFFSET $1 \
+      LIMIT $2;`,
+      [pageSize * (pageNumber - 1), pageSize, search]
     );
 
     return result.rows;
   }
 
-  static async countTotalAmount() {
-    const result = await pool.query("SELECT COUNT(id) FROM users;");
+  static async countTotalAmount(search: string) {
+    const result = await pool.query(
+      "SELECT COUNT(id) FROM users \
+      WHERE first_name ILIKE $1 || '%' \
+       OR last_name ILIKE $1 || '%' \
+       OR (first_name || ' ' || last_name) ILIKE '%' || $1 || '%';",
+      [search]
+    );
     return result.rows[0].count;
   }
 }
