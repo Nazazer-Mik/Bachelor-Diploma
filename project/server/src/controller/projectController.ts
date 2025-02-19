@@ -29,4 +29,23 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getArchivedProjects(
+    req: Request,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { search, sort } = req.query;
+
+      const projects = await ProjectModel.getArchived(
+        String(search),
+        String(sort)
+      );
+
+      res.status(200).json({ projects });
+    } catch (e) {
+      next(e);
+    }
+  }
 }

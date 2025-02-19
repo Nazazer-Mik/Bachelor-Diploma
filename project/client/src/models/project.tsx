@@ -39,9 +39,6 @@ export class Project {
     const targetDate = this.#buildDate(date);
     const targetTime = this.#buildTime(date);
 
-    console.log("Today: " + today);
-    console.log("Tomorrow: " + tomorrow);
-
     if (targetDate === today) {
       return `Today ${targetTime}`;
     } else if (targetDate === tomorrow) {

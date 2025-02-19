@@ -6,25 +6,32 @@ import $api from "../http/axios-client";
 type projectsState = {
   projects: Project[];
   searchCriteria: string;
+  sort: string;
 };
 
 type projectsAction = {
-  fetchProjects: () => void;
+  fetchProjects: (archived?: boolean) => void;
   setSearchCriteria: () => void;
+  setSort: () => void;
 };
 
 const useProjectsStore = create<projectsState & projectsAction>()(
   devtools((set, get) => ({
     projects: [],
     searchCriteria: "",
+    sort: "",
     setSearchCriteria: (val: string) => {
       set(() => ({ searchCriteria: val }));
     },
-    fetchProjects: async () => {
+    setSort: (val: string) => {
+      set(() => ({ sort: val }));
+    },
+    fetchProjects: async (archived = false) => {
       const projectsRaw = (
-        await $api.get("projects", {
+        await $api.get(`projects${archived ? "/archived" : ""}`, {
           params: {
             search: get().searchCriteria,
+            sort: get().sort.toLowerCase().replace(" ", "_"),
           },
         })
       ).data.projects as IProject[];
