@@ -1,9 +1,10 @@
 import { pool } from "./db";
 
 export default class ProjectModel {
-  static async getAll() {
+  static async getAll(search: string) {
     const result = await pool.query(
-      "SELECT id, name, description, deadline_date, status FROM projects;"
+      "SELECT id, name, description, deadline_date, status FROM projects WHERE name ILIKE '%' || $1 || '%';",
+      [search]
     );
     return result.rows;
   }

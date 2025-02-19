@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import "./styles.scss";
 
 interface ProjectTileProps {
+  id: number;
   title: string;
   description: string;
   dueDate: string;
@@ -10,6 +11,7 @@ interface ProjectTileProps {
 }
 
 export default function ProjectTile({
+  id,
   title,
   description,
   dueDate,
@@ -17,7 +19,7 @@ export default function ProjectTile({
   children,
 }: ProjectTileProps) {
   return (
-    <div className={`project-tile ${color}`}>
+    <div className={`project-tile ${color}`} key={id}>
       <div className="text-wrapper">
         <p>{title}</p>
         <span className="description">{description}</span>

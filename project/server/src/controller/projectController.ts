@@ -5,7 +5,10 @@ import ValidationError from "../exceptions/validation-error";
 export default class ProjectController {
   static async getAllProjects(req: Request, res: Response, next: NextFunction) {
     try {
-      const projects = await ProjectModel.getAll();
+      const { search } = req.query;
+
+      const projects = await ProjectModel.getAll(String(search));
+
       res.status(200).json({ projects });
     } catch (e) {
       next(e);
