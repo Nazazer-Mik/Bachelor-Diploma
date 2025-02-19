@@ -8,22 +8,13 @@ import GroupPreview from "../components/GroupPreview";
 import $api from "../http/axios-client";
 import { Group } from "../models/group";
 
-async function fetchGroups() {
-  const { groups } = (await $api.get("groups")).data;
-  return groups;
-}
-
 export const Route = createFileRoute("/groups")({
-  loader: fetchGroups,
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const groupsReceived = Route.useLoaderData() as Group[];
-
-  // TEMPORARY MEASURE
-  const groups = groupsReceived.map((g) => [String(g.id), g.name, "99"]);
-  // -----------------
+  const [groups, setGroups] = useState<string[][] | null>(null);
+  const [search, setSearch] = useState("");
 
   // Grid OR List view of groups
   const [viewType, setViewType] = useState<"list" | "grid">("list");
@@ -31,6 +22,22 @@ function RouteComponent() {
   // Tracking container width for custom styling to work
   const [width, setWidth] = useState(0);
   const container = useRef<HTMLDivElement | null>(null);
+
+  const fetchGroups = async () => {
+    const groups = (
+      await $api.get("groups", {
+        params: {
+          search,
+        },
+      })
+    ).data.groups as Group[];
+
+    // TEMPORARY MEASURE
+    const converted = groups.map((g) => [String(g.id), g.name, "99"]);
+    // -----------------
+
+    return converted;
+  };
 
   useEffect(() => {
     if (!container.current) return;
@@ -42,14 +49,16 @@ function RouteComponent() {
     });
     resizeObserver.observe(container.current);
 
+    fetchGroups().then((val) => setGroups(val));
+
     return function cleanup() {
       resizeObserver.disconnect();
     };
-  }, [container.current]);
+  }, [container.current, search]);
 
   return (
     <div className="groups">
-      <TopBar color="secondary" />
+      <TopBar color="secondary" search={search} setSearch={setSearch} />
       <div className="groups-container" ref={container}>
         <ViewType
           viewState={{ viewType, setViewType }}
@@ -63,7 +72,7 @@ function RouteComponent() {
             idPresent={true}
           />
         ) : (
-          groups.map((row) => <GroupPreview name={row[1]} members={row[2]} />)
+          groups?.map((row) => <GroupPreview name={row[1]} members={row[2]} />)
         )}
       </div>
     </div>

@@ -4,7 +4,9 @@ import GroupModel from "../model/groupModel";
 export default class GroupController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
     try {
-      const groups = await GroupModel.getAll();
+      const { search } = req.query;
+
+      const groups = await GroupModel.getAll(String(search));
 
       res.status(200).json({
         groups,
