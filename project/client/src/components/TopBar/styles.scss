@@ -42,12 +42,31 @@
 
   .user-profile {
     position: absolute;
-    right: 10px;
+    right: 15px;
+
+    a {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+
+      color: colors.$light-cool;
+
+      transition: filter 0.15s ease;
+
+      &:hover {
+        filter: brightness(90%);
+      }
+    }
 
     svg {
-      color: colors.$light-cool;
-      width: calc(1.15rem * 1.2 + 10px * 2);
-      height: calc(1.15rem * 1.2 + 10px * 2);
+      width: calc(1.15rem + 10px * 2);
+      height: calc(1.15rem + 10px * 2);
+    }
+
+    div {
+      font-family: "Inter", serif;
+      font-size: 1.25em;
     }
   }
 }

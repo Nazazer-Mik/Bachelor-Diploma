@@ -2,6 +2,9 @@ import { HiUserCircle } from "react-icons/hi";
 import "./styles.scss";
 import { Link } from "@tanstack/react-router";
 import { Dispatch, useState } from "react";
+import useAuthStore from "../../store/authStore";
+import { FaUserCircle } from "react-icons/fa";
+import { FaCircleUser } from "react-icons/fa6";
 
 interface TopBarProps {
   color: string;
@@ -16,6 +19,9 @@ export default function TopBar({
   search,
   setSearch,
 }: TopBarProps) {
+  const isAuth = useAuthStore((state) => state.isAuth);
+  const user = useAuthStore((state) => state.user);
+
   return (
     <div
       className={`top-bar ${!custom ? color : ""}`}
@@ -32,7 +38,8 @@ export default function TopBar({
       />
       <div className="user-profile">
         <Link to="/login">
-          <HiUserCircle />
+          <div>{isAuth && user?.firstName + " " + user?.lastName}</div>
+          <FaCircleUser />
         </Link>
       </div>
     </div>
