@@ -27,7 +27,6 @@ const useAuthStore = create<authStoreState & authStoreAction>()(
     (set, get) => ({
       user: null,
       isAuth: false,
-      accessToken: null,
       login: async (email: string, password: string) => {
         try {
           const response = await $api.post("authentication/login", {
@@ -97,7 +96,9 @@ const useAuthStore = create<authStoreState & authStoreAction>()(
           return false;
         }
       },
-      logout: () => {
+      logout: async () => {
+        await $api.get("authentication/logout");
+
         localStorage.removeItem("accessToken");
         set(() => ({ user: null, isAuth: false }));
       },

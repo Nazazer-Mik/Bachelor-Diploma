@@ -78,20 +78,22 @@
       top: 0;
       right: 0;
       left: 0;
-      height: 20vh;
 
       .menu-container {
-        background-color: colors.$light-hr;
+        background-color: colors.$text-light;
         border-radius: 15px;
         border-top-right-radius: 0;
 
-        position: absolute;
+        position: relative;
         bottom: 0;
-        left: 0;
+        left: 0; // width auto
         right: 0;
-        height: 13vh;
+        top: 7vh;
+        height: auto;
 
         box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.4);
+        padding-top: 10px;
+        padding-bottom: 10px;
 
         &::after {
           content: "";
@@ -103,7 +105,29 @@
           width: 0;
           border-left: calc(1.15rem / 2 + 10px) solid transparent;
           border-right: calc(1.15rem / 2 + 10px) solid transparent;
-          border-bottom: calc(1.15rem / 2 + 10px) solid colors.$light-hr;
+          border-bottom: calc(1.15rem / 2 + 10px) solid colors.$text-light;
+        }
+
+        div {
+          color: colors.$light-fresh;
+          font-family: "Poppins", serif;
+          font-weight: 400;
+          font-size: 1.3rem;
+
+          padding: 10px 25px;
+          cursor: pointer;
+          transition: all 0.15s ease;
+
+          &:hover {
+            text-shadow: 0 0 10px rgba($color: colors.$light-cool, $alpha: 0.5);
+          }
+
+          svg {
+            display: inline-block;
+            height: 35px;
+
+            padding-right: 10px;
+          }
         }
       }
     }

@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import UserModel from "../model/userModel";
 import CredentialsValidatorService from "../services/validation-service";
 import ValidationError from "../exceptions/validation-error";
-import bcrypt from "bcrypt";
+import bcrypt, { compare } from "bcrypt";
 import TokenService from "../services/token-service";
 import OrganizationModel from "../model/organizationModel";
 import UserDTO from "../dtos/userDTO";
@@ -10,6 +10,7 @@ import CredentialsDTO from "../dtos/credentialsDTO";
 import CredentialsModel, { Credentials } from "../model/credentialsModel";
 import ApiError from "../exceptions/api-error";
 import MailService from "../services/mail-service";
+import { AuthRequest } from "../middlewares/auth-middleware";
 
 export interface UserInput {
   first_name: string;
@@ -143,9 +144,9 @@ export default class AuthenticationController {
     }
   }
 
-  static async logoutUser(req: Request, res: Response, next: NextFunction) {
+  static async logoutUser(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const email = req.query.email as string;
+      const email = req.user?.email;
 
       if (email) {
         await TokenService.removeToken(email);
