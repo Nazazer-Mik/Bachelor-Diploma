@@ -44,11 +44,14 @@
     position: absolute;
     right: 15px;
 
-    a {
+    .name-wrapper {
       display: flex;
       justify-content: flex-end;
       align-items: center;
       gap: 15px;
+
+      font-size: 1.05rem;
+      cursor: pointer;
 
       color: colors.$light-cool;
 
@@ -68,6 +71,41 @@
       font-family: "Inter", serif;
       font-size: 1.25em;
       font-weight: 500;
+    }
+
+    .options-dropdown {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 20vh;
+
+      .menu-container {
+        background-color: colors.$light-hr;
+        border-radius: 15px;
+        border-top-right-radius: 0;
+
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 13vh;
+
+        box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.4);
+
+        &::after {
+          content: "";
+          position: absolute;
+          right: 0;
+          top: calc(-1.15rem / 2 - 10px);
+
+          height: 0;
+          width: 0;
+          border-left: calc(1.15rem / 2 + 10px) solid transparent;
+          border-right: calc(1.15rem / 2 + 10px) solid transparent;
+          border-bottom: calc(1.15rem / 2 + 10px) solid colors.$light-hr;
+        }
+      }
     }
   }
 }

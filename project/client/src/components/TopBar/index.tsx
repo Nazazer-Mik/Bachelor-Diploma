@@ -37,10 +37,18 @@ export default function TopBar({
         }}
       />
       <div className="user-profile">
-        <Link to="/login">
+        <div className="name-wrapper">
           <div>{isAuth && user?.firstName + " " + user?.lastName}</div>
           <FaCircleUser />
-        </Link>
+        </div>
+        <div className="options-dropdown">
+          <div className="menu-container">
+            <div>Account Settings</div>
+            <div>
+              <Link to="/login">Logout</Link>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
