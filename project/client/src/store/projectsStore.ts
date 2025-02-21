@@ -5,40 +5,85 @@ import $api from "../http/axios-client";
 
 type projectsState = {
   projects: Project[];
-  searchCriteria: string;
-  sort: string;
+  resultSettings: {
+    pageSize: number;
+    pageNumber: number;
+    searchCriteria: string;
+    sort: string;
+    totalPages: number;
+  };
 };
 
 type projectsAction = {
   fetchProjects: (archived?: boolean) => void;
   setSearchCriteria: () => void;
   setSort: () => void;
+  setPageSize: (val: number) => void;
+  setPageNumber: (val: number) => void;
 };
 
 const useProjectsStore = create<projectsState & projectsAction>()(
   devtools((set, get) => ({
     projects: [],
-    searchCriteria: "",
-    sort: "",
+    resultSettings: {
+      pageNumber: 1,
+      pageSize: 10,
+      sort: "Title",
+      searchCriteria: "",
+      totalPages: 1,
+    },
     setSearchCriteria: (val: string) => {
-      set(() => ({ searchCriteria: val }));
+      set((state) => ({
+        resultSettings: {
+          ...state.resultSettings,
+          searchCriteria: val,
+          pageNumber: 1,
+        },
+      }));
     },
     setSort: (val: string) => {
-      set(() => ({ sort: val }));
+      set((state) => ({
+        resultSettings: { ...state.resultSettings, sort: val },
+      }));
     },
     fetchProjects: async (archived = false) => {
-      const projectsRaw = (
+      const response = (
         await $api.get(`projects${archived ? "/archived" : ""}`, {
           params: {
-            search: get().searchCriteria,
-            sort: get().sort.toLowerCase().replace(" ", "_"),
+            search: get().resultSettings.searchCriteria,
+            sort: get().resultSettings.sort.toLowerCase().replace(" ", "_"),
+            pageSize: get().resultSettings.pageSize,
+            pageNumber: get().resultSettings.pageNumber,
           },
         })
-      ).data.projects as IProject[];
+      ).data as {
+        projects: IProject[];
+        totalPages: number;
+      };
 
-      const projects = projectsRaw.map((p) => new Project(p));
+      const projects = response.projects.map((p) => new Project(p));
+      const totalPages = response.totalPages;
 
-      set(() => ({ projects }));
+      set((state) => ({
+        projects,
+        resultSettings: { ...state.resultSettings, totalPages },
+      }));
+    },
+    setPageSize: (val: any) =>
+      set((state) => ({
+        resultSettings: {
+          ...state.resultSettings,
+          pageNumber: 1,
+          pageSize: Number(val),
+        },
+      })),
+    setPageNumber: (num: number) => {
+      set((state) => ({
+        resultSettings: {
+          ...state.resultSettings,
+          pageNumber: num,
+        },
+      }));
     },
   }))
 );

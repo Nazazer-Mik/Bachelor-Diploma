@@ -12,7 +12,11 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      padding-right: 5%;
+      padding-right: 2%;
+
+      & > div {
+        padding-left: 25px;
+      }
     }
 
     .decision {
@@ -22,7 +26,6 @@
       width: 100%;
 
       hr {
-        // background-color: colors.$text-light;
         background-color: colors.$cta-bleak;
         border: none;
         border-radius: 10px;

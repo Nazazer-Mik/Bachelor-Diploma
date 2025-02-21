@@ -36,14 +36,21 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const { search, sort } = req.query;
+      const { search, sort, pageSize, pageNumber } = req.query;
 
       const projects = await ProjectModel.getArchived(
         String(search),
-        String(sort)
+        String(sort),
+        Number(pageSize),
+        Number(pageNumber)
       );
 
-      res.status(200).json({ projects });
+      const totalArchived = await ProjectModel.countTotalAmountArchived(
+        String(search)
+      );
+      const totalPages = Math.ceil(totalArchived / Number(pageSize));
+
+      res.status(200).json({ projects, totalPages });
     } catch (e) {
       next(e);
     }

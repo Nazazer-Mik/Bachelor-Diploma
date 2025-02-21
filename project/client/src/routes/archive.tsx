@@ -6,6 +6,7 @@ import SortBox from "../components/SortBox";
 import { useEffect } from "react";
 import useProjectsStore from "../store/projectsStore";
 import { GiCheckMark } from "react-icons/gi";
+import PagePanel from "../components/PagePanel";
 
 export const Route = createFileRoute("/archive")({
   component: RouteComponent,
@@ -14,11 +15,11 @@ export const Route = createFileRoute("/archive")({
 function RouteComponent() {
   const projects = useProjectsStore((state) => state.projects);
 
-  const search = useProjectsStore((state) => state.searchCriteria);
+  const settings = useProjectsStore((state) => state.resultSettings);
   const setSearch = useProjectsStore((state) => state.setSearchCriteria);
-
-  const sort = useProjectsStore((state) => state.sort);
   const setSort = useProjectsStore((state) => state.setSort);
+  const setPageSize = useProjectsStore((state) => state.setPageSize);
+  const setPageNumber = useProjectsStore((state) => state.setPageNumber);
 
   const fetchProjects = useProjectsStore((state) => state.fetchProjects);
 
@@ -30,18 +31,28 @@ function RouteComponent() {
 
   useEffect(() => {
     fetchProjects(true);
-  }, [search, sort]);
+  }, [settings]);
 
   return (
     <div className="archive">
-      <TopBar color="main" search={search} setSearch={setSearch} />
+      <TopBar
+        color="main"
+        search={settings.searchCriteria}
+        setSearch={setSearch}
+      />
       <div className="archive-container">
         <div className="sort-bar">
           <SortBox
             name="Sort By"
             options={["Title", "Newest date", "Oldest date"]}
-            property={sort}
+            property={settings.sort}
             setProperty={setSort}
+          />
+          <SortBox
+            name="Projects per page"
+            options={["10", "20", "30", "50"]}
+            property={String(settings.pageSize)}
+            setProperty={setPageSize}
           />
         </div>
 
@@ -61,6 +72,11 @@ function RouteComponent() {
               </span>
             </ProjectTile>
           )) ?? notFound}
+          <PagePanel
+            currentPage={settings.pageNumber}
+            totalPages={settings.totalPages || 1}
+            setPage={setPageNumber}
+          />
         </div>
       </div>
     </div>

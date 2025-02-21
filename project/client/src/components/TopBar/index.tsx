@@ -50,6 +50,7 @@ export default function TopBar({
         </div>
         <motion.div
           className="options-dropdown"
+          initial={{ top: "-30vh", opacity: 0 }}
           animate={{
             top: menuVisible ? "0" : "-30vh",
             opacity: menuVisible ? 1 : 0,

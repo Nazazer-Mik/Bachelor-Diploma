@@ -29,7 +29,7 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
       (set, get) => ({
         resultSettings: {
           pageNumber: 1,
-          pageSize: 25,
+          pageSize: 10,
           sort: "first_name",
         },
         totalPages: 1,
@@ -81,7 +81,10 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
           }));
         },
         setSearchCriteria: (val: string) => {
-          set(() => ({ searchCriteria: val }));
+          set((state) => ({
+            searchCriteria: val,
+            resultSettings: { ...state.resultSettings, pageNumber: 1 },
+          }));
         },
       }),
       {
