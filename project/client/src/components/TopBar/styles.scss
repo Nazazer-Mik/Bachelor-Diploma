@@ -86,7 +86,7 @@
 
         position: relative;
         bottom: 0;
-        left: 0; // width auto
+        width: auto;
         right: 0;
         top: 7vh;
         height: auto;
@@ -109,6 +109,7 @@
         }
 
         div {
+          text-wrap: nowrap;
           color: colors.$light-fresh;
           font-family: "Poppins", serif;
           font-weight: 400;

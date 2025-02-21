@@ -1,12 +1,11 @@
-import { HiUserCircle } from "react-icons/hi";
 import "./styles.scss";
 import { Link } from "@tanstack/react-router";
-import { Dispatch, useState } from "react";
+import { useState } from "react";
 import useAuthStore from "../../store/authStore";
-import { FaUserCircle } from "react-icons/fa";
 import { FaCircleUser } from "react-icons/fa6";
 import { GrUserSettings } from "react-icons/gr";
 import { TbLogout2 } from "react-icons/tb";
+import { motion } from "motion/react";
 
 interface TopBarProps {
   color: string;
@@ -24,6 +23,7 @@ export default function TopBar({
   const isAuth = useAuthStore((state) => state.isAuth);
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
+  const [menuVisible, setMenuVisible] = useState(false);
 
   return (
     <div
@@ -39,15 +39,29 @@ export default function TopBar({
           if (setSearch) setSearch(e.currentTarget.value);
         }}
       />
-      <div className="user-profile">
+      <div
+        className="user-profile"
+        onClick={() => setMenuVisible(true)}
+        onMouseLeave={() => setMenuVisible(false)}
+      >
         <div className="name-wrapper">
           <div>{isAuth && user?.firstName + " " + user?.lastName}</div>
           <FaCircleUser />
         </div>
-        <div className="options-dropdown">
+        <motion.div
+          className="options-dropdown"
+          animate={{
+            top: menuVisible ? "0" : "-30vh",
+            opacity: menuVisible ? 1 : 0,
+          }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          onMouseLeave={() => setMenuVisible(false)}
+        >
           <div className="menu-container">
             <div>
-              <GrUserSettings /> Account Settings
+              <Link to="/profile">
+                <GrUserSettings /> Account Settings
+              </Link>
             </div>
             <div>
               <Link to="/login" onClick={logout}>
@@ -55,7 +69,7 @@ export default function TopBar({
               </Link>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
