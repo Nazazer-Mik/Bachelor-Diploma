@@ -1,6 +1,11 @@
 import { NextFunction, Request, Response } from "express";
 import UserModel from "../model/userModel";
 import ValidationError from "../exceptions/validation-error";
+import { AuthRequest } from "../middlewares/auth-middleware";
+import ApiError from "../exceptions/api-error";
+import CredentialsModel from "../model/credentialsModel";
+import UserDTO from "../dtos/userDTO";
+import DBError from "../exceptions/db-error";
 
 export default class UserController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -31,6 +36,35 @@ export default class UserController {
         users: usersConverted,
         totalPages,
       });
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
+  static async getOne(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const id = req.params.id;
+
+      if (id === "self") {
+        const user = req.user;
+        if (!user) throw ApiError.UnauthorizedError();
+
+        const userData = (await UserModel.getByEmail(user.email))[0];
+        const userDTO = new UserDTO(userData);
+
+        res.status(200).json(userDTO.toFull());
+        return;
+      }
+
+      const userData = await UserModel.getById(id);
+      if (userData.length === 0) {
+        throw DBError.NotFound();
+      }
+
+      const userDTO = new UserDTO(userData[0]);
+
+      res.status(200).json(userDTO.toFull());
     } catch (e) {
       console.log(e);
       next(e);

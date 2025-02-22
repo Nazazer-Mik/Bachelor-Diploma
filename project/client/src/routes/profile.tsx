@@ -2,21 +2,46 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/profile.scss";
 import EditBox from "../components/EditBox";
 import { FaRegUserCircle } from "react-icons/fa";
+import { UserFull } from "../models/user";
+import { useEffect, useState } from "react";
+import Organization from "../models/organization";
+import $api from "../http/axios-client";
+
+async function fetchUser(): Promise<UserFull> {
+  return (await $api.get(`users/self`)).data;
+}
+
+async function fetchOrganization(id: string): Promise<Organization> {
+  return (await $api.get(`organizations/${id}`)).data;
+}
+
+async function fetchFullUser() {
+  const user = await fetchUser();
+  const organization = await fetchOrganization(user.organizationId);
+  return { user, organization };
+}
 
 export const Route = createFileRoute("/profile")({
+  loader: fetchFullUser,
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const userData = Route.useLoaderData();
+  const [user, setUser] = useState<UserFull>(userData.user);
+  const [organization, userOrganization] = useState<Organization>(
+    userData.organization
+  );
+
   return (
     <div className="user-profile-page">
       <div className="grid-container">
         <div className="item-name">
           <div>
-            <EditBox />
+            <EditBox hoverText="Change Name" />
           </div>
-          <h1>Nazar Mikhailychenko</h1>
-          <p className="joined-on">Joined on 19.01.2005</p>
+          <h1>{user.firstName + " " + user.lastName}</h1>
+          <p className="joined-on">Joined on {user.created}</p>
         </div>
         <div className="item-avatar">
           <FaRegUserCircle />
@@ -25,8 +50,8 @@ function RouteComponent() {
           <form>
             <div>
               <label>Email address</label>
-              <EditBox />
-              <p>nazar.mikhailichenko05@gmail.com</p>
+              <EditBox hoverText="Change Email address" />
+              <p>{user.email}</p>
             </div>
 
             <div>
@@ -44,12 +69,12 @@ function RouteComponent() {
           <form>
             <div>
               <label>Organization</label>
-              <p>Kentucky Fried Chicken</p>
+              {<p>{organization.name}</p>}
             </div>
             <div>
               <label>Role</label>
-              <EditBox />
-              <p>Higher Guru</p>
+              <EditBox hoverText="Change Role" />
+              <p>{user.role}</p>
             </div>
           </form>
         </div>

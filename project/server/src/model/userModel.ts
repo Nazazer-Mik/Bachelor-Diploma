@@ -20,10 +20,15 @@ export default class UserModel {
     return result.rows;
   }
 
-  static async getByEmail(email: string) {
+  static async getByEmail(email: string): Promise<User[]> {
     const result = await pool.query("SELECT * FROM users WHERE email_fk=$1;", [
       email,
     ]);
+    return result.rows;
+  }
+
+  static async getById(id: string): Promise<User[]> {
+    const result = await pool.query("SELECT * FROM users WHERE id=$1;", [id]);
     return result.rows;
   }
 

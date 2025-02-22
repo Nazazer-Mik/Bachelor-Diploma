@@ -19,4 +19,12 @@ export default class OrganizationModel {
     );
     return result.rows[0];
   }
+
+  static async getById(id: number): Promise<Organization> {
+    const result = await pool.query(
+      "SELECT id, name, domain FROM organizations WHERE id=$1;",
+      [id]
+    );
+    return result.rows[0];
+  }
 }

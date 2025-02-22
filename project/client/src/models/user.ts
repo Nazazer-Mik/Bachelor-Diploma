@@ -11,3 +11,9 @@ export interface UserDataTable {
   email: string;
   role: string;
 }
+
+export interface UserFull extends UserDataSafe {
+  password?: string;
+  created: string;
+  organizationId: string;
+}
