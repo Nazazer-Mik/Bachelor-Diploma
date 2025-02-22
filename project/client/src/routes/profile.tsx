@@ -6,6 +6,7 @@ import { UserFull } from "../models/user";
 import { useEffect, useState } from "react";
 import Organization from "../models/organization";
 import $api from "../http/axios-client";
+import DateExtended from "../ModifiedClasses/DateExtended";
 
 async function fetchUser(): Promise<UserFull> {
   return (await $api.get(`users/self`)).data;
@@ -41,7 +42,9 @@ function RouteComponent() {
             <EditBox hoverText="Change Name" />
           </div>
           <h1>{user.firstName + " " + user.lastName}</h1>
-          <p className="joined-on">Joined on {user.created}</p>
+          <p className="joined-on">
+            Joined on {new DateExtended(user.created).buildStringDate()}
+          </p>
         </div>
         <div className="item-avatar">
           <FaRegUserCircle />

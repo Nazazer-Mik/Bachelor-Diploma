@@ -1,4 +1,5 @@
 import ProjectTile from "../components/ProjectTile";
+import DateExtended from "../ModifiedClasses/DateExtended";
 
 export type ProjectStatus =
   | "Collecting weights"
@@ -31,13 +32,13 @@ export class Project {
   }
 
   getConciseDate() {
-    const date = new Date(this.deadlineDate);
-    const today = this.#buildDate(new Date());
-    const tomorrow = this.#buildDate(
-      new Date(Date.now() + 1000 * 60 * 60 * 24)
-    );
-    const targetDate = this.#buildDate(date);
-    const targetTime = this.#buildTime(date);
+    const date = new DateExtended(this.deadlineDate);
+    const today = new DateExtended().buildStringDate();
+    const tomorrow = new DateExtended(
+      Date.now() + 1000 * 60 * 60 * 24
+    ).buildStringDate();
+    const targetDate = date.buildStringDate();
+    const targetTime = date.buildStringTime;
 
     if (targetDate === today) {
       return `Today ${targetTime}`;
@@ -46,14 +47,6 @@ export class Project {
     } else {
       return targetDate;
     }
-  }
-
-  #buildDate(date: Date) {
-    return `${date.getDate().toString().padStart(2, "0")}.${date.getMonth().toString().padStart(2, "0")}.${date.getFullYear()}`;
-  }
-
-  #buildTime(date: Date) {
-    return `${date.getHours().toString().padStart(2, "0")}:${date.getMinutes().toString().padStart(2, "0")}`;
   }
 
   static getProjectsByStatus(projects: Project[], status: ProjectStatus) {
