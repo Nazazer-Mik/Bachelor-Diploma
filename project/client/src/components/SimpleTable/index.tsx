@@ -1,6 +1,7 @@
 import { FaRegUserCircle } from "react-icons/fa";
 import "./styles.scss";
 import InitAvatar from "../InitAvatar";
+import UserIcon from "../UserIcon";
 
 interface SimpleTableProps {
   headings: string[];
@@ -35,7 +36,8 @@ export default function SimpleTable({
                 <InitAvatar name={row[Number(idPresent)]} />
               </div>
             ) : (
-              <FaRegUserCircle />
+              // <FaRegUserCircle />
+              <UserIcon />
             )}
           </td>
           {(idPresent ? row.slice(1, row.length) : row).map((content) => (

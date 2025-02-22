@@ -6,6 +6,7 @@ import { FaCircleUser } from "react-icons/fa6";
 import { GrUserSettings } from "react-icons/gr";
 import { TbLogout2 } from "react-icons/tb";
 import { motion } from "motion/react";
+import UserIcon from "../UserIcon";
 
 interface TopBarProps {
   color: string;
@@ -42,7 +43,8 @@ export default function TopBar({
       <div className="user-profile" onClick={() => setMenuVisible(true)}>
         <div className="name-wrapper">
           <div>{isAuth && user?.firstName + " " + user?.lastName}</div>
-          <FaCircleUser />
+          {/* <FaCircleUser /> */}
+          <UserIcon />
         </div>
         <motion.div
           className="options-dropdown"

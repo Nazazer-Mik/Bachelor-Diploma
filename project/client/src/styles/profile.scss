@@ -1,6 +1,7 @@
 @use "../styles/colors.scss";
 
 $grid-gap: 50px;
+$editbox-right: 0px;
 
 .user-profile-page {
   width: 100%;
@@ -98,7 +99,7 @@ $grid-gap: 50px;
         border: 3px solid colors.$light-cool;
         border-radius: 10px;
         padding: 5px 15px;
-        min-width: 70%;
+        min-width: 90%;
 
         font-family: "Poppins", serif;
         font-size: 1.1em;
@@ -123,7 +124,7 @@ $grid-gap: 50px;
 
         .edit-box {
           position: absolute;
-          right: 50px;
+          right: $editbox-right;
           bottom: 3px;
 
           width: 38px;
@@ -131,6 +132,63 @@ $grid-gap: 50px;
           border-width: 3px;
           margin-bottom: 0;
         }
+      }
+
+      .password-container {
+        display: grid;
+        grid-template-columns: 2.5fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas:
+          "password complete"
+          "repeat complete";
+        column-gap: 15px;
+        margin-bottom: 0;
+
+        div:first-child {
+          grid-area: password;
+        }
+
+        div:last-child {
+          grid-area: repeat;
+        }
+
+        button {
+          grid-area: complete;
+          background-color: colors.$secondary-subtle;
+          margin-right: $editbox-right;
+          margin-top: 10px;
+          margin-bottom: 10px;
+          border-radius: 20px;
+          height: 90%;
+          align-self: center;
+          padding: 10px;
+
+          font-family: "Inter", serif;
+          font-size: 1.5em;
+          font-weight: 600;
+          color: colors.$text-heavy;
+          color: colors.$text-light;
+          cursor: pointer;
+          transition:
+            box-shadow 0.15s ease,
+            background-color 0.1s ease;
+
+          box-shadow: 0 0 7px 2px rgba($color: colors.$text-light, $alpha: 0.2);
+
+          &:hover {
+            box-shadow: 0 0 10px 3px
+              rgba($color: colors.$text-light, $alpha: 0.25);
+            background-color: colors.$secondary;
+          }
+        }
+      }
+
+      hr {
+        color: colors.$secondary-subtle;
+        background-color: colors.$secondary-subtle;
+        border-radius: 10px;
+        height: 4px;
+        margin-bottom: 10px;
       }
     }
 

@@ -3,10 +3,11 @@ import "../styles/profile.scss";
 import EditBox from "../components/EditBox";
 import { FaRegUserCircle } from "react-icons/fa";
 import { UserFull } from "../models/user";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Organization from "../models/organization";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import UserIcon from "../components/UserIcon";
 
 async function fetchUser(): Promise<UserFull> {
   return (await $api.get(`users/self`)).data;
@@ -47,7 +48,8 @@ function RouteComponent() {
           </p>
         </div>
         <div className="item-avatar">
-          <FaRegUserCircle />
+          {/* <FaRegUserCircle /> */}
+          <UserIcon />
         </div>
         <div className="item-credentials">
           <form>
@@ -56,15 +58,21 @@ function RouteComponent() {
               <EditBox hoverText="Change Email address" />
               <p>{user.email}</p>
             </div>
+          </form>
+          <hr />
+          <form>
+            <div className="password-container">
+              <div>
+                <label>New Password</label>
+                <input type="password"></input>
+              </div>
 
-            <div>
-              <label>New Password</label>
-              <input type="password"></input>
-            </div>
+              <div>
+                <label>Confirm Password</label>
+                <input type="password"></input>
+              </div>
 
-            <div>
-              <label>Confirm Password</label>
-              <input type="password"></input>
+              <button type="submit">Change Password</button>
             </div>
           </form>
         </div>
@@ -74,6 +82,7 @@ function RouteComponent() {
               <label>Organization</label>
               {<p>{organization.name}</p>}
             </div>
+            <hr />
             <div>
               <label>Role</label>
               <EditBox hoverText="Change Role" />
