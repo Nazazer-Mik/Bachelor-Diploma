@@ -214,4 +214,29 @@ export default class AuthenticationController {
       next(e);
     }
   }
+
+  static async changePassword(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const newPassword = req.body.password;
+      const user = req.user;
+
+      if (!user) {
+        throw ApiError.UnauthorizedError();
+      }
+
+      CredentialsValidatorService.checkPassword(newPassword);
+
+      const encryptedPassword = await bcrypt.hash(newPassword, 8);
+      CredentialsModel.updatePassword(user.email, encryptedPassword);
+
+      res.send("OK");
+    } catch (e) {
+      console.log("Password Change Error: " + e);
+      next(e);
+    }
+  }
 }

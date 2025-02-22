@@ -1,13 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "../styles/profile.scss";
 import EditBox from "../components/EditBox";
-import { FaRegUserCircle } from "react-icons/fa";
 import { UserFull } from "../models/user";
-import { useState } from "react";
+import { ReactNode, useRef, useState } from "react";
 import Organization from "../models/organization";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import UserIcon from "../components/UserIcon";
+import { useForm } from "react-hook-form";
+import ValidationError from "../exceptions/validation-error";
+import CredentialsValidatorService from "../services/validation-service";
+import { BsCheckCircle } from "react-icons/bs";
+
+interface PasswordInputs {
+  password: string;
+  repeat: string;
+}
 
 async function fetchUser(): Promise<UserFull> {
   return (await $api.get(`users/self`)).data;
@@ -35,6 +43,51 @@ function RouteComponent() {
     userData.organization
   );
 
+  // Password data
+  const passwordButton = useRef<HTMLButtonElement | null>(null);
+  const [passwordButtonText, setPasswordButtonText] =
+    useState<ReactNode>("Change Password");
+  const passwordForm = useForm<PasswordInputs>();
+  const [passwordError, setPasswordError] = useState("");
+  const passwordErrorMsg = "Passwords must match.";
+  const updatePassword = async (data: PasswordInputs) => {
+    try {
+      if (data.password !== data.repeat) {
+        throw ValidationError.InvalidUserField(passwordErrorMsg);
+      }
+
+      CredentialsValidatorService.checkPassword(data.password);
+
+      await $api.post("authentication/password/change", {
+        password: data.password,
+      });
+
+      setPasswordError("");
+      if (!passwordButton.current) {
+        return;
+      }
+      const buttonText = passwordButtonText;
+      setPasswordButtonText(
+        <>
+          <BsCheckCircle />
+          Completed!
+        </>
+      );
+      passwordButton.current.style.backgroundColor = "#00bd9d";
+
+      setTimeout(() => {
+        if (!passwordButton.current) return;
+        setPasswordButtonText(buttonText);
+        passwordButton.current.style.backgroundColor = "#8bd7d2";
+      }, 5000);
+    } catch (e) {
+      if (e instanceof ValidationError) {
+        console.log(e.message);
+        setPasswordError(e.fieldInfo || "");
+      }
+    }
+  };
+
   return (
     <div className="user-profile-page">
       <div className="grid-container">
@@ -48,7 +101,6 @@ function RouteComponent() {
           </p>
         </div>
         <div className="item-avatar">
-          {/* <FaRegUserCircle /> */}
           <UserIcon />
         </div>
         <div className="item-credentials">
@@ -60,19 +112,40 @@ function RouteComponent() {
             </div>
           </form>
           <hr />
-          <form>
+          <form onSubmit={passwordForm.handleSubmit(updatePassword)}>
             <div className="password-container">
               <div>
-                <label>New Password</label>
-                <input type="password"></input>
+                <label htmlFor="password-first">New Password</label>
+                <input
+                  type="password"
+                  id="password-first"
+                  {...passwordForm.register("password")}
+                  required={true}
+                  style={{ borderColor: passwordError ? "#cd0000" : "#dfe0e0" }}
+                />
               </div>
 
               <div>
-                <label>Confirm Password</label>
-                <input type="password"></input>
+                <label htmlFor="password-repeat">Confirm Password</label>
+                <input
+                  type="password"
+                  id="password-repeat"
+                  {...passwordForm.register("repeat")}
+                  required={true}
+                  style={{
+                    borderColor:
+                      passwordError === passwordErrorMsg
+                        ? "#cd0000"
+                        : "#dfe0e0",
+                  }}
+                />
               </div>
 
-              <button type="submit">Change Password</button>
+              <p className="error-field">{passwordError}</p>
+
+              <button type="submit" ref={passwordButton}>
+                {passwordButtonText}
+              </button>
             </div>
           </form>
         </div>

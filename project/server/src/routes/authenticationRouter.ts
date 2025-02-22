@@ -9,5 +9,10 @@ router.get("/logout", AuthMiddleware, AuthenticationController.logoutUser);
 router.post("/registration", AuthenticationController.registerUser);
 router.get("/activate/:link", AuthenticationController.activateUser);
 router.get("/refresh", AuthenticationController.refreshToken);
+router.post(
+  "/password/change",
+  AuthMiddleware,
+  AuthenticationController.changePassword
+);
 
 export default router;

@@ -56,4 +56,11 @@ export default class CredentialsModel {
     );
     return result.rows[0];
   }
+
+  static async updatePassword(email: string, newPassword: string) {
+    await pool.query("UPDATE credentials SET password=$2 WHERE email=$1;", [
+      email,
+      newPassword,
+    ]);
+  }
 }

@@ -103,7 +103,9 @@ $editbox-right: 0px;
 
         font-family: "Poppins", serif;
         font-size: 1.1em;
-        transition: box-shadow 0.15s ease;
+        transition:
+          box-shadow 0.15s ease,
+          border-color 0.3s ease;
 
         &:focus {
           outline: none;
@@ -178,7 +180,12 @@ $editbox-right: 0px;
           &:hover {
             box-shadow: 0 0 10px 3px
               rgba($color: colors.$text-light, $alpha: 0.25);
-            background-color: colors.$secondary;
+          }
+
+          svg {
+            margin: 0 auto;
+            width: 50%;
+            height: 50%;
           }
         }
       }
@@ -195,5 +202,11 @@ $editbox-right: 0px;
     .item-organization {
       grid-area: organization;
     }
+  }
+
+  .error-field {
+    color: colors.$error !important;
+    font-family: "Inter", serif !important;
+    font-size: 1.2em !important;
   }
 }
