@@ -1,0 +1,141 @@
+@use "../styles/colors.scss";
+
+$grid-gap: 50px;
+
+.user-profile-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: colors.$secondary-subtle;
+  padding: $grid-gap;
+
+  overflow: hidden;
+
+  .grid-container {
+    width: 100%;
+    min-height: calc(100vh - $grid-gap * 2);
+
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    grid-template-rows: min-content min-content auto;
+    grid-template-areas:
+      "name name"
+      "avatar credentials"
+      "avatar organization";
+
+    gap: $grid-gap $grid-gap;
+    place-items: stretch;
+    place-content: stretch;
+
+    & > * {
+      background-color: colors.$light-fresh;
+      border-radius: 15px;
+      box-shadow: 0 0 10px 1px rgba($color: colors.$text-heavy, $alpha: 0.2);
+      color: colors.$text-misterious;
+    }
+
+    .item-name {
+      grid-area: name;
+      padding: 2% 4%;
+      position: relative;
+
+      h1 {
+        font-family: "Commissioner", serif;
+        font-weight: 700;
+        font-size: 2.5rem;
+        letter-spacing: 0.8px;
+      }
+
+      .joined-on {
+        color: colors.$text-light;
+        font-family: "Poppins", serif;
+        font-weight: 600;
+        font-size: 1.1em;
+        bottom: 25px;
+      }
+
+      & > div {
+        position: absolute;
+        right: 50px;
+        top: 0;
+        bottom: 0;
+
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    .item-avatar {
+      grid-area: avatar;
+      background-color: transparent;
+      box-shadow: none;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      svg {
+        height: 100%;
+        width: 60%;
+      }
+    }
+
+    .item-credentials,
+    .item-organization {
+      grid-area: credentials;
+      padding: calc($grid-gap - 20px) $grid-gap;
+
+      label {
+        display: block;
+        font-family: "Commissioner", serif;
+        color: colors.$text-misterious;
+        font-weight: 600;
+        font-size: 1.5rem;
+
+        margin-bottom: 10px;
+      }
+
+      input {
+        border: 3px solid colors.$light-cool;
+        border-radius: 10px;
+        padding: 5px 15px;
+        min-width: 70%;
+
+        font-family: "Poppins", serif;
+        font-size: 1.1em;
+        transition: box-shadow 0.15s ease;
+
+        &:focus {
+          outline: none;
+          box-shadow: 0 0 7px 2px rgba($color: colors.$light-hr, $alpha: 0.3);
+        }
+      }
+
+      p {
+        font-family: "Poppins", serif;
+        font-size: 1.1em;
+        color: colors.$text-light;
+        font-weight: 500;
+      }
+
+      div {
+        position: relative;
+        margin-bottom: calc($grid-gap / 3);
+
+        .edit-box {
+          position: absolute;
+          right: 50px;
+          bottom: 3px;
+
+          width: 38px;
+          height: 38px;
+          border-width: 3px;
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .item-organization {
+      grid-area: organization;
+    }
+  }
+}

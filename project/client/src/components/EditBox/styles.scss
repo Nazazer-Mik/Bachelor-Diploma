@@ -1,0 +1,20 @@
+@use "../../styles/colors";
+
+.edit-box {
+  border: 4px solid colors.$text-misterious;
+  border-radius: 5px;
+  padding: 3px;
+
+  width: 46px;
+  height: 46px;
+
+  width: fit-content;
+  cursor: pointer;
+
+  svg {
+    color: colors.$text-misterious;
+    width: 100%;
+    height: 100%;
+    stroke-width: 2.8px;
+  }
+}

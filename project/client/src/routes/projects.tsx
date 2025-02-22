@@ -14,7 +14,9 @@ export const Route = createFileRoute("/")({
 function ProjectsComponent() {
   const projects = useProjectsStore((state) => state.projects);
 
-  const search = useProjectsStore((state) => state.searchCriteria);
+  const search = useProjectsStore(
+    (state) => state.resultSettings.searchCriteria
+  );
   const setSearch = useProjectsStore((state) => state.setSearchCriteria);
 
   const fetchProjects = useProjectsStore((state) => state.fetchProjects);

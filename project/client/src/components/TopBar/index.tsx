@@ -39,11 +39,7 @@ export default function TopBar({
           if (setSearch) setSearch(e.currentTarget.value);
         }}
       />
-      <div
-        className="user-profile"
-        onClick={() => setMenuVisible(true)}
-        onMouseLeave={() => setMenuVisible(false)}
-      >
+      <div className="user-profile" onClick={() => setMenuVisible(true)}>
         <div className="name-wrapper">
           <div>{isAuth && user?.firstName + " " + user?.lastName}</div>
           <FaCircleUser />
@@ -55,8 +51,8 @@ export default function TopBar({
             top: menuVisible ? "0" : "-30vh",
             opacity: menuVisible ? 1 : 0,
           }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          onMouseLeave={() => setMenuVisible(false)}
+          transition={{ duration: 0.3, ease: "circInOut" }}
+          onMouseLeave={() => setTimeout(() => setMenuVisible(false), 500)}
         >
           <div className="menu-container">
             <div>
