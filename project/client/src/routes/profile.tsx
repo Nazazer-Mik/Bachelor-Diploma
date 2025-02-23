@@ -1,9 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "../styles/profile.scss";
 import EditBox from "../components/EditBox";
-import { UserFull } from "../models/user";
 import { ReactNode, useEffect, useRef, useState } from "react";
-import Organization from "../models/organization";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import UserIcon from "../components/UserIcon";
@@ -13,6 +11,7 @@ import DataValidationService from "../services/validation-service";
 import { BsCheckCircle } from "react-icons/bs";
 import ChangeableProperty from "../components/ChangeableProperty";
 import useUserStore from "../store/userStore";
+import useAuthStore from "../store/authStore";
 
 export const Route = createFileRoute("/profile")({
   component: RouteComponent,
@@ -20,6 +19,7 @@ export const Route = createFileRoute("/profile")({
 
 function RouteComponent() {
   const { user, organization, fetchUserData } = useUserStore();
+  const { checkAuth } = useAuthStore();
 
   useEffect(() => {
     if (!user || !organization) {
@@ -46,7 +46,8 @@ function RouteComponent() {
 
       DataValidationService.checkPassword(data.password);
 
-      await $api.post("authentication/change/password", {
+      await $api.put("authentication/change", {
+        type: "password",
         password: data.password,
       });
 
@@ -96,12 +97,14 @@ function RouteComponent() {
         );
       }
 
-      await $api.post("authentication/change/role", {
+      await $api.put("authentication/change", {
+        type: "role",
         role: data.role,
       });
 
       setRoleEditMode(false);
       setRoleError("");
+      await fetchUserData();
     } catch (e) {
       if (e instanceof ValidationError) {
         console.log(e.message);
@@ -125,12 +128,15 @@ function RouteComponent() {
     try {
       DataValidationService.checkEmail(data.email);
 
-      await $api.post("authentication/change/email", {
-        role: data.email,
+      await $api.put("authentication/change", {
+        type: "email",
+        email: data.email,
       });
 
       setEmailEditMode(false);
       setEmailError("");
+      await checkAuth();
+      await fetchUserData();
     } catch (e) {
       if (e instanceof ValidationError) {
         console.log(e.message);
@@ -140,29 +146,66 @@ function RouteComponent() {
   };
 
   // Name change tools
-  const nameForm = useForm<{ firstName: string; lastName: string }>();
+  type NameData = { firstName: string; lastName: string };
+  const nameForm = useForm<NameData>();
   const [nameEditMode, setNameEditMode] = useState(false);
+  const [nameError, setNameError] = useState("");
+  const submitName = async (data: NameData) => {
+    if (
+      data.firstName === user?.firstName &&
+      data.lastName === user?.lastName
+    ) {
+      setNameEditMode(false);
+      setNameError("");
+      return;
+    }
+
+    try {
+      DataValidationService.checkName(data.firstName, "Fisrt");
+      DataValidationService.checkName(data.lastName, "Last");
+
+      await $api.put("authentication/change", {
+        type: "name",
+        firstName: data.firstName,
+        lastName: data.lastName,
+      });
+
+      setNameEditMode(false);
+      setNameError("");
+      await fetchUserData();
+    } catch (e) {
+      if (e instanceof ValidationError) {
+        console.log(e.message);
+        setNameError(e.fieldInfo || "");
+      }
+    }
+  };
 
   return (
     <div className="user-profile-page">
       <div className="grid-container">
         <div className="item-name">
-          <div>
-            <EditBox
-              hoverText="Change Name"
-              onClick={() => setNameEditMode(!nameEditMode)}
+          <form onSubmit={nameForm.handleSubmit(submitName)}>
+            <div>
+              <EditBox
+                hoverText="Change Name"
+                onClick={() => setNameEditMode(!nameEditMode)}
+                editMode={nameEditMode}
+              />
+            </div>
+            <ChangeableProperty
+              defaultValues={[user?.firstName || "", user?.lastName || ""]}
               editMode={nameEditMode}
+              formRegister={nameForm.register}
+              names={["firstName", "lastName"]}
+              error={nameError}
             />
-          </div>
-          <ChangeableProperty
-            defaultValues={[user?.firstName || "", user?.lastName || ""]}
-            editMode={nameEditMode}
-            formRegister={nameForm.register}
-            names={["firstName", "lastName"]}
-          />
-          <p className="joined-on">
-            Joined on {new DateExtended(user?.created || "").buildStringDate()}
-          </p>
+            <p className="error-field">{nameError}</p>
+            <p className="joined-on">
+              Joined on{" "}
+              {new DateExtended(user?.created || "").buildStringDate()}
+            </p>
+          </form>
         </div>
         <div className="item-avatar">
           <UserIcon />

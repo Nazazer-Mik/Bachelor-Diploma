@@ -215,27 +215,66 @@ export default class AuthenticationController {
     }
   }
 
-  static async changePassword(
+  static async changeUserData(
     req: AuthRequest,
     res: Response,
     next: NextFunction
   ) {
     try {
-      const newPassword = req.body.password;
+      const type = req.body.type;
       const user = req.user;
 
       if (!user) {
         throw ApiError.UnauthorizedError();
       }
 
-      CredentialsValidatorService.checkPassword(newPassword);
+      switch (type) {
+        case "password":
+          const newPassword = req.body.password;
+          CredentialsValidatorService.checkPassword(newPassword);
 
-      const encryptedPassword = await bcrypt.hash(newPassword, 8);
-      CredentialsModel.updatePassword(user.email, encryptedPassword);
+          const encryptedPassword = await bcrypt.hash(newPassword, 8);
+          await CredentialsModel.updatePassword(user.email, encryptedPassword);
+          break;
+        case "role":
+          const newRole = req.body.role;
+          CredentialsValidatorService.checkRole(newRole);
+          await CredentialsModel.updateRole(user.email, newRole);
+          break;
+        case "email":
+          const newEmail = req.body.email;
+          CredentialsValidatorService.checkEmail(newEmail);
+          await CredentialsModel.updateEmail(user.email, newEmail);
+
+          // Update refresh token with new email
+          const userDTO = new UserDTO(
+            (await UserModel.getByEmail(newEmail))[0]
+          );
+
+          const tokens = await TokenService.generateTokens(userDTO.toSafe());
+          await TokenService.saveToken(newEmail, tokens.refreshToken);
+
+          res.cookie("refreshToken", tokens.refreshToken, {
+            httpOnly: true,
+            maxAge: 1000 * 3600 * 24 * 7,
+          }); // 7 days
+          break;
+        case "name":
+          const newFirstName = req.body.firstName;
+          const newLastName = req.body.lastName;
+          CredentialsValidatorService.checkName(newFirstName, "Fisrt");
+          CredentialsValidatorService.checkName(newLastName, "Last");
+          await CredentialsModel.updateFullName(
+            user.email,
+            newFirstName,
+            newLastName
+          );
+          break;
+      }
 
       res.send("OK");
     } catch (e) {
-      console.log("Password Change Error: " + e);
+      console.log("Change Error: " + e);
       next(e);
     }
   }

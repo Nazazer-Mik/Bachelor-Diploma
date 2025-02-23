@@ -27,7 +27,7 @@ CREATE TABLE "users" (
 	"id" BIGSERIAL PRIMARY KEY NOT NULL,
 	"first_name" VARCHAR(255) NOT NULL,
 	"last_name" VARCHAR(255) NOT NULL,
-	"email_fk" VARCHAR(255) NOT NULL REFERENCES credentials(email),
+	"email_fk" VARCHAR(255) NOT NULL REFERENCES credentials(email) ON UPDATE CASCADE,
 	"role" VARCHAR(255) NOT NULL,
 	"organization_fk" BIGINT NOT NULL REFERENCES organizations(id),
 	"created" TIMESTAMP(0) WITH TIME ZONE NOT NULL

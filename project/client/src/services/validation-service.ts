@@ -23,7 +23,7 @@ export default class DataValidationService {
   static checkName(name: string, part: "Fisrt" | "Last") {
     if (!name.match(nameRegExp)) {
       throw ValidationError.InvalidUserField(
-        `Please check the format of ${part} name.`
+        `Please check the format of the ${part} name.`
       );
     }
   }
