@@ -12,6 +12,8 @@ import { BsCheckCircle } from "react-icons/bs";
 import ChangeableProperty from "../components/ChangeableProperty";
 import useUserStore from "../store/userStore";
 import useAuthStore from "../store/authStore";
+import useFormHandler from "../CustomHooks/useFormHandler";
+import { validateEmail, validateRole } from "../services/formValidation";
 
 export const Route = createFileRoute("/profile")({
   component: RouteComponent,
@@ -80,41 +82,32 @@ function RouteComponent() {
 
   // Role change tools
   type RoleData = { role: string };
-  const roleForm = useForm<RoleData>();
-  const [roleEditMode, setRoleEditMode] = useState(false);
-  const [roleError, setRoleError] = useState("");
-  const submitRole = async (data: RoleData) => {
-    if (data.role === user?.role) {
-      setRoleEditMode(false);
-      setRoleError("");
-      return;
-    }
-
-    try {
-      if (data.role.length < 2) {
-        throw ValidationError.InvalidUserField(
-          "Role must be at least 2 characters."
-        );
-      }
-
-      await $api.put("authentication/change", {
-        type: "role",
-        role: data.role,
-      });
-
-      setRoleEditMode(false);
-      setRoleError("");
-      await fetchUserData();
-    } catch (e) {
-      if (e instanceof ValidationError) {
-        console.log(e.message);
-        setRoleError(e.fieldInfo || "");
-      }
-    }
-  };
+  const rolePutHttp = async (data: RoleData) =>
+    await $api.put("authentication/change", {
+      type: "role",
+      role: data.role,
+    });
+  const roleHandler = useFormHandler<RoleData>({
+    validation: validateRole,
+    defaultValues: { role: user?.role },
+    onSubmit: rolePutHttp,
+  });
 
   // Email change tools
   type EmailData = { email: string };
+  // const emailPutHttp = async (data: EmailData) => {
+  //   await $api.put("authentication/change", {
+  //     type: "email",
+  //     email: data.email,
+  //   });
+  //   await fetchUserData();
+  // };
+  // const emailHandler = useFormHandler<EmailData>({
+  //   validation: validateEmail,
+  //   defaultValues: { email: user?.email },
+  //   onSubmit: emailPutHttp,
+  // });
+
   const emailForm = useForm<EmailData>();
   const [emailEditMode, setEmailEditMode] = useState(false);
   const [emailError, setEmailError] = useState("");
@@ -270,7 +263,9 @@ function RouteComponent() {
           </form>
         </div>
         <div className="item-organization">
-          <form onSubmit={roleForm.handleSubmit(submitRole)}>
+          <form
+            onSubmit={roleHandler.form.handleSubmit(roleHandler.submitForm)}
+          >
             <div>
               <label>Organization</label>
               {<p>{organization?.name || ""}</p>}
@@ -281,18 +276,18 @@ function RouteComponent() {
               <div>
                 <EditBox
                   hoverText="Change Role"
-                  onClick={() => setRoleEditMode(!roleEditMode)}
-                  editMode={roleEditMode}
+                  onClick={() => roleHandler.setEditMode(!roleHandler.editMode)}
+                  editMode={roleHandler.editMode}
                 />
                 <ChangeableProperty
                   defaultValues={[user?.role || ""]}
-                  editMode={roleEditMode}
-                  formRegister={roleForm.register}
+                  editMode={roleHandler.editMode}
+                  formRegister={roleHandler.form.register}
                   names={["role"]}
-                  error={roleError}
+                  error={roleHandler.error}
                 />
               </div>
-              <p className="error-field">{roleError}</p>
+              <p className="error-field">{roleHandler.error}</p>
             </div>
           </form>
         </div>

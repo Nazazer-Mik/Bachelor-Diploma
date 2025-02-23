@@ -243,13 +243,13 @@ export default class AuthenticationController {
           break;
         case "email":
           const newEmail = req.body.email;
+
           CredentialsValidatorService.checkEmail(newEmail);
           await CredentialsModel.updateEmail(user.email, newEmail);
 
           // Update refresh token with new email
-          const userDTO = new UserDTO(
-            (await UserModel.getByEmail(newEmail))[0]
-          );
+          const userUpdated = (await UserModel.getByEmail(newEmail))[0];
+          const userDTO = new UserDTO(userUpdated);
 
           const tokens = await TokenService.generateTokens(userDTO.toSafe());
           await TokenService.saveToken(newEmail, tokens.refreshToken);
