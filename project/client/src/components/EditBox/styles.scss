@@ -26,4 +26,15 @@
       stroke: colors.$light-fresh;
     }
   }
+
+  &.edit {
+    &:hover {
+      border-color: colors.$text-misterious;
+      background-color: colors.$secondary;
+
+      svg {
+        stroke: colors.$text-misterious;
+      }
+    }
+  }
 }

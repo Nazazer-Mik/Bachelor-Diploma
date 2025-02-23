@@ -110,6 +110,7 @@ function RouteComponent() {
             <EditBox
               hoverText="Change Name"
               onClick={() => setNameEditMode(!nameEditMode)}
+              editMode={nameEditMode}
             />
           </div>
           <ChangeableProperty
@@ -132,6 +133,7 @@ function RouteComponent() {
               <EditBox
                 hoverText="Change Email address"
                 onClick={() => setEmailEditMode(!emailEditMode)}
+                editMode={emailEditMode}
               />
               <ChangeableProperty
                 defaultValues={[user.email]}
@@ -191,6 +193,7 @@ function RouteComponent() {
               <EditBox
                 hoverText="Change Role"
                 onClick={() => setRoleEditMode(!roleEditMode)}
+                editMode={roleEditMode}
               />
               <ChangeableProperty
                 defaultValues={[user.role]}
