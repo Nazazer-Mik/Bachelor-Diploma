@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form";
 import ValidationError from "../exceptions/validation-error";
 import CredentialsValidatorService from "../services/validation-service";
 import { BsCheckCircle } from "react-icons/bs";
+import ChangeableProperty from "../components/ChangeableProperty";
 
 interface PasswordInputs {
   password: string;
@@ -43,7 +44,7 @@ function RouteComponent() {
     userData.organization
   );
 
-  // Password data
+  // Password Change Tools
   const passwordButton = useRef<HTMLButtonElement | null>(null);
   const [passwordButtonText, setPasswordButtonText] =
     useState<ReactNode>("Change Password");
@@ -63,6 +64,7 @@ function RouteComponent() {
       });
 
       setPasswordError("");
+      passwordForm.reset();
       if (!passwordButton.current) {
         return;
       }
@@ -88,14 +90,34 @@ function RouteComponent() {
     }
   };
 
+  // Role change tools
+  const roleForm = useForm<{ role: string }>();
+  const [roleEditMode, setRoleEditMode] = useState(false);
+
+  // Email change tools
+  const emailForm = useForm<{ email: string }>();
+  const [emailEditMode, setEmailEditMode] = useState(false);
+
+  // Name change tools
+  const nameForm = useForm<{ firstName: string; lastName: string }>();
+  const [nameEditMode, setNameEditMode] = useState(false);
+
   return (
     <div className="user-profile-page">
       <div className="grid-container">
         <div className="item-name">
           <div>
-            <EditBox hoverText="Change Name" />
+            <EditBox
+              hoverText="Change Name"
+              onClick={() => setNameEditMode(!nameEditMode)}
+            />
           </div>
-          <h1>{user.firstName + " " + user.lastName}</h1>
+          <ChangeableProperty
+            defaultValues={[user.firstName, user.lastName]}
+            editMode={nameEditMode}
+            formRegister={nameForm.register}
+            names={["firstName", "lastName"]}
+          />
           <p className="joined-on">
             Joined on {new DateExtended(user.created).buildStringDate()}
           </p>
@@ -107,8 +129,16 @@ function RouteComponent() {
           <form>
             <div>
               <label>Email address</label>
-              <EditBox hoverText="Change Email address" />
-              <p>{user.email}</p>
+              <EditBox
+                hoverText="Change Email address"
+                onClick={() => setEmailEditMode(!emailEditMode)}
+              />
+              <ChangeableProperty
+                defaultValues={[user.email]}
+                editMode={emailEditMode}
+                formRegister={emailForm.register}
+                names={["email"]}
+              />
             </div>
           </form>
           <hr />
@@ -158,8 +188,16 @@ function RouteComponent() {
             <hr />
             <div>
               <label>Role</label>
-              <EditBox hoverText="Change Role" />
-              <p>{user.role}</p>
+              <EditBox
+                hoverText="Change Role"
+                onClick={() => setRoleEditMode(!roleEditMode)}
+              />
+              <ChangeableProperty
+                defaultValues={[user.role]}
+                editMode={roleEditMode}
+                formRegister={roleForm.register}
+                names={["role"]}
+              />
             </div>
           </form>
         </div>

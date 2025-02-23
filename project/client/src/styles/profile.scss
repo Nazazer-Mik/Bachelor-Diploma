@@ -11,6 +11,24 @@ $editbox-right: 0px;
 
   overflow: hidden;
 
+  input {
+    border: 3px solid colors.$light-cool;
+    border-radius: 10px;
+    padding: 5px 15px;
+    min-width: 90%;
+
+    font-family: "Poppins", serif;
+    font-size: 1.1em;
+    transition:
+      box-shadow 0.15s ease,
+      border-color 0.3s ease;
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 7px 2px rgba($color: colors.$light-hr, $alpha: 0.3);
+    }
+  }
+
   .grid-container {
     width: 100%;
     min-height: calc(100vh - $grid-gap * 2);
@@ -39,10 +57,10 @@ $editbox-right: 0px;
       padding: 2% 4%;
       position: relative;
 
-      h1 {
+      p {
         font-family: "Commissioner", serif;
         font-weight: 700;
-        font-size: 2.5rem;
+        font-size: 2.6rem;
         letter-spacing: 0.8px;
       }
 
@@ -62,6 +80,17 @@ $editbox-right: 0px;
 
         display: flex;
         align-items: center;
+      }
+
+      input {
+        width: 30%;
+        min-width: 0;
+        display: inline-block;
+        margin-right: calc($grid-gap / 2 - 5px);
+        margin-bottom: calc($grid-gap / 2 - 5px);
+
+        font-weight: 500;
+        font-size: 1.3em;
       }
     }
 
@@ -93,24 +122,6 @@ $editbox-right: 0px;
         font-size: 1.5rem;
 
         margin-bottom: 10px;
-      }
-
-      input {
-        border: 3px solid colors.$light-cool;
-        border-radius: 10px;
-        padding: 5px 15px;
-        min-width: 90%;
-
-        font-family: "Poppins", serif;
-        font-size: 1.1em;
-        transition:
-          box-shadow 0.15s ease,
-          border-color 0.3s ease;
-
-        &:focus {
-          outline: none;
-          box-shadow: 0 0 7px 2px rgba($color: colors.$light-hr, $alpha: 0.3);
-        }
       }
 
       p {

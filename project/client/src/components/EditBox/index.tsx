@@ -3,11 +3,12 @@ import "./styles.scss";
 
 interface EditBoxType {
   hoverText: string;
+  onClick?: () => any;
 }
 
-export default function EditBox({ hoverText }: EditBoxType) {
+export default function EditBox({ hoverText, onClick }: EditBoxType) {
   return (
-    <div className="edit-box" title={hoverText}>
+    <div className="edit-box" title={hoverText} onClick={onClick}>
       <FiEdit3 />
     </div>
   );
