@@ -5,6 +5,7 @@ interface ChangeablePropertyType {
   editMode: boolean;
   formRegister: UseFormRegister<any>;
   names: string[];
+  error?: string;
 }
 
 export default function ChangeableProperty({
@@ -12,6 +13,7 @@ export default function ChangeableProperty({
   editMode,
   formRegister,
   names,
+  error = "",
 }: ChangeablePropertyType) {
   return (
     <>
@@ -21,6 +23,8 @@ export default function ChangeableProperty({
             type="text"
             {...formRegister(n)}
             defaultValue={defaultValues[i]}
+            required={true}
+            style={{ borderColor: error ? "#cd0000" : "#dfe0e0" }}
           />
         ))
       ) : (

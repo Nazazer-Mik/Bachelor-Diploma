@@ -2,49 +2,36 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/profile.scss";
 import EditBox from "../components/EditBox";
 import { UserFull } from "../models/user";
-import { ReactNode, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import Organization from "../models/organization";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import UserIcon from "../components/UserIcon";
 import { useForm } from "react-hook-form";
 import ValidationError from "../exceptions/validation-error";
-import CredentialsValidatorService from "../services/validation-service";
+import DataValidationService from "../services/validation-service";
 import { BsCheckCircle } from "react-icons/bs";
 import ChangeableProperty from "../components/ChangeableProperty";
-
-interface PasswordInputs {
-  password: string;
-  repeat: string;
-}
-
-async function fetchUser(): Promise<UserFull> {
-  return (await $api.get(`users/self`)).data;
-}
-
-async function fetchOrganization(id: string): Promise<Organization> {
-  return (await $api.get(`organizations/${id}`)).data;
-}
-
-async function fetchFullUser() {
-  const user = await fetchUser();
-  const organization = await fetchOrganization(user.organizationId);
-  return { user, organization };
-}
+import useUserStore from "../store/userStore";
 
 export const Route = createFileRoute("/profile")({
-  loader: fetchFullUser,
   component: RouteComponent,
 });
 
 function RouteComponent() {
-  const userData = Route.useLoaderData();
-  const [user, setUser] = useState<UserFull>(userData.user);
-  const [organization, userOrganization] = useState<Organization>(
-    userData.organization
-  );
+  const { user, organization, fetchUserData } = useUserStore();
+
+  useEffect(() => {
+    if (!user || !organization) {
+      fetchUserData();
+    }
+  }, [user, organization]);
 
   // Password Change Tools
+  type PasswordInputs = {
+    password: string;
+    repeat: string;
+  };
   const passwordButton = useRef<HTMLButtonElement | null>(null);
   const [passwordButtonText, setPasswordButtonText] =
     useState<ReactNode>("Change Password");
@@ -57,9 +44,9 @@ function RouteComponent() {
         throw ValidationError.InvalidUserField(passwordErrorMsg);
       }
 
-      CredentialsValidatorService.checkPassword(data.password);
+      DataValidationService.checkPassword(data.password);
 
-      await $api.post("authentication/password/change", {
+      await $api.post("authentication/change/password", {
         password: data.password,
       });
 
@@ -91,12 +78,66 @@ function RouteComponent() {
   };
 
   // Role change tools
-  const roleForm = useForm<{ role: string }>();
+  type RoleData = { role: string };
+  const roleForm = useForm<RoleData>();
   const [roleEditMode, setRoleEditMode] = useState(false);
+  const [roleError, setRoleError] = useState("");
+  const submitRole = async (data: RoleData) => {
+    if (data.role === user?.role) {
+      setRoleEditMode(false);
+      setRoleError("");
+      return;
+    }
+
+    try {
+      if (data.role.length < 2) {
+        throw ValidationError.InvalidUserField(
+          "Role must be at least 2 characters."
+        );
+      }
+
+      await $api.post("authentication/change/role", {
+        role: data.role,
+      });
+
+      setRoleEditMode(false);
+      setRoleError("");
+    } catch (e) {
+      if (e instanceof ValidationError) {
+        console.log(e.message);
+        setRoleError(e.fieldInfo || "");
+      }
+    }
+  };
 
   // Email change tools
-  const emailForm = useForm<{ email: string }>();
+  type EmailData = { email: string };
+  const emailForm = useForm<EmailData>();
   const [emailEditMode, setEmailEditMode] = useState(false);
+  const [emailError, setEmailError] = useState("");
+  const submitEmail = async (data: EmailData) => {
+    if (data.email === user?.email) {
+      setEmailEditMode(false);
+      setEmailError("");
+      return;
+    }
+
+    try {
+      DataValidationService.checkEmail(data.email);
+
+      await $api.post("authentication/change/email", {
+        role: data.email,
+      });
+
+      setEmailEditMode(false);
+      setEmailError("");
+    } catch (e) {
+      if (e instanceof ValidationError) {
+        console.log(e.message);
+        setEmailError(e.fieldInfo || "");
+      }
+    }
+  };
 
   // Name change tools
   const nameForm = useForm<{ firstName: string; lastName: string }>();
@@ -114,33 +155,37 @@ function RouteComponent() {
             />
           </div>
           <ChangeableProperty
-            defaultValues={[user.firstName, user.lastName]}
+            defaultValues={[user?.firstName || "", user?.lastName || ""]}
             editMode={nameEditMode}
             formRegister={nameForm.register}
             names={["firstName", "lastName"]}
           />
           <p className="joined-on">
-            Joined on {new DateExtended(user.created).buildStringDate()}
+            Joined on {new DateExtended(user?.created || "").buildStringDate()}
           </p>
         </div>
         <div className="item-avatar">
           <UserIcon />
         </div>
         <div className="item-credentials">
-          <form>
+          <form onSubmit={emailForm.handleSubmit(submitEmail)}>
             <div>
               <label>Email address</label>
-              <EditBox
-                hoverText="Change Email address"
-                onClick={() => setEmailEditMode(!emailEditMode)}
-                editMode={emailEditMode}
-              />
-              <ChangeableProperty
-                defaultValues={[user.email]}
-                editMode={emailEditMode}
-                formRegister={emailForm.register}
-                names={["email"]}
-              />
+              <div>
+                <EditBox
+                  hoverText="Change Email address"
+                  onClick={() => setEmailEditMode(!emailEditMode)}
+                  editMode={emailEditMode}
+                />
+                <ChangeableProperty
+                  defaultValues={[user?.email || ""]}
+                  editMode={emailEditMode}
+                  formRegister={emailForm.register}
+                  names={["email"]}
+                  error={emailError}
+                />
+              </div>
+              <p className="error-field">{emailError}</p>
             </div>
           </form>
           <hr />
@@ -182,25 +227,29 @@ function RouteComponent() {
           </form>
         </div>
         <div className="item-organization">
-          <form>
+          <form onSubmit={roleForm.handleSubmit(submitRole)}>
             <div>
               <label>Organization</label>
-              {<p>{organization.name}</p>}
+              {<p>{organization?.name || ""}</p>}
             </div>
             <hr />
             <div>
               <label>Role</label>
-              <EditBox
-                hoverText="Change Role"
-                onClick={() => setRoleEditMode(!roleEditMode)}
-                editMode={roleEditMode}
-              />
-              <ChangeableProperty
-                defaultValues={[user.role]}
-                editMode={roleEditMode}
-                formRegister={roleForm.register}
-                names={["role"]}
-              />
+              <div>
+                <EditBox
+                  hoverText="Change Role"
+                  onClick={() => setRoleEditMode(!roleEditMode)}
+                  editMode={roleEditMode}
+                />
+                <ChangeableProperty
+                  defaultValues={[user?.role || ""]}
+                  editMode={roleEditMode}
+                  formRegister={roleForm.register}
+                  names={["role"]}
+                  error={roleError}
+                />
+              </div>
+              <p className="error-field">{roleError}</p>
             </div>
           </form>
         </div>

@@ -1,16 +1,35 @@
 import ValidationError from "../exceptions/validation-error";
 
+const nameRegExp = /^[A-Za-z\s]{2,}$/;
+
+const emailRegExp =
+  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
 const passwordNumberRegExp = /(?=.*[0-9])/;
 const passwordSpecialCharacterRegExp = /(?=.*[!@#$%^&*])/;
 const passwordLowercaseRegExp = /(?=.*[a-z])/;
 const passwordUppercaseRegExp = /(?=.*[A-Z])/;
 const passwordLengthRegExp = /^[a-zA-Z0-9!@#$%^&*]{8,32}$/;
 
-export default class CredentialsValidatorService {
+export default class DataValidationService {
+  static checkEmail(email: string) {
+    if (!email.match(emailRegExp)) {
+      throw ValidationError.InvalidUserField(
+        "Please check the syntax of email address."
+      );
+    }
+  }
+
+  static checkName(name: string, part: "Fisrt" | "Last") {
+    if (!name.match(nameRegExp)) {
+      throw ValidationError.InvalidUserField(
+        `Please check the format of ${part} name.`
+      );
+    }
+  }
+
   static checkPassword(password: string) {
-    if (!password) {
-      throw ValidationError.InvalidUserField("Please fill the Password field.");
-    } else if (!password.match(passwordNumberRegExp)) {
+    if (!password.match(passwordNumberRegExp)) {
       throw ValidationError.InvalidUserField(
         "Password must contain at least 1 number."
       );
