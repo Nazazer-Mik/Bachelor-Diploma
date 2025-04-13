@@ -15,6 +15,7 @@
     font-style: italic;
     color: colors.$text-light;
     margin: 30px;
+    user-select: none;
 
     svg {
       display: inline;
