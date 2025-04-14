@@ -20,6 +20,7 @@ const useFormHandler = <T extends FieldValues>({
   const form = useForm<T>({ defaultValues });
   const [editMode, setEditMode] = useState(false);
   const user = useUserStore();
+  const { checkAuth } = useAuthStore();
 
   const submitForm = async (data: T) => {
     if (JSON.stringify(data) === JSON.stringify(defaultValues)) {
@@ -36,14 +37,20 @@ const useFormHandler = <T extends FieldValues>({
       setError("");
       setEditMode(false);
       form.reset();
-      user.fetchUserData();
+
+      await checkAuth();
+      await user.fetchUserData();
     } catch (e) {
       if (e instanceof AxiosError) {
         if (e.status === 400) {
           const details = e.response?.data.fieldInfo;
           console.log(e.message);
+          console.log(details);
           setError(details || "");
         }
+      } else if (e instanceof ValidationError) {
+        console.log(e.message);
+        setError(e.fieldInfo || "");
       }
     }
   };

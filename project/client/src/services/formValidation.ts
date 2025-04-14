@@ -25,3 +25,14 @@ export const validatePassword = ({
   }
   DataValidationService.checkPassword(password);
 };
+
+export const validateNames = ({
+  firstName,
+  lastName,
+}: {
+  firstName: string;
+  lastName: string;
+}) => {
+  DataValidationService.checkName(firstName, "Fisrt");
+  DataValidationService.checkName(lastName, "Last");
+};
