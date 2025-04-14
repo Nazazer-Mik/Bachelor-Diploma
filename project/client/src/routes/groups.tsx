@@ -32,9 +32,11 @@ function RouteComponent() {
       })
     ).data.groups as Group[];
 
-    // TEMPORARY MEASURE
-    const converted = groups.map((g) => [String(g.id), g.name, "99"]);
-    // -----------------
+    const converted = groups.map((g) => [
+      String(g.id),
+      g.name,
+      String(g.membersNumber),
+    ]);
 
     return converted;
   };
