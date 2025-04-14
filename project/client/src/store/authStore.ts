@@ -42,7 +42,7 @@ const useAuthStore = create<authStoreState & authStoreAction>()(
           }));
           localStorage.setItem("accessToken", accessToken);
 
-          return "";
+          return "success";
         } catch (e) {
           console.log(e);
 
@@ -51,6 +51,8 @@ const useAuthStore = create<authStoreState & authStoreAction>()(
               return e.response?.data.fieldInfo;
             } else if (e.status === 403) {
               return e.response?.data.message;
+            } else if (e.code === "ERR_NETWORK") {
+              return "Error! Can't connect to server.";
             }
           }
         }
