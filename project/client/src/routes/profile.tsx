@@ -100,12 +100,11 @@ function RouteComponent() {
   //     type: "email",
   //     email: data.email,
   //   });
-  //   await fetchUserData();
-  // };
+  // }
   // const emailHandler = useFormHandler<EmailData>({
   //   validation: validateEmail,
-  //   defaultValues: { email: user?.email },
-  //   onSubmit: emailPutHttp,
+  //   defaultValues: {email: user?.email},
+  //   onSubmit: emailPutHttp
   // });
 
   const emailForm = useForm<EmailData>();

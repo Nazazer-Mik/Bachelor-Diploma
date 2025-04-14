@@ -3,6 +3,7 @@ import ValidationError from "../exceptions/validation-error";
 import { DefaultValues, FieldValues, useForm } from "react-hook-form";
 import useAuthStore from "../store/authStore";
 import useUserStore from "../store/userStore";
+import { AxiosError } from "axios";
 
 interface UseFormHandlerType<T extends FieldValues> {
   validation: (data: T) => void;
@@ -37,9 +38,12 @@ const useFormHandler = <T extends FieldValues>({
       form.reset();
       user.fetchUserData();
     } catch (e) {
-      if (e instanceof ValidationError) {
-        console.log(e.message);
-        setError(e.fieldInfo || "");
+      if (e instanceof AxiosError) {
+        if (e.status === 400) {
+          const details = e.response?.data.fieldInfo;
+          console.log(e.message);
+          setError(details || "");
+        }
       }
     }
   };

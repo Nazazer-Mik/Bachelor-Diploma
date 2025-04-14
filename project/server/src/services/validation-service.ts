@@ -3,6 +3,7 @@ import UserDTO from "../dtos/userDTO";
 import ValidationError from "../exceptions/validation-error";
 
 const nameRegExp = /^[A-Za-z\s]{2,}$/;
+const roleRegExp = /^[A-Za-z0-9\s]{2,}$/;
 
 const emailRegExp =
   /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -39,7 +40,7 @@ export default class CredentialsValidatorService {
   static checkRole(role: string) {
     if (!role) {
       throw ValidationError.InvalidUserField(`Please fill the Role field.`);
-    } else if (!role.match(nameRegExp)) {
+    } else if (!role.match(roleRegExp)) {
       throw ValidationError.InvalidUserField(
         `Please check the format of Role.`
       );
