@@ -14,18 +14,19 @@
   align-items: center;
 
   div {
-    width: 8em;
-    height: 8em;
-    text-align: center;
-
+    aspect-ratio: 1 / 1;
     display: flex;
     justify-content: center;
     align-items: center;
 
     div {
-      font-family: "Plaster", serif;
+      font-family: "Audiowide", sans-serif;
       color: colors.$light-fresh;
-      font-size: 4em;
+      text-align: center;
+      font-size: 3.3em;
+      font-weight: 800;
+      display: block;
+      aspect-ratio: auto;
     }
   }
 }
