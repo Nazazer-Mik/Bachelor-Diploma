@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import GroupModel, { Group } from "../model/groupModel";
+import ValidationError from "../exceptions/validation-error";
 
 export default class GroupController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -18,6 +19,35 @@ export default class GroupController {
 
       res.status(200).json({
         groups: groupsConcise,
+      });
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
+  static async getOne(req: Request, res: Response, next: NextFunction) {
+    try {
+      const groupId = Number(req.params.id);
+
+      if (!groupId) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const groupData = await GroupModel.getOne(groupId);
+      const membersNumber = await GroupModel.getMembersNumber(groupId);
+      const ownersNumber = await GroupModel.getOwnersNumber(groupId);
+      const members = await GroupModel.getMembers(groupId);
+
+      console.log(members);
+
+      res.status(200).json({
+        name: groupData.name,
+        description: groupData.description,
+        membersNumber,
+        ownersNumber,
+        lastModified: groupData.last_modified,
+        members,
       });
     } catch (e) {
       console.log(e);

@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@tanstack/react-router": "^1.99.13",
+    "@tanstack/react-table": "^8.21.3",
     "@tanstack/router-devtools": "^1.99.13",
     "axios": "^1.7.9",
     "motion": "^12.4.4",

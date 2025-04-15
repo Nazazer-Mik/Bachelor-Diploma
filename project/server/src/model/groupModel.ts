@@ -4,6 +4,7 @@ export interface Group {
   id: number;
   name: string;
   description: string;
+  last_modified: string;
 }
 
 export default class GroupModel {
@@ -15,11 +16,37 @@ export default class GroupModel {
     return result.rows;
   }
 
+  static async getOne(id: number): Promise<Group> {
+    const result = await pool.query("SELECT * FROM groups WHERE id = $1;", [
+      id,
+    ]);
+    return result.rows[0];
+  }
+
   static async getMembersNumber(id: number): Promise<number> {
     const result = await pool.query(
       "SELECT COUNT(*) FROM group_members WHERE group_id_fk = $1;",
       [id]
     );
     return result.rows[0].count;
+  }
+
+  static async getOwnersNumber(id: number): Promise<number> {
+    const result = await pool.query(
+      "SELECT COUNT(*) FROM group_members WHERE group_id_fk = $1 AND is_owner = TRUE;",
+      [id]
+    );
+    return result.rows[0].count;
+  }
+
+  static async getMembers(id: number): Promise<Group[]> {
+    const result = await pool.query(
+      `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name, u.role, is_owner AS owner
+       FROM group_members gm
+       INNER JOIN users u on u.id = gm.user_id_fk
+       WHERE gm.group_id_fk = $1;`,
+      [id]
+    );
+    return result.rows;
   }
 }
