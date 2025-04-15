@@ -9,6 +9,7 @@ import Header from "../components/Header";
 import "../styles/root.scss";
 import { useEffect } from "react";
 import useAuthStore from "../store/authStore";
+import "../styles/_colors.scss";
 
 export const Route = createRootRoute({
   component: RootComponent,

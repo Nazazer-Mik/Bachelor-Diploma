@@ -12,13 +12,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  aspect-ratio: 1 / 1;
 
   div {
-    aspect-ratio: 1 / 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
     div {
       font-family: "Audiowide", sans-serif;
       color: colors.$light-fresh;
@@ -26,7 +22,6 @@
       font-size: 3.3em;
       font-weight: 800;
       display: block;
-      aspect-ratio: auto;
     }
   }
 }
