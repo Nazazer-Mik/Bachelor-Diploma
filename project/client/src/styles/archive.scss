@@ -1,7 +1,7 @@
 @use "../styles/colors.scss";
 
 .archive {
-  background-color: colors.$light-fresh;
+  background-color: var(--light-fresh);
   min-height: 100vh;
 
   .archive-container {
@@ -26,7 +26,7 @@
       width: 100%;
 
       hr {
-        background-color: colors.$cta-bleak;
+        background-color: var(--cta-bleak);
         border: none;
         border-radius: 10px;
         height: 3px;
@@ -42,12 +42,12 @@
     font-size: 1.5em;
     font-weight: 500;
     font-style: italic;
-    color: colors.$text-light;
+    color: var(--text-light);
     margin: 30px;
 
     svg {
       display: inline;
-      color: colors.$secondary;
+      color: var(--secondary);
       margin-left: 15px;
 
       max-width: 1.2em;

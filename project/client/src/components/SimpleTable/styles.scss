@@ -12,17 +12,17 @@
   }
 
   thead {
-    color: colors.$text-heavy;
+    color: var(--text-heavy);
     font-family: "Montserrat", serif;
   }
 
   tbody {
-    color: colors.$text-light;
+    color: var(--text-light);
     text-align: center;
 
     tr {
       cursor: pointer;
-      border-bottom: 3px solid colors.$light-cool;
+      border-bottom: 3px solid var(--light-cool);
     }
   }
 
@@ -50,7 +50,7 @@
 
   th {
     padding: 20px 15px;
-    background-color: colors.$secondary-subtle;
+    background-color: var(--secondary-subtle);
   }
 
   td {

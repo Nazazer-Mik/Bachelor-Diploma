@@ -1,7 +1,7 @@
 @use "../../styles/colors";
 
 .edit-box {
-  border: 4px solid colors.$text-misterious;
+  border: 4px solid var(--text-misterious);
   border-radius: 7px;
   padding: 3px;
 
@@ -13,27 +13,27 @@
   transition: all 0.15s ease;
 
   svg {
-    color: colors.$text-misterious;
+    color: var(--text-misterious);
     width: 100%;
     height: 100%;
     stroke-width: 2.8px;
   }
 
   &:hover {
-    background-color: colors.$text-misterious;
+    background-color: var(--text-misterious);
 
     svg {
-      stroke: colors.$light-fresh;
+      stroke: var(--light-fresh);
     }
   }
 
   &.edit {
     &:hover {
-      border-color: colors.$text-misterious;
-      background-color: colors.$secondary;
+      border-color: var(--text-misterious);
+      background-color: var(--secondary);
 
       svg {
-        stroke: colors.$text-misterious;
+        stroke: var(--text-misterious);
       }
     }
   }

@@ -13,19 +13,19 @@
   box-shadow: 0 0 7px 4px rgba(0, 0, 0, 0.2);
 
   &.main {
-    background-color: colors.$cta-bleak;
+    background-color: var(--cta-bleak);
   }
 
   &.secondary {
-    background-color: colors.$secondary;
+    background-color: var(--secondary);
   }
 
   input {
-    background-color: colors.$light-cool;
+    background-color: var(--light-cool);
     border-radius: 10px;
     padding: 5px 25px;
     width: 25vw;
-    color: colors.$text-light;
+    color: var(--text-light);
     border: 3px solid #ccc;
 
     font-family: "Inter", serif;
@@ -53,7 +53,7 @@
       font-size: 1.05rem;
       cursor: pointer;
 
-      color: colors.$light-cool;
+      color: var(--light-cool);
 
       transition: filter 0.15s ease;
 
@@ -78,7 +78,7 @@
       right: 0;
 
       .menu-container {
-        background-color: colors.$text-light;
+        background-color: var(--text-light);
         border-radius: 15px;
         border-top-right-radius: 0;
 
@@ -103,12 +103,12 @@
           width: 0;
           border-left: calc(1.15rem / 2 + 10px) solid transparent;
           border-right: calc(1.15rem / 2 + 10px) solid transparent;
-          border-bottom: calc(1.15rem / 2 + 10px) solid colors.$text-light;
+          border-bottom: calc(1.15rem / 2 + 10px) solid var(--text-light);
         }
 
         div {
           text-wrap: nowrap;
-          color: colors.$light-fresh;
+          color: var(--light-fresh);
           font-family: "Poppins", serif;
           font-weight: 400;
           font-size: 1.3rem;
@@ -118,7 +118,7 @@
           transition: all 0.15s ease;
 
           &:hover {
-            text-shadow: 0 0 10px rgba($color: colors.$light-cool, $alpha: 0.5);
+            text-shadow: 0 0 10px rgba($color: var(--light-cool), $alpha: 0.5);
           }
 
           svg {

@@ -8,7 +8,7 @@
   bottom: 0;
   overflow: hidden;
 
-  background: linear-gradient(to right, colors.$cta-bleak, colors.$secondary);
+  background: linear-gradient(to right, var(--cta-bleak), var(--secondary));
   // background-size: 200% 200%;
   // animation-name: bg-gradient;
   // animation-duration: 5s;
@@ -21,7 +21,7 @@
 
   .auth-window {
     width: 400px;
-    background-color: colors.$light-fresh;
+    background-color: var(--light-fresh);
 
     border-radius: 5px;
     box-shadow: 3px 3px 3px 1px rgba($color: #000000, $alpha: 0.25);
@@ -38,12 +38,12 @@
       width: 100%;
       padding: 15px 10%;
       padding-top: 25px;
-      background-color: colors.$light-cool;
+      background-color: var(--light-cool);
 
       // Not a member yet? part
       p {
         margin-top: 35px;
-        color: colors.$text-light;
+        color: var(--text-light);
         font-size: 1.1rem;
         text-align: center;
         font-family: "Hedvig Letters Sans", serif;
@@ -57,8 +57,8 @@
       }
 
       hr {
-        color: colors.$light-hr;
-        background-color: colors.$light-hr;
+        color: var(--light-hr);
+        background-color: var(--light-hr);
         height: 2px;
         width: 90%;
         border-radius: 5x;
@@ -70,7 +70,7 @@
         width: 100%;
         text-align: center;
         font-family: "Poppins", serif;
-        color: colors.$text-light;
+        color: var(--text-light);
         user-select: none;
       }
 
@@ -79,7 +79,7 @@
         padding: 10px 20px;
         margin-top: 10px;
 
-        background-color: colors.$light-fresh;
+        background-color: var(--light-fresh);
         border-radius: 3px;
         cursor: pointer;
 
@@ -107,7 +107,7 @@
     .error-block {
       width: 100%;
       text-align: center;
-      color: colors.$error;
+      color: var(--error);
       font-family: "Inter", serif;
       font-weight: 500;
       font-size: 1.1rem;
@@ -124,7 +124,7 @@
 
       label {
         font-family: "Poppins", serif;
-        color: colors.$text-heavy;
+        color: var(--text-heavy);
       }
 
       input,
@@ -134,7 +134,7 @@
 
         font-family: "Roboto", serif;
         font-size: 1.25rem;
-        background-color: colors.$light-fresh;
+        background-color: var(--light-fresh);
         padding: 10px 15px;
         border-radius: 3px;
 
@@ -155,17 +155,17 @@
         padding: 10px 15%;
         text-wrap: nowrap;
 
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
         font-family: "Inter", serif;
         font-size: 1.2rem;
         text-shadow: 0 0 1px rgba($color: #000000, $alpha: 0.15);
         // background: linear-gradient(
         //   to right,
-        //   colors.$cta-bleak,
-        //   colors.$secondary
+        //   var(--cta-bleak),
+        //   var(--secondary)
         // );
 
-        background-color: colors.$secondary;
+        background-color: var(--secondary);
 
         box-shadow: 3px 3px 3px 0px rgba($color: #000000, $alpha: 0.15);
         border-radius: 3px;
@@ -188,7 +188,7 @@
           font-family: "Hedvig Letters Sans", serif;
           font-size: 1.1rem;
           text-decoration: underline;
-          color: colors.$text-light;
+          color: var(--text-light);
         }
       }
     }
@@ -203,12 +203,12 @@
 
     svg {
       font-size: 2rem;
-      color: colors.$secondary;
+      color: var(--secondary);
     }
 
     h2 {
       font-family: "Montserrat", serif;
-      color: colors.$text-heavy;
+      color: var(--text-heavy);
       font-size: 1.5rem;
       font-weight: 500;
     }
@@ -242,7 +242,7 @@
 
     span {
       font-family: "Chakra Petch", serif;
-      color: colors.$text-heavy;
+      color: var(--text-heavy);
       font-weight: 800;
       font-size: 1.8rem;
       user-select: none;
@@ -251,7 +251,7 @@
 
       em {
         font-style: normal;
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
       }
     }
   }

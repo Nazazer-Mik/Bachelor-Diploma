@@ -18,14 +18,14 @@
 
     svg {
       cursor: pointer;
-      color: colors.$cta-subtle;
+      color: var(--cta-subtle);
       font-size: 1.5em;
     }
 
     div {
       cursor: pointer;
       font-family: "Inter", serif;
-      color: colors.$text-heavy;
+      color: var(--text-heavy);
 
       font-size: 0.9em;
       user-select: none;
@@ -33,8 +33,8 @@
 
     .current {
       border-radius: 50px;
-      background-color: colors.$cta-bleak;
-      color: colors.$light-fresh;
+      background-color: var(--cta-bleak);
+      color: var(--light-fresh);
 
       aspect-ratio: 1 / 1;
       width: 30px;

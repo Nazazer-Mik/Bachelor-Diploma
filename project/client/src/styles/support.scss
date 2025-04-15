@@ -18,7 +18,7 @@
     height: 25vh;
 
     h1 {
-      color: colors.$light-fresh;
+      color: var(--light-fresh);
       font-family: "Montserrat", serif;
       font-size: 3rem;
       font-weight: 800;
@@ -26,7 +26,7 @@
       line-height: 25vh;
       padding-left: 5vw;
 
-      text-shadow: 0 0 5px rgba($color: colors.$text-light, $alpha: 0.75);
+      text-shadow: 0 0 5px rgba($color: var(--text-light), $alpha: 0.75);
       text-wrap: nowrap;
       //   user-select: none;
     }
@@ -56,7 +56,7 @@
   .form-block {
     width: 100%;
     min-height: 80vh;
-    background-color: colors.$text-light;
+    background-color: var(--text-light);
     overflow: hidden;
 
     display: flex;
@@ -69,13 +69,13 @@
 
     h3,
     label {
-      color: colors.$light-fresh;
+      color: var(--light-fresh);
     }
 
     h3 {
       display: block;
       font-weight: 700;
-      text-decoration: underline colors.$secondary;
+      text-decoration: underline var(--secondary);
     }
 
     form {
@@ -93,18 +93,18 @@
       label {
         font-family: "Open Sans", serif;
         font-size: 1.15rem;
-        text-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+        text-shadow: 0 0 10px 3px rgba($color: var(--text-heavy), $alpha: 0.3);
       }
 
       input[type="text"],
       textarea {
         width: 100%;
-        background-color: colors.$light-fresh;
+        background-color: var(--light-fresh);
         font-family: "Poppins", serif;
         padding: 7px 12px;
         font-size: 1.1em;
         border-radius: 5px;
-        box-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+        box-shadow: 0 0 10px 3px rgba($color: var(--text-heavy), $alpha: 0.3);
 
         &:focus {
           outline: none;
@@ -122,20 +122,20 @@
       button {
         padding: 10px 20px;
         border-radius: 5px;
-        background-color: colors.$secondary;
+        background-color: var(--secondary);
         cursor: pointer;
         margin-top: 15px;
 
         font-family: "Poppins", serif;
         font-weight: 600;
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
         font-size: 1.1rem;
 
-        text-shadow: 0 0 3px rgba($color: colors.$text-light, $alpha: 0.4);
+        text-shadow: 0 0 3px rgba($color: var(--text-light), $alpha: 0.4);
 
         transition: filter 0.1s ease;
 
-        box-shadow: 0 0 10px 3px rgba($color: colors.$text-heavy, $alpha: 0.3);
+        box-shadow: 0 0 10px 3px rgba($color: var(--text-heavy), $alpha: 0.3);
 
         &:hover {
           filter: brightness(90%);
@@ -149,8 +149,8 @@
 
     .success-window {
       border-radius: 10px;
-      background-color: colors.$text-light;
-      box-shadow: 0 0 5px colors.$text-heavy;
+      background-color: var(--text-light);
+      box-shadow: 0 0 5px var(--text-heavy);
 
       padding: 25px 50px;
       max-width: 30%;
@@ -165,7 +165,7 @@
       overflow: hidden;
 
       svg {
-        color: colors.$secondary;
+        color: var(--secondary);
         width: 50px;
         height: 50px;
 
@@ -174,7 +174,7 @@
       }
 
       p {
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
         font-family: "Open Sans", serif;
       }
     }

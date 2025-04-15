@@ -1,7 +1,7 @@
 @use "../styles/colors.scss";
 
 .users {
-  background-color: colors.$light-fresh;
+  background-color: var(--light-fresh);
   min-height: 100vh;
 
   .table-container {

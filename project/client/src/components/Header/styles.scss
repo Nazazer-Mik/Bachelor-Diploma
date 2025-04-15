@@ -6,7 +6,7 @@ header {
   gap: 15px;
   z-index: 20;
 
-  background-color: colors.$light-cool;
+  background-color: var(--light-cool);
   box-shadow: 0 0 7px 4px rgba(0, 0, 0, 0.2);
   overflow-x: hidden;
   overflow-y: scroll;
@@ -32,14 +32,14 @@ header {
 
     span {
       font-family: "Chakra Petch", serif;
-      color: colors.$text-heavy;
+      color: var(--text-heavy);
       font-weight: 800;
       font-size: 2.2rem;
       user-select: none;
 
       em {
         font-style: normal;
-        color: colors.$cta;
+        color: var(--cta);
       }
     }
   }
@@ -48,7 +48,7 @@ header {
     border-width: 3px;
     border-bottom: 0px;
     border-radius: 20px;
-    color: colors.$light-hr;
+    color: var(--light-hr);
     width: 90%;
   }
 
@@ -60,7 +60,7 @@ header {
     flex-grow: 1;
 
     font-family: "Jost", serif;
-    color: colors.$text-light;
+    color: var(--text-light);
     font-size: 1.5rem;
     padding-bottom: 15px;
 
@@ -90,7 +90,7 @@ header {
           left: 0;
           height: 100%;
           width: 10px;
-          background-color: colors.$cta;
+          background-color: var(--cta);
         }
       }
 
@@ -163,7 +163,7 @@ header {
         }
 
         svg {
-          background-color: colors.$light-fresh;
+          background-color: var(--light-fresh);
           padding: 5px;
           border-radius: 50px;
           width: 2.3rem;
@@ -180,8 +180,8 @@ header {
 
         &.active {
           svg {
-            background-color: colors.$cta-subtle;
-            color: colors.$light-fresh;
+            background-color: var(--cta-subtle);
+            color: var(--light-fresh);
           }
 
           &::before {

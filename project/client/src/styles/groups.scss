@@ -1,7 +1,7 @@
 @use "../styles/colors.scss";
 
 .groups {
-  background-color: colors.$light-fresh;
+  background-color: var(--light-fresh);
   min-height: 100vh;
 
   .groups-container {

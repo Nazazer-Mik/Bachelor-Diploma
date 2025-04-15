@@ -14,11 +14,11 @@
   user-select: none;
 
   &.alive {
-    background-color: colors.$secondary-subtle;
+    background-color: var(--secondary-subtle);
   }
 
   &.dead {
-    background-color: colors.$light-cool;
+    background-color: var(--light-cool);
   }
 
   .text-wrapper {
@@ -31,12 +31,12 @@
     font-size: 1.15em;
     letter-spacing: 0.8px;
 
-    color: colors.$text-heavy;
+    color: var(--text-heavy);
     margin-bottom: 10px;
   }
 
   span {
-    color: colors.$text-light;
+    color: var(--text-light);
     font-family: "Open Sans", serif;
     font-weight: 500;
   }

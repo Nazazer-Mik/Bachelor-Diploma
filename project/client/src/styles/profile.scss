@@ -6,13 +6,13 @@ $editbox-right: 0px;
 .user-profile-page {
   width: 100%;
   min-height: 100vh;
-  background-color: colors.$secondary-subtle;
+  background-color: var(--secondary-subtle);
   padding: $grid-gap;
 
   overflow: hidden;
 
   input {
-    border: 3px solid colors.$light-cool;
+    border: 3px solid var(--light-cool);
     border-radius: 10px;
     padding: 5px 15px;
     min-width: 90%;
@@ -25,7 +25,7 @@ $editbox-right: 0px;
 
     &:focus {
       outline: none;
-      box-shadow: 0 0 7px 2px rgba($color: colors.$light-hr, $alpha: 0.3);
+      box-shadow: 0 0 7px 2px rgba($color: var(--light-hr), $alpha: 0.3);
     }
   }
 
@@ -46,10 +46,10 @@ $editbox-right: 0px;
     place-content: stretch;
 
     & > * {
-      background-color: colors.$light-fresh;
+      background-color: var(--light-fresh);
       border-radius: 15px;
-      box-shadow: 0 0 10px 1px rgba($color: colors.$text-heavy, $alpha: 0.2);
-      color: colors.$text-misterious;
+      box-shadow: 0 0 10px 1px rgba($color: var(--text-heavy), $alpha: 0.2);
+      color: var(--text-misterious);
     }
 
     .item-name {
@@ -65,7 +65,7 @@ $editbox-right: 0px;
       }
 
       .joined-on {
-        color: colors.$text-light;
+        color: var(--text-light);
         font-family: "Poppins", serif;
         font-weight: 600;
         font-size: 1.1em;
@@ -117,7 +117,7 @@ $editbox-right: 0px;
       label {
         display: block;
         font-family: "Commissioner", serif;
-        color: colors.$text-misterious;
+        color: var(--text-misterious);
         font-weight: 600;
         font-size: 1.5rem;
 
@@ -127,7 +127,7 @@ $editbox-right: 0px;
       p {
         font-family: "Poppins", serif;
         font-size: 1.1em;
-        color: colors.$text-light;
+        color: var(--text-light);
         font-weight: 500;
       }
 
@@ -167,7 +167,7 @@ $editbox-right: 0px;
 
         button {
           grid-area: complete;
-          background-color: colors.$secondary-subtle;
+          background-color: var(--secondary-subtle);
           margin-right: $editbox-right;
           margin-top: 10px;
           margin-bottom: 10px;
@@ -179,18 +179,18 @@ $editbox-right: 0px;
           font-family: "Inter", serif;
           font-size: 1.5em;
           font-weight: 600;
-          color: colors.$text-heavy;
-          color: colors.$text-light;
+          color: var(--text-heavy);
+          color: var(--text-light);
           cursor: pointer;
           transition:
             box-shadow 0.15s ease,
             background-color 0.1s ease;
 
-          box-shadow: 0 0 7px 2px rgba($color: colors.$text-light, $alpha: 0.2);
+          box-shadow: 0 0 7px 2px rgba($color: var(--text-light), $alpha: 0.2);
 
           &:hover {
             box-shadow: 0 0 10px 3px
-              rgba($color: colors.$text-light, $alpha: 0.25);
+              rgba($color: var(--text-light), $alpha: 0.25);
           }
 
           svg {
@@ -202,8 +202,8 @@ $editbox-right: 0px;
       }
 
       hr {
-        color: colors.$secondary-subtle;
-        background-color: colors.$secondary-subtle;
+        color: var(--secondary-subtle);
+        background-color: var(--secondary-subtle);
         border-radius: 10px;
         height: 4px;
         margin-bottom: 10px;
@@ -216,7 +216,7 @@ $editbox-right: 0px;
   }
 
   .error-field {
-    color: colors.$error !important;
+    color: var(--error) !important;
     font-family: "Inter", serif !important;
     font-size: 1.2em !important;
     margin-top: 10px;

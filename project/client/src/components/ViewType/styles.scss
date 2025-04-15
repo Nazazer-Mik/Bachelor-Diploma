@@ -30,13 +30,13 @@
 
       font-size: 2.5rem;
       cursor: pointer;
-      color: colors.$text-light;
+      color: var(--text-light);
       transition: all 0.2s ease-in-out;
     }
 
     .floating-bg {
       z-index: 1;
-      background-color: colors.$secondary;
+      background-color: var(--secondary);
       position: absolute;
       transition: all 0.2s ease-in-out;
       border-radius: 7px;
@@ -48,13 +48,13 @@
 
     &.list {
       div:nth-child(2) svg {
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
       }
     }
 
     &.grid {
       div:nth-child(3) svg {
-        color: colors.$light-fresh;
+        color: var(--light-fresh);
       }
     }
   }
