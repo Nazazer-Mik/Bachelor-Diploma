@@ -18,12 +18,14 @@
     transition: transform 0.2s ease-out;
     width: 2rem;
     height: 2rem;
+    color: var(--text-strong);
   }
 
   h4 {
     font-family: "Montserrat", serif;
     font-weight: 600;
     user-select: none;
+    color: var(--text-strong);
   }
 
   .items-container {

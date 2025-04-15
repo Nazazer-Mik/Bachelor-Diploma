@@ -6,9 +6,11 @@ import { MdStickyNote2 } from "react-icons/md";
 import { FaUserGroup } from "react-icons/fa6";
 import { useState } from "react";
 import { TbCircleArrowLeftFilled, TbHelpOctagonFilled } from "react-icons/tb";
+import useSettingsStore from "../../store/settingsStore";
 
 export default function Header() {
-  const [minimized, setMinimized] = useState(false);
+  const minimized = useSettingsStore((state) => state.sidePanelMinimized);
+  const setSidePanel = useSettingsStore((state) => state.setSidePanel);
 
   return (
     <header className={`${minimized ? "minimized" : ""}`}>
@@ -50,7 +52,7 @@ export default function Header() {
         </Link>
         <div
           className="visibility-tab"
-          onClick={() => setMinimized(!minimized)}
+          onClick={() => setSidePanel(!minimized)}
         >
           <TbCircleArrowLeftFilled />
           <span>Hide Bar</span>
