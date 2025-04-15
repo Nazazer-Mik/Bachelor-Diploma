@@ -7,7 +7,7 @@ class DateExtended extends Date {
     return `${this.getDate().toString().padStart(2, "0")}.${this.getMonth().toString().padStart(2, "0")}.${this.getFullYear()}`;
   }
 
-  buildStringTime(date: Date) {
+  buildStringTime() {
     return `${this.getHours().toString().padStart(2, "0")}:${this.getMinutes().toString().padStart(2, "0")}`;
   }
 }

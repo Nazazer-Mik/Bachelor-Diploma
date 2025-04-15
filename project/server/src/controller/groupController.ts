@@ -39,8 +39,6 @@ export default class GroupController {
       const ownersNumber = await GroupModel.getOwnersNumber(groupId);
       const members = await GroupModel.getMembers(groupId);
 
-      console.log(members);
-
       res.status(200).json({
         name: groupData.name,
         description: groupData.description,

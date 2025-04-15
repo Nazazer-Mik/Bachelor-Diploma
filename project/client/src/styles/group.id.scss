@@ -1,1 +1,63 @@
 @use "../styles/colors.scss";
+
+.group {
+  min-height: 100vh;
+  width: 100%;
+
+  .group-header {
+    background-color: var(--secondary-subtle);
+    padding: 4% 8%;
+    padding-right: 15%;
+    padding-bottom: 2%;
+
+    h1 {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-heavy);
+      font-size: 3em;
+      font-weight: 500;
+    }
+
+    .stats-panel {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: left;
+      gap: 25px;
+
+      margin-top: 10px;
+      margin-bottom: 10px;
+
+      background-color: var(--bg-weird);
+      padding: 10px 20px;
+      border-top: solid 3px var(--text-light);
+
+      p {
+        font-family: "Inter", sans-serif;
+        color: var(--light-fresh);
+        font-size: 1.1em;
+      }
+
+      .divider {
+        background-color: var(--light-cool);
+        width: 1px;
+        height: 1px;
+        border: solid 5px var(--light-cool);
+        border-radius: 25px;
+      }
+    }
+
+    .description {
+      color: var(--text-light);
+      h3 {
+        font-family: "Inter", sans-serif;
+        font-weight: 1.25em;
+        font-weight: 700;
+      }
+
+      p {
+        font-family: "Open Sans", sans-serif;
+        font-weight: 500;
+      }
+    }
+  }
+}
