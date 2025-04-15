@@ -2,6 +2,13 @@ import { FaRegUserCircle } from "react-icons/fa";
 import "./styles.scss";
 import InitAvatar from "../InitAvatar";
 import UserIcon from "../UserIcon";
+import {
+  Link,
+  NavigateOptions,
+  RootRoute,
+  Router,
+  useNavigate,
+} from "@tanstack/react-router";
 
 interface SimpleTableProps {
   headings: string[];
@@ -16,6 +23,7 @@ export default function SimpleTable({
   useInitials,
   idPresent = false,
 }: SimpleTableProps) {
+  const navigate = useNavigate();
   const wrapHeadings = () => (
     <>
       <th></th>
@@ -27,16 +35,15 @@ export default function SimpleTable({
 
   const wrapContents = () =>
     data &&
-    data.map((row, i) => {
+    data.map((row) => {
       return (
-        <tr key={row[0]}>
+        <tr key={row[0]} onClick={() => navigate({ to: `${row[0]}` })}>
           <td className="logo">
             {useInitials ? (
               <div className="initials">
                 <InitAvatar name={row[Number(idPresent)]} />
               </div>
             ) : (
-              // <FaRegUserCircle />
               <UserIcon />
             )}
           </td>

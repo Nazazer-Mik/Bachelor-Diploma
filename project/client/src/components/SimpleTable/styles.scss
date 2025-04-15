@@ -32,7 +32,7 @@
   }
 
   tr {
-    transition: backdrop-filter 0.15s ease;
+    transition: filter 0.15s ease;
     padding-top: 20px;
     padding-bottom: 20px;
 
@@ -45,7 +45,7 @@
   }
 
   tr:hover {
-    backdrop-filter: brightness(90%);
+    filter: brightness(90%);
   }
 
   th {

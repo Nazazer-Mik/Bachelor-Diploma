@@ -8,7 +8,7 @@ import GroupPreview from "../components/GroupPreview";
 import $api from "../http/axios-client";
 import { Group } from "../models/group";
 
-export const Route = createFileRoute("/groups")({
+export const Route = createFileRoute("/groups_")({
   component: RouteComponent,
 });
 
@@ -74,7 +74,9 @@ function RouteComponent() {
             idPresent={true}
           />
         ) : (
-          groups?.map((row) => <GroupPreview name={row[1]} members={row[2]} />)
+          groups?.map((row) => (
+            <GroupPreview id={row[0]} name={row[1]} members={row[2]} />
+          ))
         )}
       </div>
     </div>
