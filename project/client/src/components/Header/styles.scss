@@ -77,6 +77,10 @@ header {
 
       user-select: none;
 
+      svg {
+        transition: none;
+      }
+
       &:hover {
         background-color: rgba(0, 0, 0, var(--shade-hover-alpha));
       }
@@ -96,7 +100,6 @@ header {
 
       &:last-child {
         cursor: default;
-        margin-top: auto;
 
         &:hover {
           background-color: inherit;
@@ -123,6 +126,11 @@ header {
     .visibility-tab {
       cursor: pointer;
     }
+
+    .dark-mode-switch {
+      margin-top: auto;
+      padding: 10px 25px;
+    }
   }
 
   &.minimized {
@@ -147,7 +155,8 @@ header {
       gap: 1.2rem;
 
       a,
-      .visibility-tab {
+      .visibility-tab,
+      .dark-mode-switch {
         background-color: transparent;
 
         &:hover {
@@ -188,6 +197,10 @@ header {
             content: none;
           }
         }
+      }
+
+      .dark-mode-switch svg {
+        background-color: transparent;
       }
 
       .visibility-tab:hover svg {

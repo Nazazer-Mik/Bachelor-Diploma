@@ -14,7 +14,7 @@ type settingsStoreAction = {
 const useSettingsStore = create<settingsStoreState & settingsStoreAction>()(
   devtools(
     persist(
-      (set, get) => ({
+      (set) => ({
         sidePanelMinimized: false,
         darkModeEnabled: false,
         setSidePanel: (status) =>

@@ -7,10 +7,13 @@ import { FaUserGroup } from "react-icons/fa6";
 import { useState } from "react";
 import { TbCircleArrowLeftFilled, TbHelpOctagonFilled } from "react-icons/tb";
 import useSettingsStore from "../../store/settingsStore";
+import { DarkModeSwitch } from "react-toggle-dark-mode";
 
 export default function Header() {
   const minimized = useSettingsStore((state) => state.sidePanelMinimized);
   const setSidePanel = useSettingsStore((state) => state.setSidePanel);
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
+  const setDarkMode = useSettingsStore((state) => state.setDarkMode);
 
   return (
     <header className={`${minimized ? "minimized" : ""}`}>
@@ -56,6 +59,14 @@ export default function Header() {
         >
           <TbCircleArrowLeftFilled />
           <span>Hide Bar</span>
+        </div>
+        <div className="dark-mode-switch">
+          <DarkModeSwitch
+            checked={darkMode}
+            onChange={setDarkMode}
+            moonColor="#dfe0e0"
+            sunColor="#253339"
+          />
         </div>
         <Link to="/support">
           <TbHelpOctagonFilled />

@@ -10,6 +10,7 @@ import "../styles/root.scss";
 import { useEffect } from "react";
 import useAuthStore from "../store/authStore";
 import "../styles/_colors.scss";
+import useSettingsStore from "../store/settingsStore";
 
 export const Route = createRootRoute({
   component: RootComponent,
@@ -19,6 +20,7 @@ function RootComponent() {
   const navigate = useNavigate({ from: "/" });
   const location = useLocation().pathname;
   const checkAuth = useAuthStore((state) => state.checkAuth);
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
   useEffect(() => {
     (async () => {
@@ -37,7 +39,7 @@ function RootComponent() {
 
   return (
     <>
-      <div className="body-container dark">
+      <div className={`body-container ${darkMode ? "dark" : ""}`}>
         {!location.match(/login|registration|password/i) && <Header />}
 
         <div className="main-part-wrapper">
