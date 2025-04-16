@@ -75,16 +75,6 @@ function RouteComponent() {
   }, []);
 
   // Table configuration
-  // const columns = [
-  //   //{ label: "Task", renderCell: (item) => item.name, select: true },
-  //   { label: "Full Name", renderCell: (item: GroupMember) => item.name },
-  //   { label: "Role", renderCell: (item: GroupMember) => item.role },
-  //   {
-  //     label: "Membership",
-  //     renderCell: (item: GroupMember) => (item.owner ? "Owner" : "Member"),
-  //   },
-  // ];
-
   const onSelectChange = (action: Action, state: State) => {
     console.log(action, state);
   };
@@ -145,7 +135,7 @@ function RouteComponent() {
                 <Header>
                   <HeaderRow>
                     <HeaderCellSelect />
-                    <HeaderCell></HeaderCell>
+                    <HeaderCell />
                     <HeaderCell>Full Name</HeaderCell>
                     <HeaderCell>Role</HeaderCell>
                     <HeaderCell>Membership</HeaderCell>

@@ -80,6 +80,10 @@
   }
 
   table {
+    grid-template-columns:
+      0.25fr 0.2fr
+      repeat(3, 1fr) !important;
+
     svg {
       max-width: 40px;
       max-height: 40px;
@@ -100,21 +104,21 @@
       border-top: none;
     }
 
-    td:first-child,
-    th:first-child,
-    td:nth-child(2),
-    th:nth-child(2) {
-      div {
-        width: fit-content;
-      }
-    }
-
     th {
       border-bottom: 3px solid var(--bg-weird);
     }
 
     td {
       border-bottom: 3px solid var(--light-hr) !important;
+      font-family: "Public Sans", sans-serif;
+      color: var(--text-light);
+      font-size: 1.1em;
+    }
+
+    tbody {
+      tr:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
     }
   }
 }
