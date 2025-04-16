@@ -28,6 +28,8 @@
 
   --table-background: #fffbfa;
   --bg-weird: #5d737e;
+
+  --light-shade: rgba(0, 0, 0, 0.1);
 }
 
 .dark {
@@ -54,4 +56,6 @@
   --shade-selected-alpha: 0.2;
 
   --table-background: #414c52;
+
+  --light-shade: rgba(255, 255, 255, 0.1);
 }

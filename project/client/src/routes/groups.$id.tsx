@@ -14,6 +14,7 @@ import {
   HeaderCellSelect,
   CellSelect,
   SelectClickTypes,
+  SelectTypes,
 } from "@table-library/react-table-library/select";
 import { Action, State } from "@table-library/react-table-library/types/common";
 import { useTheme } from "@table-library/react-table-library/theme";
@@ -85,7 +86,8 @@ function RouteComponent() {
       onChange: onSelectChange,
     },
     {
-      clickType: SelectClickTypes.ButtonClick,
+      rowSelect: SelectTypes.MultiSelect,
+      buttonSelect: SelectTypes.MultiSelect,
     }
   );
 
@@ -124,12 +126,7 @@ function RouteComponent() {
       </div>
       <div className="table-container">
         {members ? (
-          <Table
-            // columns={columns}
-            data={{ nodes: members }}
-            select={select}
-            theme={theme}
-          >
+          <Table data={{ nodes: members }} select={select} theme={theme}>
             {(tableList: GroupMember[]) => (
               <>
                 <Header>

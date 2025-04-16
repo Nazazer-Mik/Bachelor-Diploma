@@ -3,6 +3,7 @@
 .group {
   min-height: 100vh;
   width: 100%;
+  background-color: var(--light-fresh);
 
   .group-header {
     background-color: var(--secondary-subtle);
@@ -72,17 +73,24 @@
     justify-content: left;
     align-items: center;
     gap: 20px;
+
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.3);
   }
 
   .table-container {
     width: 100%;
-    height: 50vh;
   }
 
   table {
+    background-color: transparent;
     grid-template-columns:
       0.25fr 0.2fr
       repeat(3, 1fr) !important;
+
+    tr,
+    th {
+      background-color: transparent;
+    }
 
     svg {
       max-width: 40px;
@@ -106,18 +114,20 @@
 
     th {
       border-bottom: 3px solid var(--bg-weird);
-    }
-
-    td {
-      border-bottom: 3px solid var(--light-hr) !important;
-      font-family: "Public Sans", sans-serif;
-      color: var(--text-light);
-      font-size: 1.1em;
+      color: var(--text-heavy);
     }
 
     tbody {
-      tr:hover {
-        background-color: rgba(0, 0, 0, 0.1);
+      td {
+        border-bottom: 2px solid var(--light-hr) !important;
+        font-family: "Public Sans", sans-serif;
+        color: var(--text-light);
+        font-size: 1.1em;
+      }
+
+      tr:hover,
+      tr.row-select-selected {
+        background-color: var(--light-shade);
       }
     }
   }

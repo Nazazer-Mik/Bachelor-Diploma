@@ -8,6 +8,7 @@ import { useState } from "react";
 import { TbCircleArrowLeftFilled, TbHelpOctagonFilled } from "react-icons/tb";
 import useSettingsStore from "../../store/settingsStore";
 import { DarkModeSwitch } from "react-toggle-dark-mode";
+import logo from "/src/assets/logo-main.jpg";
 
 export default function Header() {
   const minimized = useSettingsStore((state) => state.sidePanelMinimized);
@@ -18,7 +19,7 @@ export default function Header() {
   return (
     <header className={`${minimized ? "minimized" : ""}`}>
       <div className="logo-section">
-        <img src="logo-main.jpg" alt="Logo image" />
+        <img src={logo} alt="Logo image" />
         <span>
           Take<em>@</em>Vote
         </span>
