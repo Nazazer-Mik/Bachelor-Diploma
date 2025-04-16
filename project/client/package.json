@@ -12,8 +12,8 @@
   },
   "devDependencies": {
     "@tanstack/router-plugin": "^1.99.13",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.3.2",
     "sass-embedded": "^1.83.4",
     "vite": "^6.0.3"
@@ -22,6 +22,8 @@
     "@tanstack/react-router": "^1.99.13",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/router-devtools": "^1.99.13",
+    "ag-grid-community": "^33.2.3",
+    "ag-grid-react": "^33.2.3",
     "axios": "^1.7.9",
     "motion": "^12.4.4",
     "react": "^19.0.0",

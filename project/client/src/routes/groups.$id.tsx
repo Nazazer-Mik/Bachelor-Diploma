@@ -4,6 +4,10 @@ import $api from "../http/axios-client";
 import { Group } from "../models/group";
 import "../styles/group.id.scss";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import TableButton from "../components/TableButton";
+import { FaPlus } from "react-icons/fa6";
+import { FaTrash } from "react-icons/fa";
+import { AgGridReact } from "ag-grid-react";
 
 interface GroupMember {
   id: number;
@@ -39,7 +43,13 @@ function RouteComponent() {
     fetch();
   }, []);
 
-  console.log(groupData);
+  // Table configuration
+  const [columns, setColumns] = useState<ColDef<GroupMember>[]>([
+    { field: "id" },
+    { field: "name" },
+    { field: "role" },
+    { field: "owner" },
+  ]);
 
   return (
     <div className="group">
@@ -58,6 +68,25 @@ function RouteComponent() {
           <h3>Description:</h3>
           <p>{groupData?.description}</p>
         </div>
+      </div>
+      <div className="control-panel">
+        <TableButton
+          innerIcon={<FaPlus />}
+          innerText="Add User"
+          onClick={() => {}}
+        />
+        <TableButton
+          innerIcon={<FaTrash />}
+          innerText="Remove User"
+          onClick={() => {}}
+          color="#cd0000"
+        />
+      </div>
+      <div className="table-container">
+        <AgGridReact
+          rowData={groupData?.members as GroupMember[]}
+          columnDefs={columns}
+        />
       </div>
     </div>
   );
