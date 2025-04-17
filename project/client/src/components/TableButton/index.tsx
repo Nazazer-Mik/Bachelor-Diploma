@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { motion } from "motion/react";
 import "./styles.scss";
 
 interface ButtonProps {
@@ -15,13 +16,14 @@ export default function TableButton({
   onClick,
 }: ButtonProps) {
   return (
-    <button
+    <motion.button
       className="table-button"
       style={{ backgroundColor: color }}
       onClick={onClick}
+      whileTap={{ scale: 0.98 }}
     >
       {innerIcon}
       <div>{innerText}</div>
-    </button>
+    </motion.button>
   );
 }

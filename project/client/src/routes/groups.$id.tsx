@@ -121,7 +121,7 @@ function RouteComponent() {
           innerIcon={<FaTrash />}
           innerText="Remove User"
           onClick={() => {}}
-          color="#DD1C1A"
+          color="#D1495B"
         />
       </div>
       <div className="table-container">
