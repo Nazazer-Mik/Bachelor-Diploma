@@ -2,6 +2,7 @@ import React, { ReactNode } from "react";
 import ReactDom from "react-dom";
 import "./styles.scss";
 import { CgCloseR } from "react-icons/cg";
+import { IoMdClose } from "react-icons/io";
 
 interface ModalWindowProps {
   children: ReactNode;
@@ -31,7 +32,7 @@ export function ModalWindow({
         <div className="top-part">
           <h3>{title}</h3>
           <button onClick={onClose}>
-            <CgCloseR />
+            <IoMdClose />
           </button>
         </div>
         <div className="middle-part">{children}</div>

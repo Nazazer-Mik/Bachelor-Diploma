@@ -30,6 +30,7 @@ import {
 } from "@table-library/react-table-library/table";
 import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
 import CommonInput from "../components/CommonInput";
+import HoveringInput from "../components/HoveringInput";
 
 interface GroupMember {
   id: number;
@@ -167,16 +168,7 @@ function RouteComponent() {
         title={"Add more members"}
       >
         <ModalWindowRow>
-          <label>Enter your name:</label>
-          <CommonInput type="text" />
-        </ModalWindowRow>
-        <ModalWindowRow>
-          <label>Enter age:</label>
-          <CommonInput type="text" />
-        </ModalWindowRow>
-        <ModalWindowRow>
-          <label>Enter something else:</label>
-          <CommonInput type="text" />
+          <HoveringInput type="text" placeholder="Start typing name..." />
         </ModalWindowRow>
       </ModalWindow>
     </div>

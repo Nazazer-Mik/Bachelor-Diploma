@@ -1,6 +1,20 @@
-import React from "react";
+import React, { HTMLInputTypeAttribute } from "react";
 import "./styles.scss";
 
-export default function HoveringInput() {
-  return <input className="hovering-input" type="text" />;
+interface HoveringInputProps {
+  type: HTMLInputTypeAttribute;
+  placeholder?: string;
+}
+
+export default function HoveringInput({
+  type,
+  placeholder,
+}: HoveringInputProps) {
+  return (
+    <input
+      className="hovering-input"
+      type={type}
+      placeholder={placeholder || ""}
+    />
+  );
 }
