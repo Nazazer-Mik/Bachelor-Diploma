@@ -46,6 +46,6 @@ export function ModalWindow({
         </div>
       </div>
     </>,
-    document.getElementById("portal") as HTMLElement
+    document.getElementById("portal-modal-window") as HTMLElement
   );
 }

@@ -161,8 +161,6 @@ function RouteComponent() {
     fetchAvailableUsers();
   }, [debouncedNewMemberSearch]);
 
-  console.log(selectedUsers);
-
   return (
     <div className="group">
       <div className="group-header">
@@ -251,14 +249,20 @@ function RouteComponent() {
             />
           ))}
         </div>
-        <div className="group-user-search-list">
-          {availableUsers?.map((u) => (
-            <UserLine
-              user={u}
-              onClick={() => setSelectedUsers(new Set([...selectedUsers, u]))}
-            />
-          ))}
-        </div>
+        {availableUsers && (
+          <div className="group-user-search-list">
+            {availableUsers?.map((u) => (
+              <UserLine
+                user={u}
+                onClick={() =>
+                  selectedUsers.size <= 10
+                    ? setSelectedUsers(new Set([...selectedUsers, u]))
+                    : console.log("Max 15 user!")
+                }
+              />
+            ))}
+          </div>
+        )}
       </ModalWindow>
     </div>
   );
