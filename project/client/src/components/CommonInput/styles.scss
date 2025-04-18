@@ -1,0 +1,17 @@
+@use "../../styles/colors";
+
+.common-input {
+  padding: 5px 15px;
+  border: solid 3px var(--light-cool);
+  box-shadow: 0 0 0px var(--light-shade);
+  transition: box-shadow 0.3s ease;
+  border-radius: 10px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1em;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--light-shade);
+  }
+}

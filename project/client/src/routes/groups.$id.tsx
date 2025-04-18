@@ -28,7 +28,8 @@ import {
   Row,
   Cell,
 } from "@table-library/react-table-library/table";
-import ModalWindow from "../components/ModalWindow";
+import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
+import CommonInput from "../components/CommonInput";
 
 interface GroupMember {
   id: number;
@@ -162,9 +163,21 @@ function RouteComponent() {
       <ModalWindow
         open={createWindowOpen}
         onClose={() => setCreateWindowOpen(false)}
-        title={"Question?"}
+        onSubmit={() => console.log("Submitted")}
+        title={"Add more members"}
       >
-        <div>Window!!!</div>
+        <ModalWindowRow>
+          <label>Enter your name:</label>
+          <CommonInput type="text" />
+        </ModalWindowRow>
+        <ModalWindowRow>
+          <label>Enter age:</label>
+          <CommonInput type="text" />
+        </ModalWindowRow>
+        <ModalWindowRow>
+          <label>Enter something else:</label>
+          <CommonInput type="text" />
+        </ModalWindowRow>
       </ModalWindow>
     </div>
   );

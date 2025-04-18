@@ -7,10 +7,21 @@ interface ModalWindowProps {
   children: ReactNode;
   open: boolean;
   onClose: () => void;
+  onSubmit: () => void;
   title: string;
 }
 
-function ModalWindow({ children, open, onClose, title }: ModalWindowProps) {
+export function ModalWindowRow({ children }: { children: ReactNode }) {
+  return <div className="row">{children}</div>;
+}
+
+export function ModalWindow({
+  children,
+  open,
+  onClose,
+  onSubmit,
+  title,
+}: ModalWindowProps) {
   if (!open) return null;
 
   return ReactDom.createPortal(
@@ -25,13 +36,15 @@ function ModalWindow({ children, open, onClose, title }: ModalWindowProps) {
         </div>
         <div className="middle-part">{children}</div>
         <div className="bottom-part">
-          <button>OK</button>
-          <button onClick={onClose}>Cancel</button>
+          <button onClick={onSubmit} type="button">
+            OK
+          </button>
+          <button onClick={onClose} type="button">
+            Cancel
+          </button>
         </div>
       </div>
     </>,
     document.getElementById("portal") as HTMLElement
   );
 }
-
-export default ModalWindow;
