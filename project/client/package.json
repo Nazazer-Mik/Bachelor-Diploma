@@ -24,6 +24,7 @@
     "@tanstack/react-router": "^1.99.13",
     "@tanstack/react-table": "^8.21.3",
     "@tanstack/router-devtools": "^1.99.13",
+    "@uidotdev/usehooks": "^2.4.1",
     "ag-grid-community": "^33.2.3",
     "ag-grid-react": "^33.2.3",
     "axios": "^1.7.9",

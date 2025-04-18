@@ -52,4 +52,27 @@ export default class GroupController {
       next(e);
     }
   }
+
+  static async getNotMembers(req: Request, res: Response, next: NextFunction) {
+    try {
+      const groupId = Number(req.params.id);
+      const search = req.query.search || "";
+
+      if (!groupId) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const notGroupMembers = await GroupModel.getNotMembers(
+        groupId,
+        search as string
+      );
+
+      res.status(200).json({
+        users: notGroupMembers,
+      });
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
 }

@@ -49,4 +49,16 @@ export default class GroupModel {
     );
     return result.rows;
   }
+
+  static async getNotMembers(id: number, search: string): Promise<Group[]> {
+    const result = await pool.query(
+      `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name
+      FROM users u
+      FULL OUTER JOIN group_members gm on u.id = gm.user_id_fk
+      WHERE gm.group_id_fk = $1 AND u.first_name || ' ' || u.last_name LIKE '%' || $2 || '%'
+      LIMIT 15;`,
+      [id, search]
+    );
+    return result.rows;
+  }
 }

@@ -8,12 +8,10 @@ import TableButton from "../components/TableButton";
 import { FaPlus } from "react-icons/fa6";
 import { FaTrash } from "react-icons/fa";
 import UserIcon from "../components/UserIcon";
-import { CompactTable } from "@table-library/react-table-library/compact";
 import {
   useRowSelect,
   HeaderCellSelect,
   CellSelect,
-  SelectClickTypes,
   SelectTypes,
 } from "@table-library/react-table-library/select";
 import { Action, State } from "@table-library/react-table-library/types/common";
@@ -28,9 +26,16 @@ import {
   Row,
   Cell,
 } from "@table-library/react-table-library/table";
-import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
-import CommonInput from "../components/CommonInput";
+import { ModalWindow } from "../components/ModalWindow";
 import HoveringInput from "../components/HoveringInput";
+import { useDebounce } from "@uidotdev/usehooks";
+import { IoIosCloseCircleOutline } from "react-icons/io";
+
+interface SimpleUser {
+  id: string;
+  name: string;
+  avatar: ReactNode;
+}
 
 interface GroupMember {
   id: number;
@@ -45,6 +50,33 @@ interface GroupData extends Group {
   lastModified: string;
 }
 
+// Small Components for ModalWindow
+
+interface UserComponentProps {
+  user: SimpleUser;
+  onClick: () => void;
+}
+
+function SelectedUser({ user, onClick }: UserComponentProps) {
+  return (
+    <div className="selected-user" key={user.id} onClick={onClick}>
+      <div className="name">{user.name}</div>
+      <div className="cross">
+        <IoIosCloseCircleOutline />
+      </div>
+    </div>
+  );
+}
+
+function UserLine({ user, onClick }: UserComponentProps) {
+  return (
+    <div className="user-line" key={user.id} onClick={onClick}>
+      <div className="avatar">{user.avatar}</div>
+      <div className="name">{user.name}</div>
+    </div>
+  );
+}
+
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
 });
@@ -53,7 +85,6 @@ function RouteComponent() {
   const groupId = Route.useParams().id;
   const [groupData, setGroupData] = useState<GroupData>();
   const [members, setMembers] = useState<GroupMember[]>();
-  const [createWindowOpen, setCreateWindowOpen] = useState(false);
 
   useEffect(() => {
     const fetch = async () => {
@@ -96,6 +127,41 @@ function RouteComponent() {
   );
 
   const theme = useTheme([getTheme()]);
+
+  // Modal Window States
+  const [createWindowOpen, setCreateWindowOpen] = useState(false);
+  const [addMemberSearch, setAddMemberSearch] = useState("");
+  const debouncedNewMemberSearch = useDebounce(addMemberSearch, 500);
+  const [availableUsers, setAvailableUsers] = useState<SimpleUser[]>();
+  const [selectedUsers, setSelectedUsers] = useState<Set<SimpleUser>>(
+    new Set()
+  );
+
+  useEffect(() => {
+    const fetchAvailableUsers = async () => {
+      const availableUsers = (
+        await $api.get(`/groups/${groupId}/not-members`, {
+          params: {
+            search: debouncedNewMemberSearch,
+          },
+        })
+      ).data;
+
+      // Temporary measure
+      const usersWithIcons = (availableUsers.users as SimpleUser[]).map(
+        (u) => ({
+          ...u,
+          avatar: <UserIcon />,
+        })
+      );
+
+      setAvailableUsers(usersWithIcons);
+    };
+
+    fetchAvailableUsers();
+  }, [debouncedNewMemberSearch]);
+
+  console.log(selectedUsers);
 
   return (
     <div className="group">
@@ -167,9 +233,32 @@ function RouteComponent() {
         onSubmit={() => console.log("Submitted")}
         title={"Add more members"}
       >
-        <ModalWindowRow>
-          <HoveringInput type="text" placeholder="Start typing name..." />
-        </ModalWindowRow>
+        <HoveringInput
+          type="text"
+          placeholder="Start typing name..."
+          value={addMemberSearch}
+          onChange={setAddMemberSearch}
+        />
+        <div className="group-selected-users">
+          {[...selectedUsers].map((u) => (
+            <SelectedUser
+              user={u}
+              onClick={() =>
+                setSelectedUsers(
+                  new Set([...selectedUsers].filter((f) => f.id !== u.id))
+                )
+              }
+            />
+          ))}
+        </div>
+        <div className="group-user-search-list">
+          {availableUsers?.map((u) => (
+            <UserLine
+              user={u}
+              onClick={() => setSelectedUsers(new Set([...selectedUsers, u]))}
+            />
+          ))}
+        </div>
       </ModalWindow>
     </div>
   );
