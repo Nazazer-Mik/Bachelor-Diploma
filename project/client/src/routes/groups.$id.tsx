@@ -28,6 +28,7 @@ import {
   Row,
   Cell,
 } from "@table-library/react-table-library/table";
+import ModalWindow from "../components/ModalWindow";
 
 interface GroupMember {
   id: number;
@@ -50,6 +51,7 @@ function RouteComponent() {
   const groupId = Route.useParams().id;
   const [groupData, setGroupData] = useState<GroupData>();
   const [members, setMembers] = useState<GroupMember[]>();
+  const [createWindowOpen, setCreateWindowOpen] = useState(false);
 
   useEffect(() => {
     const fetch = async () => {
@@ -115,7 +117,7 @@ function RouteComponent() {
         <TableButton
           innerIcon={<FaPlus />}
           innerText="Add User"
-          onClick={() => {}}
+          onClick={() => setCreateWindowOpen(true)}
         />
         <TableButton
           innerIcon={<FaTrash />}
@@ -157,6 +159,13 @@ function RouteComponent() {
           <p>Loading...</p>
         )}
       </div>
+      <ModalWindow
+        open={createWindowOpen}
+        onClose={() => setCreateWindowOpen(false)}
+        title={"Question?"}
+      >
+        <div>Window!!!</div>
+      </ModalWindow>
     </div>
   );
 }
