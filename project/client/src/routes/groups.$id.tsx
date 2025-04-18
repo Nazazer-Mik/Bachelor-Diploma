@@ -257,7 +257,7 @@ function RouteComponent() {
               <UserLine
                 user={u}
                 onClick={() =>
-                  selectedUsers.size <= 10
+                  selectedUsers.size < 10
                     ? setSelectedUsers(new Set([...selectedUsers, u]))
                     : showPopup("Please add 10 users at a time!")
                 }

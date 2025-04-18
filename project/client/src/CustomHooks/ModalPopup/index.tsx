@@ -17,10 +17,12 @@ export const usePopup = () => {
 
 export default function PopupProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false);
-  const [message, setMessage] = useState<string | null>("");
+  const [message, setMessage] = useState<string | null>(null);
 
-  const showPopup = (message: string, duration = 3000) => {
-    setMessage(message);
+  const showPopup = (msg: string, duration = 3000) => {
+    if (visible || message) return;
+
+    setMessage(msg);
     setVisible(true);
 
     setTimeout(() => setVisible(false), duration);
