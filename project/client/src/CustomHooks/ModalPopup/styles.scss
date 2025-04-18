@@ -1,0 +1,26 @@
+@use "../../styles/colors.scss";
+
+.modal-popup {
+  position: fixed;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+
+  background-color: var(--cta-bleak);
+  padding: 15px 20px;
+  z-index: 1010;
+  color: var(--light-fresh-persist);
+
+  font-family: "Inter", sans-serif;
+  font-size: 1.1em;
+
+  border-radius: 5px;
+  transition: all 0.3s ease;
+
+  box-shadow: 0 0 15px var(--light-border);
+
+  &.hidden {
+    display: block;
+    bottom: -10%;
+  }
+}

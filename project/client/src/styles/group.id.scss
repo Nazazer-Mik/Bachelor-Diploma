@@ -148,6 +148,7 @@
     align-items: center;
     gap: 10px;
 
+    user-select: none;
     padding: 5px 10px;
     border-radius: 20px;
 
@@ -184,6 +185,7 @@
   .user-line {
     width: 100%;
     margin-top: 15px;
+    user-select: none;
 
     display: flex;
     flex-direction: row;

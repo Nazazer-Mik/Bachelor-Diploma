@@ -30,6 +30,7 @@ import { ModalWindow } from "../components/ModalWindow";
 import HoveringInput from "../components/HoveringInput";
 import { useDebounce } from "@uidotdev/usehooks";
 import { IoIosCloseCircleOutline } from "react-icons/io";
+import { usePopup } from "../CustomHooks/ModalPopup";
 
 interface SimpleUser {
   id: string;
@@ -131,11 +132,12 @@ function RouteComponent() {
   // Modal Window States
   const [createWindowOpen, setCreateWindowOpen] = useState(false);
   const [addMemberSearch, setAddMemberSearch] = useState("");
-  const debouncedNewMemberSearch = useDebounce(addMemberSearch, 500);
+  const debouncedNewMemberSearch = useDebounce(addMemberSearch, 300);
   const [availableUsers, setAvailableUsers] = useState<SimpleUser[]>();
   const [selectedUsers, setSelectedUsers] = useState<Set<SimpleUser>>(
     new Set()
   );
+  const { showPopup } = usePopup();
 
   useEffect(() => {
     const fetchAvailableUsers = async () => {
@@ -257,7 +259,7 @@ function RouteComponent() {
                 onClick={() =>
                   selectedUsers.size <= 10
                     ? setSelectedUsers(new Set([...selectedUsers, u]))
-                    : console.log("Max 15 user!")
+                    : showPopup("Please add 10 users at a time!")
                 }
               />
             ))}
