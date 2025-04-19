@@ -61,4 +61,29 @@ export default class GroupModel {
     );
     return result.rows;
   }
+
+  static async getUserPermissions(
+    groupId: number,
+    userId: number
+  ): Promise<"not_member" | "member" | "owner"> {
+    const result = await pool.query(
+      `SELECT is_owner as owner FROM group_members
+       WHERE group_id_fk = $1 AND user_id_fk = $2;`,
+      [groupId, userId]
+    );
+
+    const row = result.rows[0];
+    if (!row) return "not_member";
+
+    const owner = row.owner;
+
+    return owner ? "owner" : "member";
+  }
+
+  static async addMember(groupId: number, userId: number, isOwner: boolean) {
+    await pool.query(
+      `INSERT INTO group_members(group_id_fk, user_id_fk, is_owner) VALUES($1, $2, $3);`,
+      [groupId, userId, isOwner]
+    );
+  }
 }

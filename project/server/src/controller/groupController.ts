@@ -1,6 +1,12 @@
 import { NextFunction, Request, Response } from "express";
 import GroupModel, { Group } from "../model/groupModel";
 import ValidationError from "../exceptions/validation-error";
+import { AuthRequest } from "../middlewares/auth-middleware";
+import UserController from "./userController";
+import UserModel from "../model/userModel";
+import { SafeUser } from "../dtos/userDTO";
+import PrivilegesChecker from "../services/privileges-service";
+import DBError from "../exceptions/db-error";
 
 export default class GroupController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -70,6 +76,35 @@ export default class GroupController {
       res.status(200).json({
         users: notGroupMembers,
       });
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
+  static async addMembers(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const groupId = Number(req.params.id);
+      const user = req.user as SafeUser;
+
+      if (!groupId) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
+
+      const usersToAdd = req.body.users as string[];
+      const privileges = Boolean(req.body.privileges);
+      if (usersToAdd.length < 1) res.send("OK");
+
+      for (const u of usersToAdd) {
+        await GroupModel.addMember(groupId, Number(u), privileges);
+      }
+
+      res.send("OK");
     } catch (e) {
       console.log(e);
       next(e);

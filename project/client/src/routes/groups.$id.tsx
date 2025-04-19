@@ -31,6 +31,7 @@ import HoveringInput from "../components/HoveringInput";
 import { useDebounce } from "@uidotdev/usehooks";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { usePopup } from "../CustomHooks/ModalPopup";
+import { AxiosError } from "axios";
 
 interface SimpleUser {
   id: string;
@@ -87,28 +88,29 @@ function RouteComponent() {
   const [groupData, setGroupData] = useState<GroupData>();
   const [members, setMembers] = useState<GroupMember[]>();
 
-  useEffect(() => {
-    const fetch = async () => {
-      const res = (await $api.get(`/groups/${groupId}`)).data;
-      const lastModifiedRaw = new DateExtended(res.lastModified);
-      const lastModified =
-        lastModifiedRaw.buildStringTime() +
-        ", " +
-        lastModifiedRaw.buildStringDate();
+  const fetchGroupData = async () => {
+    const res = (await $api.get(`/groups/${groupId}`)).data;
+    const lastModifiedRaw = new DateExtended(res.lastModified);
+    const lastModified =
+      lastModifiedRaw.buildStringTime() +
+      ", " +
+      lastModifiedRaw.buildStringDate();
 
-      // Temporary measure until user icons are stored
-      const membersWithIcons = (res.members as GroupMember[]).map((m) => ({
-        ...m,
-        icon: <UserIcon />,
-      }));
-      setGroupData({
-        ...res,
-        id: groupId,
-        lastModified,
-      });
-      setMembers(membersWithIcons);
-    };
-    fetch();
+    // Temporary measure until user icons are stored
+    const membersWithIcons = (res.members as GroupMember[]).map((m) => ({
+      ...m,
+      icon: <UserIcon />,
+    }));
+    setGroupData({
+      ...res,
+      id: groupId,
+      lastModified,
+    });
+    setMembers(membersWithIcons);
+  };
+
+  useEffect(() => {
+    fetchGroupData();
   }, []);
 
   // Table configuration
@@ -137,31 +139,62 @@ function RouteComponent() {
   const [selectedUsers, setSelectedUsers] = useState<Set<SimpleUser>>(
     new Set()
   );
+  const [addOwners, setAddOwners] = useState(false);
   const { showPopup } = usePopup();
 
+  const fetchAvailableUsers = async () => {
+    const availableUsers = (
+      await $api.get(`/groups/${groupId}/not-members`, {
+        params: {
+          search: debouncedNewMemberSearch,
+        },
+      })
+    ).data;
+
+    // Temporary measure
+    const usersWithIcons = (availableUsers.users as SimpleUser[]).map((u) => ({
+      ...u,
+      avatar: <UserIcon />,
+    }));
+
+    setAvailableUsers(usersWithIcons);
+  };
+
   useEffect(() => {
-    const fetchAvailableUsers = async () => {
-      const availableUsers = (
-        await $api.get(`/groups/${groupId}/not-members`, {
-          params: {
-            search: debouncedNewMemberSearch,
-          },
-        })
-      ).data;
-
-      // Temporary measure
-      const usersWithIcons = (availableUsers.users as SimpleUser[]).map(
-        (u) => ({
-          ...u,
-          avatar: <UserIcon />,
-        })
-      );
-
-      setAvailableUsers(usersWithIcons);
-    };
-
     fetchAvailableUsers();
   }, [debouncedNewMemberSearch]);
+
+  // Closing ModalWindow and resetting all search attributes
+  const closeModalWindow = () => {
+    setCreateWindowOpen(false);
+    setAddOwners(false);
+    setAddMemberSearch("");
+    setSelectedUsers(new Set());
+  };
+
+  // ModalWindow OK POST
+  const addUsers = async () => {
+    try {
+      const uids = [...selectedUsers].map((u) => u.id);
+      await $api.post(`/groups/${groupId}/members`, {
+        users: uids,
+        privileges: addOwners,
+      });
+
+      closeModalWindow();
+
+      await fetchGroupData();
+      await fetchAvailableUsers();
+    } catch (e) {
+      if (e instanceof AxiosError) {
+        if (e.status === 403 && e.response?.data.message === "LowPermissions") {
+          showPopup("Oops! Looks like you don't have permission to do this...");
+        }
+      } else {
+        console.log(e);
+      }
+    }
+  };
 
   return (
     <div className="group">
@@ -184,12 +217,20 @@ function RouteComponent() {
       <div className="control-panel">
         <TableButton
           innerIcon={<FaPlus />}
-          innerText="Add User"
+          innerText="Add Users"
           onClick={() => setCreateWindowOpen(true)}
         />
         <TableButton
+          innerIcon={<FaPlus />}
+          innerText="Add Owners"
+          onClick={() => {
+            setCreateWindowOpen(true);
+            setAddOwners(true);
+          }}
+        />
+        <TableButton
           innerIcon={<FaTrash />}
-          innerText="Remove User"
+          innerText="Remove Users"
           onClick={() => {}}
           color="#D1495B"
         />
@@ -229,9 +270,9 @@ function RouteComponent() {
       </div>
       <ModalWindow
         open={createWindowOpen}
-        onClose={() => setCreateWindowOpen(false)}
-        onSubmit={() => console.log("Submitted")}
-        title={"Add more members"}
+        onClose={closeModalWindow}
+        onSubmit={addUsers}
+        title={`Add more ${addOwners ? "owners" : "members"}`}
       >
         <HoveringInput
           type="text"

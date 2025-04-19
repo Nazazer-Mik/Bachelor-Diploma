@@ -6,5 +6,6 @@ const router = Router();
 router.get("/", GroupController.getAll);
 router.get("/:id", GroupController.getOne);
 router.get("/:id/not-members", GroupController.getNotMembers);
+router.post("/:id/members", GroupController.addMembers);
 
 export default router;
