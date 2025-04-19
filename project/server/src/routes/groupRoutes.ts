@@ -7,5 +7,6 @@ router.get("/", GroupController.getAll);
 router.get("/:id", GroupController.getOne);
 router.get("/:id/not-members", GroupController.getNotMembers);
 router.post("/:id/members", GroupController.addMembers);
+router.delete("/:id/members", GroupController.deleteMembers);
 
 export default router;

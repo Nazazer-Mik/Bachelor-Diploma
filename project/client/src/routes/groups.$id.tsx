@@ -122,10 +122,16 @@ function RouteComponent() {
   }, []);
 
   // Table configuration
+  const [controlledTableSelectState, setControlledTableSelectState] = useState({
+    ids: [],
+  });
+
   const select = useRowSelect(
     { nodes: members ? members : [] },
     {
-      onChange: (action: Action, state: State) => {},
+      state: controlledTableSelectState,
+      onChange: (action: Action, state: State) =>
+        setControlledTableSelectState({ ids: state.ids }),
     },
     {
       rowSelect: SelectTypes.MultiSelect,
@@ -204,6 +210,7 @@ function RouteComponent() {
         return;
       }
 
+      // Privileges here specify which privileges should new members have
       await $api.post(`/groups/${groupId}/members`, {
         users: uids,
         privileges: addOwners,
@@ -240,8 +247,30 @@ function RouteComponent() {
     setRemoveWindowOpen(true);
   };
 
-  const processRemoveUsers = () => {
-    console.log("remove!");
+  const processRemoveUsers = async () => {
+    try {
+      const userIds = select.state.ids as string[];
+
+      await $api.delete(`/groups/${groupId}/members`, {
+        data: { userIds },
+      });
+
+      setRemoveWindowOpen(false);
+      setControlledTableSelectState({ ids: [] });
+      await fetchGroupData();
+      await fetchAvailableUsers();
+    } catch (e) {
+      if (e instanceof AxiosError) {
+        if (e.status === 403 && e.response?.data.message === "LowPermissions") {
+          showPopup(
+            "Oops! Looks like you don't have permission to do this...",
+            "error"
+          );
+        }
+      } else {
+        console.log(e);
+      }
+    }
   };
 
   return (

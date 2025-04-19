@@ -86,4 +86,11 @@ export default class GroupModel {
       [groupId, userId, isOwner]
     );
   }
+
+  static async deleteMember(groupId: number, userId: number) {
+    await pool.query(
+      `DELETE FROM group_members WHERE group_id_fk = $1 AND user_id_fk = $2;`,
+      [groupId, userId]
+    );
+  }
 }
