@@ -93,4 +93,10 @@ export default class GroupModel {
       [groupId, userId]
     );
   }
+
+  static async updateLastModified(groupId: number) {
+    await pool.query("UPDATE groups SET last_modified=NOW() WHERE id = $1;", [
+      groupId,
+    ]);
+  }
 }

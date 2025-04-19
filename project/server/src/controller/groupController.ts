@@ -103,6 +103,7 @@ export default class GroupController {
       for (const u of usersToAdd) {
         await GroupModel.addMember(groupId, Number(u), privileges);
       }
+      await GroupModel.updateLastModified(groupId);
 
       res.send("OK");
     } catch (e) {
@@ -136,6 +137,7 @@ export default class GroupController {
       for (const u of userIdsToDelete) {
         await GroupModel.deleteMember(groupId, Number(u));
       }
+      await GroupModel.updateLastModified(groupId);
 
       res.send("OK");
     } catch (e) {

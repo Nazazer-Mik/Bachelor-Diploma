@@ -32,6 +32,7 @@ import { useDebounce } from "@uidotdev/usehooks";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import { usePopup } from "../CustomHooks/ModalPopup";
 import { AxiosError } from "axios";
+import CommonInput from "../components/CommonInput";
 
 interface SimpleUser {
   id: string;
@@ -92,6 +93,7 @@ export const Route = createFileRoute("/groups/$id")({
 });
 
 function RouteComponent() {
+  // PAGE CONFIGURATION
   const groupId = Route.useParams().id;
   const [groupData, setGroupData] = useState<GroupData>();
   const [members, setMembers] = useState<GroupMember[]>();
@@ -121,7 +123,7 @@ function RouteComponent() {
     fetchGroupData();
   }, []);
 
-  // Table configuration
+  // TABLE CONFIGURATION
   const [controlledTableSelectState, setControlledTableSelectState] = useState({
     ids: [],
   });
@@ -141,7 +143,7 @@ function RouteComponent() {
 
   const theme = useTheme([getTheme()]);
 
-  // Modal Window States
+  // MODAL WINDOW STATES & CONFIGURATION
   const [createWindowOpen, setCreateWindowOpen] = useState(false);
   const [addMemberSearch, setAddMemberSearch] = useState("");
   const debouncedNewMemberSearch = useDebounce(addMemberSearch, 300);
@@ -171,6 +173,7 @@ function RouteComponent() {
     }
   };
 
+  // // MODAL WINDOW STATES & CONFIGURATION - INTERNAL
   const fetchAvailableUsers = async () => {
     const availableUsers = (
       await $api.get(`/groups/${groupId}/not-members`, {
@@ -234,7 +237,7 @@ function RouteComponent() {
     }
   };
 
-  // Remove members functionality
+  // REMOVE MEMBERS FUNCTIONALITY
   const [removeWindowOpen, setRemoveWindowOpen] = useState(false);
 
   const removeUsersConfirm = () => {
@@ -311,6 +314,12 @@ function RouteComponent() {
           innerText="Remove Users"
           onClick={removeUsersConfirm}
           color="#D1495B"
+        />
+        <CommonInput
+          type="text"
+          placeholder="Search..."
+          value=""
+          onChange={(s) => {}}
         />
       </div>
       <div className="table-container">
