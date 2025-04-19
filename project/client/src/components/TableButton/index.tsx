@@ -21,6 +21,7 @@ export default function TableButton({
       style={{ backgroundColor: color }}
       onClick={onClick}
       whileTap={{ scale: 0.98 }}
+      key={innerText.replaceAll(" ", "-")}
     >
       {innerIcon}
       <div>{innerText}</div>

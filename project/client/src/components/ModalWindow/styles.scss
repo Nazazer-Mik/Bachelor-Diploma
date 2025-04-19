@@ -12,7 +12,6 @@
   padding-top: 20px;
   border-radius: 20px;
 
-  width: 35vw;
   overflow: hidden;
 
   .top-part {
@@ -24,13 +23,10 @@
     padding-right: 35px;
 
     padding-bottom: 5px;
-    border-bottom: solid 2px var(--light-hr);
 
     h3 {
       font-family: "Poppins", sans-serif;
       color: var(--text-heavy);
-      font-size: 1.75em;
-      font-weight: 600;
     }
 
     svg {
@@ -98,6 +94,39 @@
       &:nth-child(2) {
         border-left: solid 0.5px var(--light-cool);
       }
+    }
+  }
+
+  &.form {
+    width: 35vw;
+
+    .top-part {
+      border-bottom: solid 2px var(--light-hr);
+
+      h3 {
+        font-size: 1.75em;
+        font-weight: 600;
+      }
+    }
+  }
+
+  &.confirm {
+    width: 20vw;
+
+    h3 {
+      font-size: 1.4em;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+  }
+
+  &.info {
+    width: 20vw;
+
+    h3 {
+      font-size: 1.4em;
+      font-weight: 500;
+      margin-bottom: 15px;
     }
   }
 }

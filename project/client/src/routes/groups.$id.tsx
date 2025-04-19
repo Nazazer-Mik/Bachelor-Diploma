@@ -114,14 +114,10 @@ function RouteComponent() {
   }, []);
 
   // Table configuration
-  const onSelectChange = (action: Action, state: State) => {
-    console.log(action, state);
-  };
-
   const select = useRowSelect(
     { nodes: members ? members : [] },
     {
-      onChange: onSelectChange,
+      onChange: (action: Action, state: State) => {},
     },
     {
       rowSelect: SelectTypes.MultiSelect,
@@ -176,6 +172,11 @@ function RouteComponent() {
   const addUsers = async () => {
     try {
       const uids = [...selectedUsers].map((u) => u.id);
+      if (uids.length < 1) {
+        closeModalWindow();
+        return;
+      }
+
       await $api.post(`/groups/${groupId}/members`, {
         users: uids,
         privileges: addOwners,
@@ -194,6 +195,23 @@ function RouteComponent() {
         console.log(e);
       }
     }
+  };
+
+  // Remove members functionality
+  const [removeWindowOpen, setRemoveWindowOpen] = useState(false);
+
+  const removeUsersConfirm = () => {
+    const userIds = select.state.ids as string[];
+    if (userIds.length < 1) {
+      showPopup("Please select members first.");
+      return;
+    }
+
+    setRemoveWindowOpen(true);
+  };
+
+  const processRemoveUsers = () => {
+    console.log("remove!");
   };
 
   return (
@@ -227,11 +245,12 @@ function RouteComponent() {
             setCreateWindowOpen(true);
             setAddOwners(true);
           }}
+          color="#30638e"
         />
         <TableButton
           innerIcon={<FaTrash />}
           innerText="Remove Users"
-          onClick={() => {}}
+          onClick={removeUsersConfirm}
           color="#D1495B"
         />
       </div>
@@ -273,6 +292,7 @@ function RouteComponent() {
         onClose={closeModalWindow}
         onSubmit={addUsers}
         title={`Add more ${addOwners ? "owners" : "members"}`}
+        type="form"
       >
         <HoveringInput
           type="text"
@@ -283,6 +303,7 @@ function RouteComponent() {
         <div className="group-selected-users">
           {[...selectedUsers].map((u) => (
             <SelectedUser
+              key={u.name}
               user={u}
               onClick={() =>
                 setSelectedUsers(
@@ -296,6 +317,7 @@ function RouteComponent() {
           <div className="group-user-search-list">
             {availableUsers?.map((u) => (
               <UserLine
+                key={u.name}
                 user={u}
                 onClick={() =>
                   selectedUsers.size < 10
@@ -307,6 +329,13 @@ function RouteComponent() {
           </div>
         )}
       </ModalWindow>
+      <ModalWindow
+        open={removeWindowOpen}
+        onClose={() => setRemoveWindowOpen(false)}
+        onSubmit={processRemoveUsers}
+        title={`Are you sure you want to delete selected members?`}
+        type="confirm"
+      />
     </div>
   );
 }
