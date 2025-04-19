@@ -4,8 +4,8 @@ import { Dispatch, SetStateAction, useEffect, useRef } from "react";
 
 interface ViewTypeProps {
   viewState: {
-    viewType: string;
-    setViewType: Dispatch<SetStateAction<"list" | "grid">>;
+    viewType: "list" | "grid";
+    setViewType: (status: "list" | "grid") => void;
   };
   containerWidth: number;
 }

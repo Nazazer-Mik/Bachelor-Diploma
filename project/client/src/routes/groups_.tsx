@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import GroupPreview from "../components/GroupPreview";
 import $api from "../http/axios-client";
 import { Group } from "../models/group";
+import useSettingsStore from "../store/settingsStore";
 
 export const Route = createFileRoute("/groups_")({
   component: RouteComponent,
@@ -16,12 +17,13 @@ function RouteComponent() {
   const [groups, setGroups] = useState<string[][] | null>(null);
   const [search, setSearch] = useState("");
 
-  // Grid OR List view of groups
-  const [viewType, setViewType] = useState<"list" | "grid">("list");
-
   // Tracking container width for custom styling to work
   const [width, setWidth] = useState(0);
   const container = useRef<HTMLDivElement | null>(null);
+
+  // Saving setting of groups view (Grid OR List view)
+  const groupsView = useSettingsStore((state) => state.groupsView);
+  const setGroupsView = useSettingsStore((state) => state.setGroupsView);
 
   const fetchGroups = async () => {
     const groups = (
@@ -63,10 +65,10 @@ function RouteComponent() {
       <TopBar color="secondary" search={search} setSearch={setSearch} />
       <div className="groups-container" ref={container}>
         <ViewType
-          viewState={{ viewType, setViewType }}
+          viewState={{ viewType: groupsView, setViewType: setGroupsView }}
           containerWidth={width}
         />
-        {viewType === "list" ? (
+        {groupsView === "list" ? (
           <SimpleTable
             headings={["Group Name", "Number of Members"]}
             data={groups}
