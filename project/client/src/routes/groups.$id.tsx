@@ -189,7 +189,10 @@ function RouteComponent() {
     } catch (e) {
       if (e instanceof AxiosError) {
         if (e.status === 403 && e.response?.data.message === "LowPermissions") {
-          showPopup("Oops! Looks like you don't have permission to do this...");
+          showPopup(
+            "Oops! Looks like you don't have permission to do this...",
+            "error"
+          );
         }
       } else {
         console.log(e);

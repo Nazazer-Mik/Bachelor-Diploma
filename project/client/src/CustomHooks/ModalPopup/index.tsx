@@ -2,8 +2,16 @@ import React, { createContext, ReactNode, useContext, useState } from "react";
 import ReactDom from "react-dom";
 import "./styles.scss";
 
+const colors = {
+  info: "#42b4d0",
+  error: "#d1495b",
+  success: "#00bd9d",
+};
+
+type Mode = "info" | "error" | "success";
+
 type PopupContextType = {
-  showPopup: (message: string, duration?: number) => void;
+  showPopup: (message: string, mode?: Mode, duration?: number) => void;
 };
 
 const PopupContext = createContext<PopupContextType | null>(null);
@@ -18,10 +26,12 @@ export const usePopup = () => {
 export default function PopupProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [bgColor, setBgColor] = useState("#42b4d0");
 
-  const showPopup = (msg: string, duration = 3000) => {
+  const showPopup = (msg: string, mode: Mode = "info", duration = 3000) => {
     if (visible || message) return;
 
+    setBgColor(colors[mode]);
     setMessage(msg);
     setVisible(true);
 
@@ -32,7 +42,12 @@ export default function PopupProvider({ children }: { children: ReactNode }) {
   return (
     <PopupContext.Provider value={{ showPopup }}>
       {children}
-      <div className={`modal-popup ${visible ? "" : "hidden"}`}>{message}</div>
+      <div
+        className={`modal-popup ${visible ? "" : "hidden"}`}
+        style={{ backgroundColor: bgColor }}
+      >
+        {message}
+      </div>
     </PopupContext.Provider>
   );
 }
