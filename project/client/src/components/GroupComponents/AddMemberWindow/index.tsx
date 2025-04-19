@@ -8,6 +8,8 @@ import AvailableUserLine from "../AvaliableUserLine";
 import SelectedUser from "../SelectedUser";
 import { SimpleUser } from "../../../models/user";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { GiCheckMark } from "react-icons/gi";
+import "./styles.scss";
 
 interface AddMemberWindowProps {
   groupId: string;
@@ -125,7 +127,7 @@ function AddMemberWindow({
           />
         ))}
       </div>
-      {availableUsers && (
+      {availableUsers.length ? (
         <div className="group-user-search-list">
           {availableUsers?.map((u) => (
             <AvailableUserLine
@@ -135,6 +137,10 @@ function AddMemberWindow({
             />
           ))}
         </div>
+      ) : (
+        <p className="noone-to-add">
+          All users are already in this group <GiCheckMark />
+        </p>
       )}
     </ModalWindow>
   );

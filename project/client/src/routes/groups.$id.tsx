@@ -31,6 +31,7 @@ import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow
 import useGroupsStore from "../store/groupsStore";
 import AddMemberWindow from "../components/GroupComponents/AddMemberWindow";
 import GroupHeader from "../components/GroupComponents/GroupHeader";
+import FlowerIcon from "../components/FlowerIcon";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -135,33 +136,40 @@ function RouteComponent() {
       </div>
       <div className="table-container">
         {members ? (
-          <Table data={{ nodes: members }} select={select} theme={theme}>
-            {(tableList: GroupMember[]) => (
-              <>
-                <Header>
-                  <HeaderRow>
-                    <HeaderCellSelect />
-                    <HeaderCell />
-                    <HeaderCell>Full Name</HeaderCell>
-                    <HeaderCell>Role</HeaderCell>
-                    <HeaderCell>Membership</HeaderCell>
-                  </HeaderRow>
-                </Header>
+          members.length ? (
+            <Table data={{ nodes: members }} select={select} theme={theme}>
+              {(tableList: GroupMember[]) => (
+                <>
+                  <Header>
+                    <HeaderRow>
+                      <HeaderCellSelect />
+                      <HeaderCell />
+                      <HeaderCell>Full Name</HeaderCell>
+                      <HeaderCell>Role</HeaderCell>
+                      <HeaderCell>Membership</HeaderCell>
+                    </HeaderRow>
+                  </Header>
 
-                <Body>
-                  {tableList.map((item) => (
-                    <Row key={item.id} item={item}>
-                      <CellSelect item={item} />
-                      <Cell>{item.icon}</Cell>
-                      <Cell>{item.name}</Cell>
-                      <Cell>{item.role}</Cell>
-                      <Cell>{item.owner ? "Owner" : "Member"}</Cell>
-                    </Row>
-                  ))}
-                </Body>
-              </>
-            )}
-          </Table>
+                  <Body>
+                    {tableList.map((item) => (
+                      <Row key={item.id} item={item}>
+                        <CellSelect item={item} />
+                        <Cell>{item.icon}</Cell>
+                        <Cell>{item.name}</Cell>
+                        <Cell>{item.role}</Cell>
+                        <Cell>{item.owner ? "Owner" : "Member"}</Cell>
+                      </Row>
+                    ))}
+                  </Body>
+                </>
+              )}
+            </Table>
+          ) : (
+            <div className="no-members">
+              <div>No members here yet...</div>
+              <FlowerIcon />
+            </div>
+          )
         ) : (
           <p>Loading...</p>
         )}
