@@ -151,9 +151,16 @@
     user-select: none;
     padding: 5px 10px;
     border-radius: 20px;
+    outline: solid 3px transparent;
 
     cursor: pointer;
     color: var(--text-light);
+
+    transition: outline 0.5s ease;
+
+    &.glow {
+      outline: solid 3px var(--button-red);
+    }
 
     &:hover {
       background-color: var(--light-hr);

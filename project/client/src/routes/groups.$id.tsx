@@ -59,9 +59,17 @@ interface UserComponentProps {
   onClick: () => void;
 }
 
-function SelectedUser({ user, onClick }: UserComponentProps) {
+function SelectedUser({
+  user,
+  onClick,
+  glow,
+}: UserComponentProps & { glow: boolean }) {
   return (
-    <div className="selected-user" key={user.id} onClick={onClick}>
+    <div
+      className={`selected-user ${glow ? "glow" : ""}`}
+      key={user.id}
+      onClick={onClick}
+    >
       <div className="name">{user.name}</div>
       <div className="cross">
         <IoIosCloseCircleOutline />
@@ -137,6 +145,25 @@ function RouteComponent() {
   );
   const [addOwners, setAddOwners] = useState(false);
   const { showPopup } = usePopup();
+
+  // When user is selected, but customer is trying to do it again
+  // the SelectedUser will glow to indicate that the person is already selected.
+  // Contains array of double selected items (IDs).
+  const [doubleSelectedUsers, setDoubleSelectedUsers] = useState<string[]>([]);
+
+  const selectUser = (u: SimpleUser) => {
+    if (selectedUsers.has(u) && !doubleSelectedUsers.includes(u.id)) {
+      setDoubleSelectedUsers((prev) => [...prev, u.id]);
+      setTimeout(() => {
+        setDoubleSelectedUsers((prev) => prev.filter((id) => u.id !== id));
+      }, 1500); // Racing condition
+      return;
+    } else {
+      selectedUsers.size < 10
+        ? setSelectedUsers(new Set([...selectedUsers, u]))
+        : showPopup("Please add 10 users at a time!");
+    }
+  };
 
   const fetchAvailableUsers = async () => {
     const availableUsers = (
@@ -313,21 +340,14 @@ function RouteComponent() {
                   new Set([...selectedUsers].filter((f) => f.id !== u.id))
                 )
               }
+              glow={doubleSelectedUsers.includes(u.id)}
             />
           ))}
         </div>
         {availableUsers && (
           <div className="group-user-search-list">
             {availableUsers?.map((u) => (
-              <UserLine
-                key={u.name}
-                user={u}
-                onClick={() =>
-                  selectedUsers.size < 10
-                    ? setSelectedUsers(new Set([...selectedUsers, u]))
-                    : showPopup("Please add 10 users at a time!")
-                }
-              />
+              <UserLine key={u.name} user={u} onClick={() => selectUser(u)} />
             ))}
           </div>
         )}
