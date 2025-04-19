@@ -131,7 +131,6 @@ export default class GroupController {
       await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
 
       const userIdsToDelete = req.body.userIds;
-      console.log(userIdsToDelete);
       if (userIdsToDelete.length < 1) res.send("OK");
 
       for (const u of userIdsToDelete) {

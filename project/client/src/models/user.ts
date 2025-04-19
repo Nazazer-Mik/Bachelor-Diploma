@@ -1,3 +1,5 @@
+import { ReactNode } from "react";
+
 export interface UserDataSafe {
   firstName: string;
   lastName: string;
@@ -16,4 +18,10 @@ export interface UserFull extends UserDataSafe {
   password?: string;
   created: string;
   organizationId: string;
+}
+
+export interface SimpleUser {
+  id: string;
+  name: string;
+  avatar: ReactNode;
 }

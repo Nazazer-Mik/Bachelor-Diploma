@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ReactNode, useEffect, useState } from "react";
 import $api from "../http/axios-client";
-import { Group } from "../models/group";
+import { Group, GroupData, GroupMember } from "../models/group";
 import "../styles/group.id.scss";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import TableButton from "../components/TableButton";
@@ -29,64 +29,14 @@ import {
 import { ModalWindow } from "../components/ModalWindow";
 import HoveringInput from "../components/HoveringInput";
 import { useDebounce } from "@uidotdev/usehooks";
-import { IoIosCloseCircleOutline } from "react-icons/io";
 import { usePopup } from "../CustomHooks/ModalPopup";
 import { AxiosError } from "axios";
 import CommonInput from "../components/CommonInput";
-
-interface SimpleUser {
-  id: string;
-  name: string;
-  avatar: ReactNode;
-}
-
-interface GroupMember {
-  id: number;
-  icon: ReactNode;
-  name: string;
-  role: string;
-  owner: boolean;
-}
-
-interface GroupData extends Group {
-  ownersNumber: number;
-  lastModified: string;
-}
-
-// Small Components for ModalWindow
-
-interface UserComponentProps {
-  user: SimpleUser;
-  onClick: () => void;
-}
-
-function SelectedUser({
-  user,
-  onClick,
-  glow,
-}: UserComponentProps & { glow: boolean }) {
-  return (
-    <div
-      className={`selected-user ${glow ? "glow" : ""}`}
-      key={user.id}
-      onClick={onClick}
-    >
-      <div className="name">{user.name}</div>
-      <div className="cross">
-        <IoIosCloseCircleOutline />
-      </div>
-    </div>
-  );
-}
-
-function UserLine({ user, onClick }: UserComponentProps) {
-  return (
-    <div className="user-line" key={user.id} onClick={onClick}>
-      <div className="avatar">{user.avatar}</div>
-      <div className="name">{user.name}</div>
-    </div>
-  );
-}
+import { SimpleUser } from "../models/user";
+import SelectedUser from "../components/GroupComponents/SelectedUser";
+import AvailableUserLine from "../components/GroupComponents/AvaliableUserLine";
+import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow";
+import useGroupsStore from "../store/groupsStore";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -95,36 +45,23 @@ export const Route = createFileRoute("/groups/$id")({
 function RouteComponent() {
   // PAGE CONFIGURATION
   const groupId = Route.useParams().id;
-  const [groupData, setGroupData] = useState<GroupData>();
-  const [members, setMembers] = useState<GroupMember[]>();
+  const groupData = useGroupsStore((state) => state.groupData);
+  const members = useGroupsStore((state) => state.members);
+  const availableUsers = useGroupsStore((state) => state.availableUsers);
 
-  const fetchGroupData = async () => {
-    const res = (await $api.get(`/groups/${groupId}`)).data;
-    const lastModifiedRaw = new DateExtended(res.lastModified);
-    const lastModified =
-      lastModifiedRaw.buildStringTime() +
-      ", " +
-      lastModifiedRaw.buildStringDate();
-
-    // Temporary measure until user icons are stored
-    const membersWithIcons = (res.members as GroupMember[]).map((m) => ({
-      ...m,
-      icon: <UserIcon />,
-    }));
-    setGroupData({
-      ...res,
-      id: groupId,
-      lastModified,
-    });
-    setMembers(membersWithIcons);
-  };
+  const fetchGroupData = useGroupsStore((state) => state.fetchGroupData);
+  const fetchAvailableUsers = useGroupsStore(
+    (state) => state.fetchAvailableUsers
+  );
 
   useEffect(() => {
-    fetchGroupData();
+    fetchGroupData(groupId);
   }, []);
 
   // TABLE CONFIGURATION
-  const [controlledTableSelectState, setControlledTableSelectState] = useState({
+  const [controlledTableSelectState, setControlledTableSelectState] = useState<{
+    ids: string[];
+  }>({
     ids: [],
   });
 
@@ -145,9 +82,13 @@ function RouteComponent() {
 
   // MODAL WINDOW STATES & CONFIGURATION
   const [createWindowOpen, setCreateWindowOpen] = useState(false);
-  const [addMemberSearch, setAddMemberSearch] = useState("");
+
+  const addMemberSearch = useGroupsStore((state) => state.addMemberSearch);
   const debouncedNewMemberSearch = useDebounce(addMemberSearch, 300);
-  const [availableUsers, setAvailableUsers] = useState<SimpleUser[]>();
+  const setAddMemberSearch = useGroupsStore(
+    (state) => state.setAddMemberSearch
+  );
+
   const [selectedUsers, setSelectedUsers] = useState<Set<SimpleUser>>(
     new Set()
   );
@@ -174,26 +115,8 @@ function RouteComponent() {
   };
 
   // // MODAL WINDOW STATES & CONFIGURATION - INTERNAL
-  const fetchAvailableUsers = async () => {
-    const availableUsers = (
-      await $api.get(`/groups/${groupId}/not-members`, {
-        params: {
-          search: debouncedNewMemberSearch,
-        },
-      })
-    ).data;
-
-    // Temporary measure
-    const usersWithIcons = (availableUsers.users as SimpleUser[]).map((u) => ({
-      ...u,
-      avatar: <UserIcon />,
-    }));
-
-    setAvailableUsers(usersWithIcons);
-  };
-
   useEffect(() => {
-    fetchAvailableUsers();
+    fetchAvailableUsers(groupId, debouncedNewMemberSearch);
   }, [debouncedNewMemberSearch]);
 
   // Closing ModalWindow and resetting all search attributes
@@ -221,8 +144,8 @@ function RouteComponent() {
 
       closeModalWindow();
 
-      await fetchGroupData();
-      await fetchAvailableUsers();
+      await fetchGroupData(groupId);
+      await fetchAvailableUsers(groupId, debouncedNewMemberSearch);
     } catch (e) {
       if (e instanceof AxiosError) {
         if (e.status === 403 && e.response?.data.message === "LowPermissions") {
@@ -237,43 +160,16 @@ function RouteComponent() {
     }
   };
 
-  // REMOVE MEMBERS FUNCTIONALITY
+  // REMOVE MEMBER TOOLS
   const [removeWindowOpen, setRemoveWindowOpen] = useState(false);
 
   const removeUsersConfirm = () => {
-    const userIds = select.state.ids as string[];
-    if (userIds.length < 1) {
+    if (controlledTableSelectState.ids.length < 1) {
       showPopup("Please select members first.");
       return;
     }
 
     setRemoveWindowOpen(true);
-  };
-
-  const processRemoveUsers = async () => {
-    try {
-      const userIds = select.state.ids as string[];
-
-      await $api.delete(`/groups/${groupId}/members`, {
-        data: { userIds },
-      });
-
-      setRemoveWindowOpen(false);
-      setControlledTableSelectState({ ids: [] });
-      await fetchGroupData();
-      await fetchAvailableUsers();
-    } catch (e) {
-      if (e instanceof AxiosError) {
-        if (e.status === 403 && e.response?.data.message === "LowPermissions") {
-          showPopup(
-            "Oops! Looks like you don't have permission to do this...",
-            "error"
-          );
-        }
-      } else {
-        console.log(e);
-      }
-    }
   };
 
   return (
@@ -385,17 +281,22 @@ function RouteComponent() {
         {availableUsers && (
           <div className="group-user-search-list">
             {availableUsers?.map((u) => (
-              <UserLine key={u.name} user={u} onClick={() => selectUser(u)} />
+              <AvailableUserLine
+                key={u.name}
+                user={u}
+                onClick={() => selectUser(u)}
+              />
             ))}
           </div>
         )}
       </ModalWindow>
-      <ModalWindow
+      <RemoveMemberWindow
+        selectedUsers={controlledTableSelectState.ids}
+        setSelectedUsers={(val) => setControlledTableSelectState({ ids: val })}
+        groupId={groupId}
         open={removeWindowOpen}
-        onClose={() => setRemoveWindowOpen(false)}
-        onSubmit={processRemoveUsers}
-        title={`Are you sure you want to delete selected members?`}
-        type="confirm"
+        setOpen={setRemoveWindowOpen}
+        debouncedNewMemberSearch={debouncedNewMemberSearch}
       />
     </div>
   );

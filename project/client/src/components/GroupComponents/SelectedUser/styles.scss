@@ -1,0 +1,38 @@
+.group-selected-user-line {
+  background-color: var(--light-cool);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+  user-select: none;
+  padding: 5px 10px;
+  border-radius: 20px;
+  outline: solid 3px transparent;
+
+  cursor: pointer;
+  color: var(--text-light);
+
+  transition: outline 0.5s ease;
+
+  &.glow {
+    outline: solid 3px var(--button-red);
+  }
+
+  &:hover {
+    background-color: var(--light-hr);
+    color: var(--text-heavy);
+  }
+
+  .name {
+    font-family: "Inter", sans-serif;
+  }
+
+  .cross {
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1px;
+    }
+  }
+}
