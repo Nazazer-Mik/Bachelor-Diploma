@@ -8,6 +8,14 @@ import GroupPreview from "../components/GroupPreview";
 import $api from "../http/axios-client";
 import { Group } from "../models/group";
 import useSettingsStore from "../store/settingsStore";
+import TableButton from "../components/TableButton";
+import { FaPlus } from "react-icons/fa";
+import { FiPlus } from "react-icons/fi";
+import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
+import CommonInput from "../components/CommonInput";
+import CommonTextarea from "../components/CommonTextarea";
+import { useForm } from "react-hook-form";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/groups_")({
   component: RouteComponent,
@@ -16,6 +24,7 @@ export const Route = createFileRoute("/groups_")({
 function RouteComponent() {
   const [groups, setGroups] = useState<string[][] | null>(null);
   const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300);
 
   // Tracking container width for custom styling to work
   const [width, setWidth] = useState(0);
@@ -58,16 +67,47 @@ function RouteComponent() {
     return function cleanup() {
       resizeObserver.disconnect();
     };
-  }, [container.current, search]);
+  }, [container.current, debouncedSearch]);
+
+  // MODAL WINDOW SETUP
+  const [open, setOpen] = useState(false);
+
+  type GroupFormInputs = {
+    name: string;
+    description: string;
+  };
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitted },
+  } = useForm<GroupFormInputs>();
+  const addGroupPost = async (data: GroupFormInputs) => {
+    console.log("Add New Group Post!");
+    console.log(data);
+
+    await fetchGroups();
+    setOpen(false);
+    reset();
+  };
 
   return (
     <div className="groups">
       <TopBar color="secondary" search={search} setSearch={setSearch} />
       <div className="groups-container" ref={container}>
-        <ViewType
-          viewState={{ viewType: groupsView, setViewType: setGroupsView }}
-          containerWidth={width}
-        />
+        <div className="instrument-panel">
+          <TableButton
+            innerIcon={<FiPlus />}
+            innerText="Add Group"
+            onClick={() => setOpen(true)}
+          />
+          <ViewType
+            viewState={{ viewType: groupsView, setViewType: setGroupsView }}
+            containerWidth={width}
+          />
+        </div>
+
         {groupsView === "list" ? (
           <SimpleTable
             headings={["Group Name", "Number of Members"]}
@@ -81,6 +121,51 @@ function RouteComponent() {
           ))
         )}
       </div>
+      <ModalWindow
+        type="form"
+        title="Add new group"
+        open={open}
+        onClose={() => {
+          setOpen(false);
+          reset();
+        }}
+        onSubmit={handleSubmit(addGroupPost)}
+      >
+        <form>
+          <ModalWindowRow>
+            <label>Group Name:</label>
+            <CommonInput
+              type="text"
+              value=""
+              onChange={() => {}}
+              placeholder="Informative Name..."
+              formProps={register("name", { required: true, minLength: 2 })}
+              showError={Boolean(isSubmitted && errors.name)}
+            />
+          </ModalWindowRow>
+
+          <ModalWindowRow>
+            <label>Group Description:</label>
+            <CommonTextarea
+              value=""
+              onChange={() => {}}
+              placeholder="This group was created for..."
+              formProps={register("description", {
+                required: true,
+                minLength: 2,
+              })}
+              showError={Boolean(isSubmitted && errors.description)}
+            />
+          </ModalWindowRow>
+
+          {isSubmitted && (errors.name || errors.description) && (
+            <p className="group-creation-error">
+              {errors.name ? "Name" : "Description"} should contain at least 2
+              letters.
+            </p>
+          )}
+        </form>
+      </ModalWindow>
     </div>
   );
 }

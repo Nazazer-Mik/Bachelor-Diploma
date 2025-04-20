@@ -1,0 +1,22 @@
+@use "../../styles/colors";
+
+.common-textarea {
+  padding: 5px 15px;
+  border: solid 3px var(--light-cool);
+  transition: box-shadow 0.3s ease;
+  border-radius: 10px;
+
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1em;
+
+  width: 60%;
+  height: 30%;
+
+  &:focus {
+    outline: none;
+  }
+
+  &.error {
+    border-color: var(--error);
+  }
+}

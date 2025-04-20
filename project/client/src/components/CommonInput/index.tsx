@@ -6,6 +6,8 @@ interface CommonInputProps {
   placeholder?: string;
   value: string;
   onChange: (val: string) => void;
+  formProps?: any;
+  showError?: boolean;
 }
 
 export default function CommonInput({
@@ -13,8 +15,17 @@ export default function CommonInput({
   placeholder = "",
   value,
   onChange,
+  formProps,
+  showError,
 }: CommonInputProps) {
-  return (
+  return formProps ? (
+    <input
+      type={type}
+      placeholder={placeholder}
+      className={`common-input ${showError ? "error" : ""}`}
+      {...formProps}
+    />
+  ) : (
     <input
       type={type}
       placeholder={placeholder}
