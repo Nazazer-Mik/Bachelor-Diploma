@@ -31,13 +31,13 @@ export default function GroupHeader({ groupId }: { groupId: string }) {
   const groupDescriptionPut = async (data: GroupDescription) => {
     await $api.put(`/groups/${groupId}`, {
       type: "description",
-      name: data.groupDescription,
+      description: data.groupDescription,
     });
     await fetchGroupData(groupId);
   };
   const groupDescriptionHandler = useFormHandler<GroupDescription>({
     validation: (val) =>
-      DataValidationService.checkName(
+      DataValidationService.checkText(
         val.groupDescription,
         "group description"
       ),
@@ -79,8 +79,31 @@ export default function GroupHeader({ groupId }: { groupId: string }) {
         <p>Last Modified: &nbsp; {groupData?.lastModified}</p>
       </div>
       <div className="description">
-        <h3>Description:</h3>
-        <p>{groupData?.description}</p>
+        <form
+          onSubmit={groupDescriptionHandler.form.handleSubmit(
+            groupDescriptionHandler.submitForm
+          )}
+        >
+          <div>
+            <h3>Description:</h3>
+            <p>
+              <ChangeableProperty
+                defaultValues={[groupData?.description || ""]}
+                editMode={groupDescriptionHandler.editMode}
+                names={["groupDescription"]}
+                formRegister={groupDescriptionHandler.form.register}
+                error={groupDescriptionHandler.error}
+                fieldType="textarea"
+              />
+            </p>
+          </div>
+          <EditBox
+            hoverText="Edit Group Description"
+            editMode={groupDescriptionHandler.editMode}
+            onClick={() => groupDescriptionHandler.setEditMode(true)}
+          />
+        </form>
+        <p className="group-error-field">{groupDescriptionHandler.error}</p>
       </div>
     </div>
   );

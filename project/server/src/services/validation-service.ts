@@ -3,6 +3,7 @@ import UserDTO from "../dtos/userDTO";
 import ValidationError from "../exceptions/validation-error";
 
 const nameRegExp = /^[A-Za-z\s]{2,}$/;
+const textRegExp = /^.{2,}$/;
 const roleRegExp = /^[A-Za-z0-9\s]{2,}$/;
 
 const emailRegExp =
@@ -42,7 +43,7 @@ export default class CredentialsValidatorService {
       throw ValidationError.InvalidUserField(
         `Please fill the ${fieldName} field.`
       );
-    } else if (!field.match(nameRegExp)) {
+    } else if (!field.match(textRegExp)) {
       throw ValidationError.InvalidUserField(
         `Please check the format of ${fieldName} field.`
       );

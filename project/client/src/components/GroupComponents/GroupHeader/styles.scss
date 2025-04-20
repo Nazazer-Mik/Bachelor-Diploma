@@ -15,15 +15,6 @@
         color: inherit;
       }
 
-      .edit-box {
-        color: var(--bg-weird);
-        border-color: var(--bg-weird);
-
-        &:hover {
-          background-color: var(--bg-weird);
-        }
-      }
-
       form {
         display: flex;
         justify-content: space-between;
@@ -97,6 +88,47 @@
         font-family: "Open Sans", sans-serif;
         font-weight: 500;
       }
+
+      form {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 50px;
+
+        div {
+          width: fit-content;
+
+          &:last-child {
+            width: 50px;
+          }
+        }
+      }
+
+      textarea {
+        width: 50vw;
+        height: 15vh;
+        padding: 5px 10px;
+        border: solid 4px var(--bg-weird) !important;
+        border-radius: 10px;
+
+        font-family: "Poppins", sans-serif;
+        font-size: 1.1em;
+
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .edit-box {
+    color: var(--bg-weird);
+    border-color: var(--bg-weird);
+
+    &:hover {
+      background-color: var(--bg-weird);
     }
   }
 }
