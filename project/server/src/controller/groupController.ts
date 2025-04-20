@@ -33,8 +33,12 @@ export default class GroupController {
   }
 
   static async getOne(req: Request, res: Response, next: NextFunction) {
+    const MEMBERS_PER_PAGE = 10;
+
     try {
       const groupId = Number(req.params.id);
+      const page = Number(req.query.page);
+      const search = String(req.query.search);
 
       if (!groupId) {
         throw ValidationError.InvalidReqParams();
@@ -43,7 +47,12 @@ export default class GroupController {
       const groupData = await GroupModel.getOne(groupId);
       const membersNumber = await GroupModel.getMembersNumber(groupId);
       const ownersNumber = await GroupModel.getOwnersNumber(groupId);
-      const members = await GroupModel.getMembers(groupId);
+      const members = await GroupModel.getMembers(
+        groupId,
+        MEMBERS_PER_PAGE,
+        page,
+        search
+      );
 
       res.status(200).json({
         name: groupData.name,
@@ -52,6 +61,7 @@ export default class GroupController {
         ownersNumber,
         lastModified: groupData.last_modified,
         members,
+        totalPages: Math.ceil(membersNumber / MEMBERS_PER_PAGE),
       });
     } catch (e) {
       console.log(e);
@@ -94,7 +104,12 @@ export default class GroupController {
       const userId = (await UserModel.getByEmail(user?.email))[0].id;
       if (!userId) throw DBError.NotFound();
 
-      await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
+      // In case user by mistake deleted themselves from the group,
+      // they need to be able to access it again.
+      const membersNumber = await GroupModel.getMembersNumber(groupId);
+      if (membersNumber != 0) {
+        await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
+      }
 
       const usersToAdd = req.body.users as string[];
       const privileges = Boolean(req.body.privileges);

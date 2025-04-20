@@ -11,7 +11,6 @@ interface RemoveMemberWindowProps {
   setSelectedUsers: (val: string[]) => void;
   open: boolean;
   setOpen: Dispatch<SetStateAction<boolean>>;
-  debouncedNewMemberSearch: string;
 }
 
 function RemoveMemberWindow({
@@ -20,7 +19,6 @@ function RemoveMemberWindow({
   setSelectedUsers,
   open,
   setOpen,
-  debouncedNewMemberSearch,
 }: RemoveMemberWindowProps) {
   const { showPopup } = usePopup();
   const fetchGroupData = useGroupsStore((state) => state.fetchGroupData);
@@ -37,7 +35,7 @@ function RemoveMemberWindow({
       setOpen(false);
       setSelectedUsers([]);
       await fetchGroupData(groupId);
-      await fetchAvailableUsers(groupId, debouncedNewMemberSearch);
+      await fetchAvailableUsers(groupId);
     } catch (e) {
       if (e instanceof AxiosError) {
         if (e.status === 403 && e.response?.data.message === "LowPermissions") {

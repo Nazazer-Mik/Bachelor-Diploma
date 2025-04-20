@@ -15,7 +15,6 @@ interface AddMemberWindowProps {
   groupId: string;
   open: boolean;
   addOwners: boolean;
-  debouncedNewMemberSearch: string;
   closeModalWindow: () => void;
   selectedUsers: Set<SimpleUser>;
   setSelectedUsers: Dispatch<SetStateAction<Set<SimpleUser>>>;
@@ -26,7 +25,6 @@ function AddMemberWindow({
   closeModalWindow,
   groupId,
   addOwners,
-  debouncedNewMemberSearch,
   selectedUsers,
   setSelectedUsers,
 }: AddMemberWindowProps) {
@@ -41,10 +39,6 @@ function AddMemberWindow({
   const fetchAvailableUsers = useGroupsStore(
     (state) => state.fetchAvailableUsers
   );
-
-  useEffect(() => {
-    fetchAvailableUsers(groupId, debouncedNewMemberSearch);
-  }, [debouncedNewMemberSearch]);
 
   // Selecting future members inside the window
   const addUsers = async () => {
@@ -64,7 +58,7 @@ function AddMemberWindow({
       closeModalWindow();
 
       await fetchGroupData(groupId);
-      await fetchAvailableUsers(groupId, debouncedNewMemberSearch);
+      await fetchAvailableUsers(groupId);
     } catch (e) {
       if (e instanceof AxiosError) {
         if (e.status === 403 && e.response?.data.message === "LowPermissions") {

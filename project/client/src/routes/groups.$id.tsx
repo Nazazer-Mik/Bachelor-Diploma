@@ -32,6 +32,7 @@ import useGroupsStore from "../store/groupsStore";
 import AddMemberWindow from "../components/GroupComponents/AddMemberWindow";
 import GroupHeader from "../components/GroupComponents/GroupHeader";
 import FlowerIcon from "../components/FlowerIcon";
+import PagePanel from "../components/PagePanel";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -42,11 +43,16 @@ function RouteComponent() {
   const groupId = Route.useParams().id;
   const members = useGroupsStore((state) => state.members);
 
+  const pageOptions = useGroupsStore((state) => state.pageOptions);
+  const setSearchterm = useGroupsStore((state) => state.setSearchterm);
+  const setPage = useGroupsStore((state) => state.setPage);
+  const memberSearchDebounced = useDebounce(pageOptions.searchTerm, 300);
+
   const fetchGroupData = useGroupsStore((state) => state.fetchGroupData);
 
   useEffect(() => {
     fetchGroupData(groupId);
-  }, []);
+  }, [pageOptions.currentPage, memberSearchDebounced]);
 
   // TABLE CONFIGURATION
   const [controlledTableSelectState, setControlledTableSelectState] = useState<{
@@ -72,6 +78,9 @@ function RouteComponent() {
   // MODAL WINDOW STATES & CONFIGURATION
   const [createWindowOpen, setCreateWindowOpen] = useState(false);
   const addMemberSearch = useGroupsStore((state) => state.addMemberSearch);
+  const fetchAvailableUsers = useGroupsStore(
+    (state) => state.fetchAvailableUsers
+  );
   const debouncedNewMemberSearch = useDebounce(addMemberSearch, 300);
   const setAddMemberSearch = useGroupsStore(
     (state) => state.setAddMemberSearch
@@ -82,6 +91,10 @@ function RouteComponent() {
   );
   const [addOwners, setAddOwners] = useState(false);
   const { showPopup } = usePopup();
+
+  useEffect(() => {
+    fetchAvailableUsers(groupId);
+  }, [debouncedNewMemberSearch]);
 
   // Closing ModalWindow and resetting all search attributes
   const closeModalWindow = () => {
@@ -130,43 +143,50 @@ function RouteComponent() {
         <CommonInput
           type="text"
           placeholder="Search..."
-          value=""
-          onChange={(s) => {}}
+          value={pageOptions.searchTerm}
+          onChange={setSearchterm}
         />
       </div>
       <div className="table-container">
         {members ? (
           members.length ? (
-            <Table data={{ nodes: members }} select={select} theme={theme}>
-              {(tableList: GroupMember[]) => (
-                <>
-                  <Header>
-                    <HeaderRow>
-                      <HeaderCellSelect />
-                      <HeaderCell />
-                      <HeaderCell>Full Name</HeaderCell>
-                      <HeaderCell>Role</HeaderCell>
-                      <HeaderCell>Membership</HeaderCell>
-                    </HeaderRow>
-                  </Header>
+            <>
+              <Table data={{ nodes: members }} select={select} theme={theme}>
+                {(tableList: GroupMember[]) => (
+                  <>
+                    <Header>
+                      <HeaderRow>
+                        <HeaderCellSelect />
+                        <HeaderCell />
+                        <HeaderCell>Full Name</HeaderCell>
+                        <HeaderCell>Role</HeaderCell>
+                        <HeaderCell>Membership</HeaderCell>
+                      </HeaderRow>
+                    </Header>
 
-                  <Body>
-                    {tableList.map((item) => (
-                      <Row key={item.id} item={item}>
-                        <CellSelect item={item} />
-                        <Cell>{item.icon}</Cell>
-                        <Cell>{item.name}</Cell>
-                        <Cell>{item.role}</Cell>
-                        <Cell>{item.owner ? "Owner" : "Member"}</Cell>
-                      </Row>
-                    ))}
-                  </Body>
-                </>
-              )}
-            </Table>
+                    <Body>
+                      {tableList.map((item) => (
+                        <Row key={item.id} item={item}>
+                          <CellSelect item={item} />
+                          <Cell>{item.icon}</Cell>
+                          <Cell>{item.name}</Cell>
+                          <Cell>{item.role}</Cell>
+                          <Cell>{item.owner ? "Owner" : "Member"}</Cell>
+                        </Row>
+                      ))}
+                    </Body>
+                  </>
+                )}
+              </Table>
+              <PagePanel
+                currentPage={pageOptions.currentPage}
+                totalPages={pageOptions.totalPages}
+                setPage={setPage}
+              />
+            </>
           ) : (
             <div className="no-members">
-              <div>No members here yet...</div>
+              <div>No members here so far...</div>
               <FlowerIcon />
             </div>
           )
@@ -179,7 +199,6 @@ function RouteComponent() {
         open={createWindowOpen}
         addOwners={addOwners}
         closeModalWindow={closeModalWindow}
-        debouncedNewMemberSearch={debouncedNewMemberSearch}
         selectedUsers={selectedUsers}
         setSelectedUsers={setSelectedUsers}
       />
@@ -189,7 +208,6 @@ function RouteComponent() {
         groupId={groupId}
         open={removeWindowOpen}
         setOpen={setRemoveWindowOpen}
-        debouncedNewMemberSearch={debouncedNewMemberSearch}
       />
     </div>
   );

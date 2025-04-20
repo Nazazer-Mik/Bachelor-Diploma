@@ -39,13 +39,19 @@ export default class GroupModel {
     return result.rows[0].count;
   }
 
-  static async getMembers(id: number): Promise<Group[]> {
+  static async getMembers(
+    id: number,
+    membersPerPage: number,
+    page: number,
+    search: string
+  ): Promise<Group[]> {
     const result = await pool.query(
       `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name, u.role, is_owner AS owner
        FROM group_members gm
        INNER JOIN users u on u.id = gm.user_id_fk
-       WHERE gm.group_id_fk = $1;`,
-      [id]
+       WHERE gm.group_id_fk = $1 AND u.first_name || ' ' || u.last_name ILIKE '%' || $4 || '%'
+       OFFSET $3 LIMIT $2;`,
+      [id, membersPerPage, membersPerPage * (page - 1), search]
     );
     return result.rows;
   }
