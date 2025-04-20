@@ -3,6 +3,7 @@ import ReactDom from "react-dom";
 import "./styles.scss";
 import { CgCloseR } from "react-icons/cg";
 import { IoMdClose } from "react-icons/io";
+import useSettingsStore from "../../store/settingsStore";
 
 interface ModalWindowProps {
   children?: ReactNode;
@@ -26,11 +27,12 @@ export function ModalWindow({
   type,
 }: ModalWindowProps) {
   if (!open) return null;
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
   return ReactDom.createPortal(
     <>
       <div className="modal-window-overlay" />
-      <div className={`modal-window ${type}`}>
+      <div className={`modal-window ${type} ${darkMode ? "dark" : ""}`}>
         <div className="top-part">
           <h3>{title}</h3>
           {type === "form" && (

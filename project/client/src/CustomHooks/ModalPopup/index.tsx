@@ -1,6 +1,7 @@
 import React, { createContext, ReactNode, useContext, useState } from "react";
 import ReactDom from "react-dom";
 import "./styles.scss";
+import useSettingsStore from "../../store/settingsStore";
 
 const colors = {
   info: "#42b4d0",
@@ -27,6 +28,7 @@ export default function PopupProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [bgColor, setBgColor] = useState("#42b4d0");
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
   const showPopup = (msg: string, mode: Mode = "info", duration = 3000) => {
     if (visible || message) return;
@@ -43,7 +45,7 @@ export default function PopupProvider({ children }: { children: ReactNode }) {
     <PopupContext.Provider value={{ showPopup }}>
       {children}
       <div
-        className={`modal-popup ${visible ? "" : "hidden"}`}
+        className={`modal-popup ${visible ? "" : "hidden"} ${darkMode ? "dark" : ""}`}
         style={{ backgroundColor: bgColor }}
       >
         {message}

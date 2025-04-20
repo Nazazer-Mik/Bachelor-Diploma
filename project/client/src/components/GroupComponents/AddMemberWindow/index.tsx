@@ -133,7 +133,7 @@ function AddMemberWindow({
         </div>
       ) : (
         <p className="noone-to-add">
-          All users are already in this group <GiCheckMark />
+          Seems like no users to add <GiCheckMark />
         </p>
       )}
     </ModalWindow>

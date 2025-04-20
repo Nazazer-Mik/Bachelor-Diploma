@@ -23,4 +23,8 @@
     display: block;
     bottom: -10%;
   }
+
+  &.dark {
+    box-shadow: 0 0 15px 3px var(--light-cool);
+  }
 }

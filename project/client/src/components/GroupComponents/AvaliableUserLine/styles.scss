@@ -23,6 +23,7 @@
   .name {
     font-family: "Inter", sans-serif;
     font-size: 1.2em;
+    color: var(--text-heavy);
   }
 
   .avatar {
@@ -31,4 +32,8 @@
       max-height: 40px;
     }
   }
+}
+
+.dark .group-available-user-line {
+  outline: solid 1px var(--light-fresh-persist);
 }
