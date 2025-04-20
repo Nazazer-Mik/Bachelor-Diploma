@@ -108,4 +108,15 @@ export default class GroupModel {
       groupId,
     ]);
   }
+
+  static async updateField(
+    groupId: number,
+    fieldName: string,
+    newValue: string
+  ) {
+    await pool.query(`UPDATE groups SET ${fieldName}=$2 WHERE id=$1;`, [
+      groupId,
+      newValue,
+    ]);
+  }
 }

@@ -10,6 +10,50 @@
       color: var(--text-heavy);
       font-size: 3em;
       font-weight: 500;
+
+      p {
+        color: inherit;
+      }
+
+      .edit-box {
+        color: var(--bg-weird);
+        border-color: var(--bg-weird);
+
+        &:hover {
+          background-color: var(--bg-weird);
+        }
+      }
+
+      form {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        input {
+          padding: 0px 15px;
+          border: solid 5px var(--bg-weird) !important;
+          box-shadow: 0 0 0px var(--bg-weird);
+          transition: box-shadow 0.3s ease;
+          border-radius: 10px;
+
+          font-family: "Poppins", sans-serif;
+          font-size: 1.1em;
+
+          &:focus {
+            outline: none;
+            box-shadow: 0 0 15px 1px var(--bg-weird);
+          }
+        }
+      }
+    }
+
+    .group-error-field {
+      color: var(--error-subtle);
+      font-family: "Roboto", sans-serif;
+      font-size: 1.1em;
+      font-weight: 500;
+      margin-top: 5px;
+      margin-bottom: 10px;
     }
 
     .stats-panel {

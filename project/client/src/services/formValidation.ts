@@ -33,6 +33,6 @@ export const validateNames = ({
   firstName: string;
   lastName: string;
 }) => {
-  DataValidationService.checkName(firstName, "Fisrt");
-  DataValidationService.checkName(lastName, "Last");
+  DataValidationService.checkName(firstName, "Fisrt name");
+  DataValidationService.checkName(lastName, "Last name");
 };

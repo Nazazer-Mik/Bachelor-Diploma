@@ -7,6 +7,7 @@ import UserModel from "../model/userModel";
 import { SafeUser } from "../dtos/userDTO";
 import PrivilegesChecker from "../services/privileges-service";
 import DBError from "../exceptions/db-error";
+import CredentialsValidatorService from "../services/validation-service";
 
 export default class GroupController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -156,6 +157,36 @@ export default class GroupController {
         await GroupModel.deleteMember(groupId, Number(u));
       }
       await GroupModel.updateLastModified(groupId);
+
+      res.send("OK");
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
+  static async updateOne(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const groupId = Number(req.params.id);
+      const user = req.user as SafeUser;
+
+      if (!groupId) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
+
+      const updateField = req.body.type;
+      const updateValue = req.body[updateField];
+
+      CredentialsValidatorService.checkSimpleField(
+        updateValue,
+        "group " + updateField
+      );
+      await GroupModel.updateField(groupId, updateField, updateValue);
 
       res.send("OK");
     } catch (e) {

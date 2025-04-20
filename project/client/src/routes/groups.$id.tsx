@@ -118,7 +118,7 @@ function RouteComponent() {
 
   return (
     <div className="group">
-      <GroupHeader />
+      <GroupHeader groupId={groupId} />
       <div className="control-panel">
         <TableButton
           innerIcon={<FaPlus />}

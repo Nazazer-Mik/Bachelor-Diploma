@@ -37,6 +37,18 @@ export default class CredentialsValidatorService {
     }
   }
 
+  static checkSimpleField(field: string, fieldName: string) {
+    if (!field) {
+      throw ValidationError.InvalidUserField(
+        `Please fill the ${fieldName} field.`
+      );
+    } else if (!field.match(nameRegExp)) {
+      throw ValidationError.InvalidUserField(
+        `Please check the format of ${fieldName} field.`
+      );
+    }
+  }
+
   static checkRole(role: string) {
     if (!role) {
       throw ValidationError.InvalidUserField(`Please fill the Role field.`);

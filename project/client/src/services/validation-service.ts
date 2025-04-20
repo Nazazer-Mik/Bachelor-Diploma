@@ -20,10 +20,10 @@ export default class DataValidationService {
     }
   }
 
-  static checkName(name: string, part: "Fisrt" | "Last") {
+  static checkName(name: string, part: string) {
     if (!name.match(nameRegExp)) {
       throw ValidationError.InvalidUserField(
-        `Please check the format of the ${part} name.`
+        `Please check the format of the ${part}.`
       );
     }
   }

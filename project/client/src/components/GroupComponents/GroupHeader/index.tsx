@@ -1,14 +1,74 @@
-import React from "react";
 import "./styles.scss";
-import { GroupData } from "../../../models/group";
 import useGroupsStore from "../../../store/groupsStore";
+import EditBox from "../../EditBox";
+import ChangeableProperty from "../../ChangeableProperty";
+import useFormHandler from "../../../CustomHooks/useFormHandler";
+import DataValidationService from "../../../services/validation-service";
+import $api from "../../../http/axios-client";
 
-export default function GroupHeader() {
+export default function GroupHeader({ groupId }: { groupId: string }) {
   const groupData = useGroupsStore((state) => state.groupData);
+  const fetchGroupData = useGroupsStore((state) => state.fetchGroupData);
+
+  // Name edit functionality
+  type GroupName = { groupName: string };
+  const groupNamePut = async (data: GroupName) => {
+    await $api.put(`/groups/${groupId}`, {
+      type: "name",
+      name: data.groupName,
+    });
+    await fetchGroupData(groupId);
+  };
+  const groupNameHandler = useFormHandler<GroupName>({
+    validation: (val) =>
+      DataValidationService.checkName(val.groupName, "group name"),
+    defaultValues: { groupName: groupData?.name },
+    onSubmit: groupNamePut,
+  });
+
+  // Description edit functionality
+  type GroupDescription = { groupDescription: string };
+  const groupDescriptionPut = async (data: GroupDescription) => {
+    await $api.put(`/groups/${groupId}`, {
+      type: "description",
+      name: data.groupDescription,
+    });
+    await fetchGroupData(groupId);
+  };
+  const groupDescriptionHandler = useFormHandler<GroupDescription>({
+    validation: (val) =>
+      DataValidationService.checkName(
+        val.groupDescription,
+        "group description"
+      ),
+    defaultValues: { groupDescription: groupData?.description },
+    onSubmit: groupDescriptionPut,
+  });
 
   return (
     <div className="group-header">
-      <h1>{groupData?.name}</h1>
+      <h1>
+        <form
+          onSubmit={groupNameHandler.form.handleSubmit(
+            groupNameHandler.submitForm
+          )}
+        >
+          <ChangeableProperty
+            defaultValues={[groupData?.name]}
+            editMode={groupNameHandler.editMode}
+            names={["groupName"]}
+            formRegister={groupNameHandler.form.register}
+            error={groupNameHandler.error}
+          />
+          <EditBox
+            hoverText="Edit Group Name"
+            editMode={groupNameHandler.editMode}
+            onClick={() => groupNameHandler.setEditMode(true)}
+          />
+        </form>
+      </h1>
+      <p className="group-error-field">{groupNameHandler.error}</p>
+
       <div className="stats-panel">
         <p>Group</p>
         <div className="divider" />
