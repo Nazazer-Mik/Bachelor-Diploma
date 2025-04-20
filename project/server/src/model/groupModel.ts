@@ -23,10 +23,13 @@ export default class GroupModel {
     return result.rows[0];
   }
 
-  static async getMembersNumber(id: number): Promise<number> {
+  static async getMembersNumber(id: number, search = ""): Promise<number> {
     const result = await pool.query(
-      "SELECT COUNT(*) FROM group_members WHERE group_id_fk = $1;",
-      [id]
+      `SELECT COUNT(*)
+       FROM group_members gm
+       INNER JOIN users u on u.id = gm.user_id_fk
+       WHERE gm.group_id_fk = $1 AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%';`,
+      [id, search]
     );
     return result.rows[0].count;
   }

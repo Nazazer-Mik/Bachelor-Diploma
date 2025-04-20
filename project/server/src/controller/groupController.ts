@@ -53,6 +53,10 @@ export default class GroupController {
         page,
         search
       );
+      const membersNumberWithSearch = await GroupModel.getMembersNumber(
+        groupId,
+        search
+      );
 
       res.status(200).json({
         name: groupData.name,
@@ -61,7 +65,7 @@ export default class GroupController {
         ownersNumber,
         lastModified: groupData.last_modified,
         members,
-        totalPages: Math.ceil(membersNumber / MEMBERS_PER_PAGE),
+        totalPages: Math.ceil(membersNumberWithSearch / MEMBERS_PER_PAGE),
       });
     } catch (e) {
       console.log(e);
