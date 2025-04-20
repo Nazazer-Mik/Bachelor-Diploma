@@ -33,6 +33,24 @@ export default class GroupController {
     }
   }
 
+  static async createOne(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { name, description } = req.body;
+
+      if (!name || !description) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      // await GroupModel.createGroup(name, description);
+      // Add user to the group as owner.
+
+      res.send("OK");
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
   static async getOne(req: Request, res: Response, next: NextFunction) {
     const MEMBERS_PER_PAGE = 10;
 

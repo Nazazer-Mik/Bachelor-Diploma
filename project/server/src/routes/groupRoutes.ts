@@ -4,6 +4,7 @@ import GroupController from "../controller/groupController";
 const router = Router();
 
 router.get("/", GroupController.getAll);
+router.post("/", GroupController.createOne);
 router.get("/:id", GroupController.getOne);
 router.put("/:id", GroupController.updateOne);
 router.get("/:id/not-members", GroupController.getNotMembers);

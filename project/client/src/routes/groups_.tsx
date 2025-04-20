@@ -84,8 +84,10 @@ function RouteComponent() {
     formState: { errors, isSubmitted },
   } = useForm<GroupFormInputs>();
   const addGroupPost = async (data: GroupFormInputs) => {
-    console.log("Add New Group Post!");
-    console.log(data);
+    await $api.post("/groups", {
+      name: data.name,
+      description: data.description,
+    });
 
     await fetchGroups();
     setOpen(false);
@@ -139,7 +141,7 @@ function RouteComponent() {
               value=""
               onChange={() => {}}
               placeholder="Informative Name..."
-              formProps={register("name", { required: true, minLength: 2 })}
+              formProps={register("name", { required: true })}
               showError={Boolean(isSubmitted && errors.name)}
             />
           </ModalWindowRow>
@@ -152,7 +154,6 @@ function RouteComponent() {
               placeholder="This group was created for..."
               formProps={register("description", {
                 required: true,
-                minLength: 2,
               })}
               showError={Boolean(isSubmitted && errors.description)}
             />
@@ -160,8 +161,7 @@ function RouteComponent() {
 
           {isSubmitted && (errors.name || errors.description) && (
             <p className="group-creation-error">
-              {errors.name ? "Name" : "Description"} should contain at least 2
-              letters.
+              Please fill the {errors.name ? "Name" : "Description"} field.
             </p>
           )}
         </form>
