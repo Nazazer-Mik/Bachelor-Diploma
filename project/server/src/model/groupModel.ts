@@ -23,6 +23,10 @@ export default class GroupModel {
     return result.rows[0];
   }
 
+  static async deleteOne(id: number) {
+    await pool.query("DELETE FROM groups WHERE id = $1;", [id]);
+  }
+
   static async getMembersNumber(id: number, search = ""): Promise<number> {
     const result = await pool.query(
       `SELECT COUNT(*)

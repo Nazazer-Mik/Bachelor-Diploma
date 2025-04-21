@@ -216,4 +216,31 @@ export default class GroupController {
       next(e);
     }
   }
+
+  static async deleteOne(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const groupId = Number(req.params.id);
+      const user = req.user as SafeUser;
+
+      if (!groupId) {
+        throw ValidationError.InvalidReqParams();
+      }
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      const membersNumber = await GroupModel.getMembersNumber(groupId);
+
+      if (!membersNumber) {
+        await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
+      }
+
+      await GroupModel.deleteOne(groupId);
+
+      res.send("OK");
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
 }
