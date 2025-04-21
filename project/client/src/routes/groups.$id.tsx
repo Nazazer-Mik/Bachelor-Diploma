@@ -50,7 +50,6 @@ function RouteComponent() {
     enc.Base64.stringify(enc.Hex.parse(Route.useParams().id)),
     selfEmail
   ).toString(enc.Utf8);
-  console.log(groupId);
 
   const members = useGroupsStore((state) => state.members);
 
