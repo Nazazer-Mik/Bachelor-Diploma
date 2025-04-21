@@ -40,7 +40,7 @@ ALTER TABLE "users" ALTER COLUMN "created" SET DEFAULT NOW();
 
 CREATE TABLE "group_members" (
 	"group_id_fk" BIGINT NOT NULL REFERENCES groups(id),
-	"user_id_fk" BIGINT NOT NULL REFERENCES users(id),
+	"user_id_fk" BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
 	"is_owner" BOOLEAN NOT NULL DEFAULT '0',
     PRIMARY KEY("group_id_fk", "user_id_fk")
 );

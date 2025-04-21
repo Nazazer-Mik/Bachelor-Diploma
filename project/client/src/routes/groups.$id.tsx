@@ -33,6 +33,8 @@ import AddMemberWindow from "../components/GroupComponents/AddMemberWindow";
 import GroupHeader from "../components/GroupComponents/GroupHeader";
 import FlowerIcon from "../components/FlowerIcon";
 import PagePanel from "../components/PagePanel";
+import DeleteGroupIcon from "../components/GroupComponents/DeleteGroupIcon";
+import RemoveGroupWindow from "../components/GroupComponents/RemoveGroupWindow";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -116,8 +118,12 @@ function RouteComponent() {
     setRemoveWindowOpen(true);
   };
 
+  // REMOVE GROUP TOOLS
+  const [removeGroupWindowOpen, setRemoveGroupWindowOpen] = useState(false);
+
   return (
     <div className="group">
+      <DeleteGroupIcon onClick={() => setRemoveGroupWindowOpen(true)} />
       <GroupHeader groupId={groupId} />
       <div className="control-panel">
         <TableButton
@@ -209,6 +215,11 @@ function RouteComponent() {
         groupId={groupId}
         open={removeWindowOpen}
         setOpen={setRemoveWindowOpen}
+      />
+      <RemoveGroupWindow
+        open={removeGroupWindowOpen}
+        setOpen={setRemoveGroupWindowOpen}
+        groupId={groupId}
       />
     </div>
   );

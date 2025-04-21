@@ -5,6 +5,7 @@ import ChangeableProperty from "../../ChangeableProperty";
 import useFormHandler from "../../../CustomHooks/useFormHandler";
 import DataValidationService from "../../../services/validation-service";
 import $api from "../../../http/axios-client";
+import { ReactNode } from "react";
 
 export default function GroupHeader({ groupId }: { groupId: string }) {
   const groupData = useGroupsStore((state) => state.groupData);

@@ -1,0 +1,20 @@
+.group {
+  .delete-group {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    button {
+      box-shadow: none;
+      background-color: var(--error);
+      filter: brightness(80%) grayscale(20%);
+
+      font-size: 0.9em;
+      padding: 5px 10px;
+
+      &:hover {
+        filter: brightness(90%);
+      }
+    }
+  }
+}
