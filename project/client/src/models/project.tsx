@@ -60,6 +60,7 @@ export class Project {
         title={p.name}
         description={p.description}
         dueDate={p.getConciseDate()}
+        key={p.id}
       />
     ));
   }

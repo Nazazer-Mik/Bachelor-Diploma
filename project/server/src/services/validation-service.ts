@@ -3,7 +3,7 @@ import UserDTO from "../dtos/userDTO";
 import ValidationError from "../exceptions/validation-error";
 
 const nameRegExp = /^[A-Za-z\s]{2,}$/;
-const textRegExp = /^.{2,}$/;
+const textRegExp = /^.{2,}$/s;
 const roleRegExp = /^[A-Za-z0-9\s]{2,}$/;
 
 const emailRegExp =

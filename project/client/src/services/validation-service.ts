@@ -1,7 +1,7 @@
 import ValidationError from "../exceptions/validation-error";
 
 const nameRegExp = /^[A-Za-z\s]{2,}$/;
-const textRegExp = /^.{2,}$/;
+const textRegExp = /^.{2,}$/s;
 
 const emailRegExp =
   /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
@@ -29,8 +29,8 @@ export default class DataValidationService {
     }
   }
 
-  static checkText(name: string, part: string) {
-    if (!name.match(textRegExp)) {
+  static checkText(text: string, part: string) {
+    if (!text.match(textRegExp)) {
       throw ValidationError.InvalidUserField(
         `Please check the format of the ${part}.`
       );

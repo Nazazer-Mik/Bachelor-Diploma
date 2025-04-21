@@ -5,7 +5,7 @@ import ChangeableProperty from "../../ChangeableProperty";
 import useFormHandler from "../../../CustomHooks/useFormHandler";
 import DataValidationService from "../../../services/validation-service";
 import $api from "../../../http/axios-client";
-import { ReactNode } from "react";
+import { useEffect } from "react";
 
 export default function GroupHeader({ groupId }: { groupId: string }) {
   const groupData = useGroupsStore((state) => state.groupData);
@@ -45,6 +45,14 @@ export default function GroupHeader({ groupId }: { groupId: string }) {
     defaultValues: { groupDescription: groupData?.description },
     onSubmit: groupDescriptionPut,
   });
+
+  // Getting rid of stale defaultValues as they are not automatically updated
+  useEffect(() => {
+    groupNameHandler.form.reset({ groupName: groupData?.name });
+    groupDescriptionHandler.form.reset({
+      groupDescription: groupData?.description,
+    });
+  }, [groupData]);
 
   return (
     <div className="group-header">
@@ -87,7 +95,7 @@ export default function GroupHeader({ groupId }: { groupId: string }) {
         >
           <div>
             <h3>Description:</h3>
-            <p>
+            <div className="desc-p">
               <ChangeableProperty
                 defaultValues={[groupData?.description || ""]}
                 editMode={groupDescriptionHandler.editMode}
@@ -96,7 +104,7 @@ export default function GroupHeader({ groupId }: { groupId: string }) {
                 error={groupDescriptionHandler.error}
                 fieldType="textarea"
               />
-            </p>
+            </div>
           </div>
           <EditBox
             hoverText="Edit Group Description"

@@ -28,6 +28,7 @@ export default function ChangeableProperty({
               defaultValue={defaultValues[i]}
               required={true}
               style={{ borderColor: error ? "#cd0000" : "#dfe0e0" }}
+              key={defaultValues[i]}
             />
           ) : (
             <textarea
@@ -35,6 +36,7 @@ export default function ChangeableProperty({
               defaultValue={defaultValues[i]}
               required={true}
               style={{ borderColor: error ? "#cd0000" : "#dfe0e0" }}
+              key={defaultValues[i]}
             />
           )
         )

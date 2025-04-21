@@ -209,6 +209,7 @@ export default class GroupController {
         "group " + updateField
       );
       await GroupModel.updateField(groupId, updateField, updateValue);
+      await GroupModel.updateLastModified(groupId);
 
       res.send("OK");
     } catch (e) {

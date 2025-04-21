@@ -64,6 +64,7 @@ function RouteComponent() {
               description={p.description}
               dueDate={p.getConciseDate()}
               color="dead"
+              key={p.id}
             >
               <span className="decision">
                 <hr />

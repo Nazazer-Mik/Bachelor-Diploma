@@ -32,6 +32,7 @@ export default function PagePanel({
         <div
           onClick={() => setPage(i)}
           className={i === currentPage ? "current" : ""}
+          key={i}
         >
           {i}
         </div>

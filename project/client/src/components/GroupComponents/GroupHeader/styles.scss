@@ -84,7 +84,7 @@
         font-weight: 700;
       }
 
-      p {
+      .desc-p {
         font-family: "Open Sans", sans-serif;
         font-weight: 500;
       }
@@ -97,7 +97,7 @@
         flex-wrap: nowrap;
         gap: 50px;
 
-        div {
+        & > div {
           width: fit-content;
 
           &:last-child {

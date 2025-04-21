@@ -28,7 +28,7 @@ export default function SimpleTable({
     <>
       <th></th>
       {headings.map((h) => (
-        <th>{h}</th>
+        <th key={h}>{h}</th>
       ))}
     </>
   );
@@ -48,7 +48,7 @@ export default function SimpleTable({
             )}
           </td>
           {(idPresent ? row.slice(1, row.length) : row).map((content) => (
-            <td>{content}</td>
+            <td key={content}>{content}</td>
           ))}
         </tr>
       );
