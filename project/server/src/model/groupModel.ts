@@ -119,4 +119,13 @@ export default class GroupModel {
       newValue,
     ]);
   }
+
+  static async createGroup(name: string, description: string) {
+    const res = await pool.query(
+      `INSERT INTO groups(name, description, last_modified) VALUES($1, $2, NOW()) RETURNING id;`,
+      [name, description]
+    );
+
+    return res.rows[0].id;
+  }
 }

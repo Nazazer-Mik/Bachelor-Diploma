@@ -7,6 +7,7 @@ interface ButtonProps {
   innerText: string;
   color?: string;
   onClick: () => void;
+  disabled?: boolean;
 }
 
 export default function TableButton({
@@ -14,6 +15,7 @@ export default function TableButton({
   innerIcon,
   color,
   onClick,
+  disabled = false,
 }: ButtonProps) {
   return (
     <motion.button
@@ -22,6 +24,7 @@ export default function TableButton({
       onClick={onClick}
       whileTap={{ scale: 0.98 }}
       key={innerText.replaceAll(" ", "-")}
+      disabled={disabled}
     >
       {innerIcon}
       <div>{innerText}</div>

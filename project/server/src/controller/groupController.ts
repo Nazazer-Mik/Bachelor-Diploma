@@ -33,16 +33,20 @@ export default class GroupController {
     }
   }
 
-  static async createOne(req: Request, res: Response, next: NextFunction) {
+  static async createOne(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const { name, description } = req.body;
+      const user = req.user as SafeUser;
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
 
       if (!name || !description) {
         throw ValidationError.InvalidReqParams();
       }
 
-      // await GroupModel.createGroup(name, description);
-      // Add user to the group as owner.
+      const id = await GroupModel.createGroup(name, description);
+      await GroupModel.addMember(id, userId, true);
 
       res.send("OK");
     } catch (e) {

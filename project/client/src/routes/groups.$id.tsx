@@ -122,8 +122,9 @@ function RouteComponent() {
       <div className="control-panel">
         <TableButton
           innerIcon={<FaPlus />}
-          innerText="Add Users"
+          innerText="Add Members"
           onClick={() => setCreateWindowOpen(true)}
+          disabled={members.length === 0}
         />
         <TableButton
           innerIcon={<FaPlus />}

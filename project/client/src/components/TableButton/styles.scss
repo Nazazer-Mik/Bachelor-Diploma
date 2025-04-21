@@ -37,4 +37,15 @@
   &:active {
     box-shadow: none;
   }
+
+  &:disabled {
+    filter: grayscale(100%);
+    box-shadow: none;
+    cursor: not-allowed;
+
+    &:hover {
+      box-shadow: none;
+      filter: grayscale(100%);
+    }
+  }
 }

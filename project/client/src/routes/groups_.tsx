@@ -89,7 +89,8 @@ function RouteComponent() {
       description: data.description,
     });
 
-    await fetchGroups();
+    const newGroups = await fetchGroups();
+    setGroups(newGroups);
     setOpen(false);
     reset();
   };
