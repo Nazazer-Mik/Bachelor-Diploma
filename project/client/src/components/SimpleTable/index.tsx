@@ -9,6 +9,8 @@ import {
   Router,
   useNavigate,
 } from "@tanstack/react-router";
+import useAuthStore from "../../store/authStore";
+import { AES, format, enc } from "crypto-js";
 
 interface SimpleTableProps {
   headings: string[];
@@ -33,11 +35,21 @@ export default function SimpleTable({
     </>
   );
 
+  // Taking email as a password for AES
+  const selfEmail = useAuthStore((state) => state.user?.email) || "";
+
   const wrapContents = () =>
     data &&
     data.map((row) => {
       return (
-        <tr key={row[0]} onClick={() => navigate({ to: `${row[0]}` })}>
+        <tr
+          key={row[0]}
+          onClick={() =>
+            navigate({
+              to: `${enc.Hex.stringify(enc.Base64.parse(AES.encrypt(row[0], selfEmail).toString()))}`,
+            })
+          }
+        >
           <td className="logo">
             {useInitials ? (
               <div className="initials">

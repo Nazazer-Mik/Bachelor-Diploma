@@ -35,14 +35,23 @@ import FlowerIcon from "../components/FlowerIcon";
 import PagePanel from "../components/PagePanel";
 import DeleteGroupIcon from "../components/GroupComponents/DeleteGroupIcon";
 import RemoveGroupWindow from "../components/GroupComponents/RemoveGroupWindow";
+import useAuthStore from "../store/authStore";
+import { AES, format, enc } from "crypto-js";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
+  const selfEmail = useAuthStore((state) => state.user?.email) || "";
+
   // PAGE CONFIGURATION
-  const groupId = Route.useParams().id;
+  const groupId = AES.decrypt(
+    enc.Base64.stringify(enc.Hex.parse(Route.useParams().id)),
+    selfEmail
+  ).toString(enc.Utf8);
+  console.log(groupId);
+
   const members = useGroupsStore((state) => state.members);
 
   const pageOptions = useGroupsStore((state) => state.pageOptions);

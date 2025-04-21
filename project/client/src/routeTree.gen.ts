@@ -21,6 +21,7 @@ import { Route as GroupsImport } from "./routes/groups_";
 import { Route as ArchiveImport } from "./routes/archive";
 import { Route as AuthenticationImport } from "./routes/_authentication";
 import { Route as IndexImport } from "./routes/index";
+import { Route as UsersIdImport } from "./routes/users.$id";
 import { Route as GroupsIdImport } from "./routes/groups.$id";
 import { Route as AuthenticationRegistrationImport } from "./routes/_authentication.registration";
 import { Route as AuthenticationLoginImport } from "./routes/_authentication.login";
@@ -84,6 +85,12 @@ const IndexRoute = IndexImport.update({
   id: "/",
   path: "/",
   getParentRoute: () => rootRoute,
+} as any);
+
+const UsersIdRoute = UsersIdImport.update({
+  id: "/$id",
+  path: "/$id",
+  getParentRoute: () => UsersRoute,
 } as any);
 
 const GroupsIdRoute = GroupsIdImport.update({
@@ -201,6 +208,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof GroupsIdImport;
       parentRoute: typeof rootRoute;
     };
+    "/users/$id": {
+      id: "/users/$id";
+      path: "/$id";
+      fullPath: "/users/$id";
+      preLoaderRoute: typeof UsersIdImport;
+      parentRoute: typeof UsersImport;
+    };
   }
 }
 
@@ -220,6 +234,16 @@ const AuthenticationRouteWithChildren = AuthenticationRoute._addFileChildren(
   AuthenticationRouteChildren
 );
 
+interface UsersRouteChildren {
+  UsersIdRoute: typeof UsersIdRoute;
+}
+
+const UsersRouteChildren: UsersRouteChildren = {
+  UsersIdRoute: UsersIdRoute,
+};
+
+const UsersRouteWithChildren = UsersRoute._addFileChildren(UsersRouteChildren);
+
 export interface FileRoutesByFullPath {
   "/": typeof IndexRoute;
   "": typeof AuthenticationRouteWithChildren;
@@ -230,10 +254,11 @@ export interface FileRoutesByFullPath {
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
-  "/users": typeof UsersRoute;
+  "/users": typeof UsersRouteWithChildren;
   "/login": typeof AuthenticationLoginRoute;
   "/registration": typeof AuthenticationRegistrationRoute;
   "/groups/$id": typeof GroupsIdRoute;
+  "/users/$id": typeof UsersIdRoute;
 }
 
 export interface FileRoutesByTo {
@@ -246,10 +271,11 @@ export interface FileRoutesByTo {
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
-  "/users": typeof UsersRoute;
+  "/users": typeof UsersRouteWithChildren;
   "/login": typeof AuthenticationLoginRoute;
   "/registration": typeof AuthenticationRegistrationRoute;
   "/groups/$id": typeof GroupsIdRoute;
+  "/users/$id": typeof UsersIdRoute;
 }
 
 export interface FileRoutesById {
@@ -263,10 +289,11 @@ export interface FileRoutesById {
   "/projects": typeof ProjectsRoute;
   "/reporting": typeof ReportingRoute;
   "/support": typeof SupportRoute;
-  "/users": typeof UsersRoute;
+  "/users": typeof UsersRouteWithChildren;
   "/_authentication/login": typeof AuthenticationLoginRoute;
   "/_authentication/registration": typeof AuthenticationRegistrationRoute;
   "/groups/$id": typeof GroupsIdRoute;
+  "/users/$id": typeof UsersIdRoute;
 }
 
 export interface FileRouteTypes {
@@ -284,7 +311,8 @@ export interface FileRouteTypes {
     | "/users"
     | "/login"
     | "/registration"
-    | "/groups/$id";
+    | "/groups/$id"
+    | "/users/$id";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
@@ -299,7 +327,8 @@ export interface FileRouteTypes {
     | "/users"
     | "/login"
     | "/registration"
-    | "/groups/$id";
+    | "/groups/$id"
+    | "/users/$id";
   id:
     | "__root__"
     | "/"
@@ -314,7 +343,8 @@ export interface FileRouteTypes {
     | "/users"
     | "/_authentication/login"
     | "/_authentication/registration"
-    | "/groups/$id";
+    | "/groups/$id"
+    | "/users/$id";
   fileRoutesById: FileRoutesById;
 }
 
@@ -328,7 +358,7 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute;
   ReportingRoute: typeof ReportingRoute;
   SupportRoute: typeof SupportRoute;
-  UsersRoute: typeof UsersRoute;
+  UsersRoute: typeof UsersRouteWithChildren;
   GroupsIdRoute: typeof GroupsIdRoute;
 }
 
@@ -342,7 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   ReportingRoute: ReportingRoute,
   SupportRoute: SupportRoute,
-  UsersRoute: UsersRoute,
+  UsersRoute: UsersRouteWithChildren,
   GroupsIdRoute: GroupsIdRoute,
 };
 
@@ -401,7 +431,10 @@ export const routeTree = rootRoute
       "filePath": "support.tsx"
     },
     "/users": {
-      "filePath": "users.tsx"
+      "filePath": "users.tsx",
+      "children": [
+        "/users/$id"
+      ]
     },
     "/_authentication/login": {
       "filePath": "_authentication.login.tsx",
@@ -413,6 +446,10 @@ export const routeTree = rootRoute
     },
     "/groups/$id": {
       "filePath": "groups.$id.tsx"
+    },
+    "/users/$id": {
+      "filePath": "users.$id.tsx",
+      "parent": "/users"
     }
   }
 }

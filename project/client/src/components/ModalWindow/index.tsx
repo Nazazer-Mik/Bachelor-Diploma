@@ -31,7 +31,7 @@ export function ModalWindow({
 
   return ReactDom.createPortal(
     <>
-      <div className="modal-window-overlay" />
+      <div className="modal-window-overlay" onClick={onClose} />
       <div className={`modal-window ${type} ${darkMode ? "dark" : ""}`}>
         <div className="top-part">
           <h3>{title}</h3>

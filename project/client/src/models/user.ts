@@ -25,3 +25,8 @@ export interface SimpleUser {
   name: string;
   avatar: ReactNode;
 }
+
+export interface UserDataFull extends UserDataSafe {
+  created: string;
+  organizationId: string;
+}

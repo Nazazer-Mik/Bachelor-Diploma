@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 import "../styles/users.scss";
 import TopBar from "../components/TopBar";
 import SimpleTable from "../components/SimpleTable";
@@ -30,38 +30,41 @@ function RouteComponent() {
   }, [pageSettings, search]);
 
   return (
-    <div className="users">
-      <TopBar color="secondary" search={search} setSearch={setSearch} />
+    <>
+      <div className="users">
+        <TopBar color="secondary" search={search} setSearch={setSearch} />
+        <Outlet />
 
-      <div className="table-container">
-        <div className="sort-bar">
-          <SortBox
-            name="Sort By"
-            options={["First Name", "Last Name", "Join date"]}
-            property={pageSettings.sort}
-            setProperty={setSortBy}
-          />
-          <SortBox
-            name="Users per page"
-            options={["10", "20", "30", "50"]}
-            property={String(pageSettings.pageSize)}
-            setProperty={setPageSize}
-          />
-        </div>
-        <div className="user-container">
-          <SimpleTable
-            headings={["Full Name", "Email address", "Role"]}
-            data={users}
-            useInitials={false}
-            idPresent={true}
-          />
-          <PagePanel
-            currentPage={pageSettings.pageNumber}
-            totalPages={maxPages}
-            setPage={setPageNumber}
-          />
+        <div className="table-container">
+          <div className="sort-bar">
+            <SortBox
+              name="Sort By"
+              options={["First Name", "Last Name", "Join date"]}
+              property={pageSettings.sort}
+              setProperty={setSortBy}
+            />
+            <SortBox
+              name="Users per page"
+              options={["10", "20", "30", "50"]}
+              property={String(pageSettings.pageSize)}
+              setProperty={setPageSize}
+            />
+          </div>
+          <div className="user-container">
+            <SimpleTable
+              headings={["Full Name", "Email address", "Role"]}
+              data={users}
+              useInitials={false}
+              idPresent={true}
+            />
+            <PagePanel
+              currentPage={pageSettings.pageNumber}
+              totalPages={maxPages}
+              setPage={setPageNumber}
+            />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
