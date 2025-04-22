@@ -19,6 +19,7 @@ import {
   validatePassword,
   validateRole,
 } from "../services/formValidation";
+import PasswordEye from "../components/PasswordEye";
 
 export const Route = createFileRoute("/profile")({
   component: RouteComponent,
@@ -34,6 +35,9 @@ function RouteComponent() {
   }, [user, organization]);
 
   // Password Change Tools
+  const [passwordShow, setPasswordShow] = useState(false);
+  const [passwordRepeatShow, setPasswordRepeatShow] = useState(false);
+
   type PasswordInputs = {
     password: string;
     repeat: string;
@@ -183,31 +187,42 @@ function RouteComponent() {
             <div className="password-container">
               <div>
                 <label htmlFor="password-first">New Password</label>
-                <input
-                  type="password"
-                  id="password-first"
-                  {...passwordHandler.form.register("password")}
-                  required={true}
-                  style={{
-                    borderColor: passwordHandler.error ? "#cd0000" : "#dfe0e0",
-                  }}
-                />
+                <div className="password-input-wrapper">
+                  <input
+                    type={passwordShow ? "text" : "password"}
+                    id="password-first"
+                    {...passwordHandler.form.register("password")}
+                    required={true}
+                    style={{
+                      borderColor: passwordHandler.error
+                        ? "#cd0000"
+                        : "#dfe0e0",
+                    }}
+                  />
+                  <PasswordEye open={passwordShow} setOpen={setPasswordShow} />
+                </div>
               </div>
 
               <div>
                 <label htmlFor="password-repeat">Confirm Password</label>
-                <input
-                  type="password"
-                  id="password-repeat"
-                  {...passwordHandler.form.register("repeat")}
-                  required={true}
-                  style={{
-                    borderColor:
-                      passwordHandler.error === passwordErrorMsg
-                        ? "#cd0000"
-                        : "#dfe0e0",
-                  }}
-                />
+                <div className="password-input-wrapper">
+                  <input
+                    type={passwordRepeatShow ? "text" : "password"}
+                    id="password-repeat"
+                    {...passwordHandler.form.register("repeat")}
+                    required={true}
+                    style={{
+                      borderColor:
+                        passwordHandler.error === passwordErrorMsg
+                          ? "#cd0000"
+                          : "#dfe0e0",
+                    }}
+                  />
+                  <PasswordEye
+                    open={passwordRepeatShow}
+                    setOpen={setPasswordRepeatShow}
+                  />
+                </div>
               </div>
 
               <p className="error-field">{passwordHandler.error}</p>

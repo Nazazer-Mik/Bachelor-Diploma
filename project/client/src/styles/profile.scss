@@ -157,6 +157,22 @@ $editbox-right: 0px;
         column-gap: 15px;
         margin-bottom: 0;
 
+        .password-input-wrapper {
+          position: relative;
+
+          input {
+            padding-right: 40px;
+            width: 90%;
+          }
+
+          .password-eye {
+            position: absolute;
+            right: 12.5%;
+            top: 50%;
+            transform: translateY(-50%);
+          }
+        }
+
         div:first-child {
           grid-area: password;
         }
