@@ -62,9 +62,31 @@ export default class UserController {
         throw DBError.NotFound();
       }
 
+      const approved = await CredentialsModel.checkApproved(
+        userData[0].email_fk as string
+      );
+
       const userDTO = new UserDTO(userData[0]);
 
-      res.status(200).json(userDTO.toFull());
+      res.status(200).json({ ...userDTO.toFull(), approved });
+    } catch (e) {
+      console.log(e);
+      next(e);
+    }
+  }
+
+  static async approve(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const id = req.params.id;
+
+      const userData = await UserModel.getById(id);
+      if (userData.length === 0) {
+        throw DBError.NotFound();
+      }
+
+      await CredentialsModel.approve(userData[0].email_fk as string);
+
+      res.send("OK");
     } catch (e) {
       console.log(e);
       next(e);

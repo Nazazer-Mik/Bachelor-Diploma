@@ -18,13 +18,14 @@ export const Route = createFileRoute("/users/$id")({
 function RouteComponent() {
   const encodedId = Route.useParams().id;
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
+  const decodedId = URLEncryption.decryptPart(encodedId, selfEmail);
 
-  const [userData, setUserData] = useState<UserDataFull>();
+  const [userData, setUserData] = useState<
+    UserDataFull & { approved: boolean }
+  >();
   const { showPopup } = usePopup();
 
   const loadUserData = async () => {
-    const decodedId = URLEncryption.decryptPart(encodedId, selfEmail);
-
     const res = await $api.get(`/users/${decodedId}`);
     setUserData(res.data);
   };
@@ -33,6 +34,17 @@ function RouteComponent() {
     if (userData?.email) {
       navigator.clipboard.writeText(userData.email);
       showPopup("Email copied to the clipboard!");
+    }
+  };
+
+  const approveUser = async () => {
+    try {
+      await $api.post(`/users/${decodedId}/approve`);
+      await loadUserData();
+      showPopup("User approved! They can now sign in.", "success");
+    } catch (e) {
+      console.log(e);
+      showPopup("Unexpected error occured.", "error");
     }
   };
 
@@ -63,12 +75,16 @@ function RouteComponent() {
           </p>
         </div>
 
-        <div className="user-footer">
-          <p>
-            This user is new. Would you like to grant them access to the system?
-          </p>
-          <Check />
-        </div>
+        {!userData?.approved && (
+          <div className="user-footer">
+            <p>
+              This user is new. Would you like to grant them access to the
+              system?
+            </p>
+            <Check onClick={approveUser} />
+          </div>
+        )}
+
         <Link to="/users" className="close">
           <CgClose />
         </Link>

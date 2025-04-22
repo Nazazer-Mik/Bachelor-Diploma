@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function Check() {
+export default function Check({ onClick }: { onClick: () => void }) {
   return (
     <svg
       version="1.1"
@@ -12,6 +12,7 @@ export default function Check() {
       height="122.88px"
       viewBox="0 0 122.881 122.88"
       enable-background="new 0 0 122.881 122.88"
+      onClick={onClick}
     >
       <g>
         <path

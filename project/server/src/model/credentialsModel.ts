@@ -8,6 +8,7 @@ export interface Credentials {
   refreshToken?: string;
   activationLink?: string;
   active?: boolean;
+  approved?: boolean;
 }
 
 export default class CredentialsModel {
@@ -86,6 +87,22 @@ export default class CredentialsModel {
     await pool.query(
       "UPDATE users SET first_name=$2, last_name=$3 WHERE email_fk=$1;",
       [email, newFirstName, newLastName]
+    );
+  }
+
+  static async checkApproved(email: string) {
+    const res = await pool.query(
+      "SELECT approved FROM credentials WHERE email = $1;",
+      [email]
+    );
+
+    return res.rows[0].approved;
+  }
+
+  static async approve(email: string) {
+    await pool.query(
+      "UPDATE credentials SET approved = TRUE WHERE email = $1;",
+      [email]
     );
   }
 }

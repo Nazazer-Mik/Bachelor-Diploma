@@ -11,6 +11,7 @@ CREATE TABLE "credentials" (
 	"refresh_token" TEXT,
 	"activationLink" TEXT,
 	"active" BOOLEAN DEFAULT "false"
+	"approved" BOOLEAN DEFAULT "false"
 );
 
 

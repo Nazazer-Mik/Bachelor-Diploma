@@ -121,6 +121,11 @@ export default class AuthenticationController {
         throw ApiError.EmailNotVerified();
       }
 
+      // Check user is approved by org
+      if (!record.approved) {
+        throw ApiError.AccountNotApproved();
+      }
+
       // Get user data
       const userDTO = new UserDTO(
         (await UserModel.getByEmail(credentialsDTO.email))[0]
