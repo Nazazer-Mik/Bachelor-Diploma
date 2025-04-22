@@ -6,6 +6,7 @@ import $api from "../http/axios-client";
 import { AxiosError } from "axios";
 import { UserDataSafe } from "../models/user";
 import useAuthStore from "../store/authStore";
+import PasswordEye from "../components/PasswordEye";
 
 type Inputs = {
   email: string;
@@ -22,6 +23,8 @@ function RouteComponent() {
   const navigate = useNavigate({ from: "/login" });
   const login = useAuthStore((state) => state.login);
 
+  const [showPassword, setShowPassword] = useState(false);
+
   const processLogin = async (data: Inputs) => {
     const result = await login(data.email, data.password);
     setError(result);
@@ -35,13 +38,22 @@ function RouteComponent() {
     <>
       <h1>Sign in</h1>
       <div className="form-container">
-        <form autoComplete="on" onSubmit={handleSubmit(processLogin)}>
-          <input type="email" placeholder="Email" {...register("email")} />
+        <form autoComplete="off" onSubmit={handleSubmit(processLogin)}>
           <input
-            type="password"
-            placeholder="Password"
-            {...register("password")}
+            type="email"
+            placeholder="Email"
+            {...register("email")}
+            autoComplete="current-email"
           />
+          <div className="password-input-wrapper">
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              {...register("password")}
+              autoComplete="current-password"
+            />
+            <PasswordEye open={showPassword} setOpen={setShowPassword} />
+          </div>
           <div className="password-reset">
             <Link to="/password-reset">Forgot password</Link>
           </div>

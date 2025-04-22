@@ -143,6 +143,21 @@
         }
       }
 
+      .password-input-wrapper {
+        position: relative;
+
+        input {
+          padding-right: 40px;
+        }
+
+        .password-eye {
+          position: absolute;
+          right: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+      }
+
       .action-button {
         display: flex;
         justify-content: center;
