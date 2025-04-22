@@ -31,7 +31,7 @@ import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow
 import useGroupsStore from "../store/groupsStore";
 import AddMemberWindow from "../components/GroupComponents/AddMemberWindow";
 import GroupHeader from "../components/GroupComponents/GroupHeader";
-import FlowerIcon from "../components/FlowerIcon";
+import FlowerIcon from "../components/SVG/FlowerIcon";
 import PagePanel from "../components/PagePanel";
 import DeleteGroupIcon from "../components/GroupComponents/DeleteGroupIcon";
 import RemoveGroupWindow from "../components/GroupComponents/RemoveGroupWindow";

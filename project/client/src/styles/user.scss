@@ -86,6 +86,34 @@
   }
 
   .user-footer {
+    margin-top: min(5vh, 5vw);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 10px;
+    flex-wrap: nowrap;
+    gap: 25px;
+
+    p {
+      font-family: "Public Sans", sans-serif;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    svg {
+      fill: var(--secondary);
+      max-width: 25px;
+      max-height: 25px;
+      cursor: pointer;
+
+      transition: all 0.3s ease;
+      box-shadow: 0 0 1px var(--secondary);
+
+      &:hover {
+        box-shadow: 0 0 5px var(--secondary);
+      }
+    }
   }
 
   .close {

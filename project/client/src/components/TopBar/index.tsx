@@ -6,7 +6,7 @@ import { FaCircleUser } from "react-icons/fa6";
 import { GrUserSettings } from "react-icons/gr";
 import { TbLogout2 } from "react-icons/tb";
 import { motion } from "motion/react";
-import UserIcon from "../UserIcon";
+import UserIcon from "../SVG/UserIcon";
 
 interface TopBarProps {
   color: string;

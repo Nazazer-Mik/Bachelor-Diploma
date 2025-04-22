@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
-import UserIcon from "../components/UserIcon";
+import UserIcon from "../components/SVG/UserIcon";
 import { GroupData, GroupMember } from "../models/group";
 import { SimpleUser } from "../models/user";
 

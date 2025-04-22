@@ -1,7 +1,7 @@
 import { FaRegUserCircle } from "react-icons/fa";
 import "./styles.scss";
 import InitAvatar from "../InitAvatar";
-import UserIcon from "../UserIcon";
+import UserIcon from "../SVG/UserIcon";
 import {
   Link,
   NavigateOptions,

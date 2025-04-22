@@ -5,10 +5,11 @@ import { UserDataFull } from "../models/user";
 import useAuthStore from "../store/authStore";
 import { useEffect, useState } from "react";
 import URLEncryption from "../services/url-encryption-service";
-import UserIcon from "../components/UserIcon";
+import UserIcon from "../components/SVG/UserIcon";
 import { usePopup } from "../CustomHooks/ModalPopup";
 import { CgClose } from "react-icons/cg";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import Check from "../components/SVG/Check";
 
 export const Route = createFileRoute("/users/$id")({
   component: RouteComponent,
@@ -57,11 +58,17 @@ function RouteComponent() {
             </u>
           </p>
           <p>
-            Joined on:{" "}
+            Joined on:
             <u>{new DateExtended(userData?.created).buildWordDate()}</u>
           </p>
         </div>
-        <div className="user-footer"></div>
+
+        <div className="user-footer">
+          <p>
+            This user is new. Would you like to grant them access to the system?
+          </p>
+          <Check />
+        </div>
         <Link to="/users" className="close">
           <CgClose />
         </Link>

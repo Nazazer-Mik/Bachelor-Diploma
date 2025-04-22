@@ -4,7 +4,7 @@ import EditBox from "../components/EditBox";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
-import UserIcon from "../components/UserIcon";
+import UserIcon from "../components/SVG/UserIcon";
 import { useForm } from "react-hook-form";
 import ValidationError from "../exceptions/validation-error";
 import DataValidationService from "../services/validation-service";
