@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import useAuthStore from "../../store/authStore";
 import { AES, format, enc } from "crypto-js";
+import URLEncryption from "../../services/url-encryption-service";
 
 interface SimpleTableProps {
   headings: string[];
@@ -46,7 +47,7 @@ export default function SimpleTable({
           key={row[0]}
           onClick={() =>
             navigate({
-              to: `${enc.Hex.stringify(enc.Base64.parse(AES.encrypt(row[0], selfEmail).toString()))}`,
+              to: `${URLEncryption.encryptPart(row[0], selfEmail)}`,
             })
           }
         >

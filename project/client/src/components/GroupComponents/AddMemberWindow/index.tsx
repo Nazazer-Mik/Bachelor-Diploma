@@ -108,7 +108,7 @@ function AddMemberWindow({
         onChange={setAddMemberSearch}
       />
       <div className="group-selected-users">
-        {[...selectedUsers].map((u) => (
+        {[...selectedUsers]?.map((u) => (
           <SelectedUser
             key={u.name}
             user={u}

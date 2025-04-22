@@ -36,7 +36,7 @@ import PagePanel from "../components/PagePanel";
 import DeleteGroupIcon from "../components/GroupComponents/DeleteGroupIcon";
 import RemoveGroupWindow from "../components/GroupComponents/RemoveGroupWindow";
 import useAuthStore from "../store/authStore";
-import { AES, format, enc } from "crypto-js";
+import URLEncryption from "../services/url-encryption-service";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -46,10 +46,7 @@ function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
 
   // PAGE CONFIGURATION
-  const groupId = AES.decrypt(
-    enc.Base64.stringify(enc.Hex.parse(Route.useParams().id)),
-    selfEmail
-  ).toString(enc.Utf8);
+  const groupId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
 
   const members = useGroupsStore((state) => state.members);
 
@@ -61,8 +58,8 @@ function RouteComponent() {
   const fetchGroupData = useGroupsStore((state) => state.fetchGroupData);
 
   useEffect(() => {
-    fetchGroupData(groupId);
-  }, [pageOptions.currentPage, memberSearchDebounced]);
+    if (selfEmail) fetchGroupData(groupId);
+  }, [pageOptions.currentPage, memberSearchDebounced, selfEmail]);
 
   // TABLE CONFIGURATION
   const [controlledTableSelectState, setControlledTableSelectState] = useState<{
@@ -103,8 +100,8 @@ function RouteComponent() {
   const { showPopup } = usePopup();
 
   useEffect(() => {
-    fetchAvailableUsers(groupId);
-  }, [debouncedNewMemberSearch]);
+    if (selfEmail) fetchAvailableUsers(groupId);
+  }, [debouncedNewMemberSearch, selfEmail]);
 
   // Closing ModalWindow and resetting all search attributes
   const closeModalWindow = () => {
@@ -180,7 +177,7 @@ function RouteComponent() {
                     </Header>
 
                     <Body>
-                      {tableList.map((item) => (
+                      {tableList?.map((item) => (
                         <Row key={item.id} item={item}>
                           <CellSelect item={item} />
                           <Cell>{item.icon}</Cell>
