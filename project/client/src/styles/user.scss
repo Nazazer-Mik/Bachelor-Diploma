@@ -15,9 +15,74 @@
 
   .user-window {
     background-color: var(--light-fresh);
-    padding: 25px 35px;
+    padding: 2.5vw;
     border-radius: 25px;
 
     box-shadow: 0 0 15px var(--light-shade);
+  }
+
+  .user-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+
+    svg {
+      max-width: 10vw;
+      max-height: 10vw;
+    }
+
+    div {
+      padding: 0 7vw;
+      padding-left: 3vw;
+
+      h2 {
+        display: block;
+
+        font-family: "Poppins", sans-serif;
+        font-size: 2.3em;
+        font-weight: 600;
+        color: var(--text-heavy);
+      }
+
+      h3 {
+        font-family: "Public Sans", sans-serif;
+        color: var(--text-shallow);
+        font-size: 1.25em;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .user-body {
+    border-radius: inherit;
+
+    margin-top: 5vh;
+    background-color: var(--light-border);
+    padding: 15px 25px;
+    padding-left: 25px;
+
+    p {
+      font-family: "Inter", sans-serif;
+      color: var(--text-heavy);
+      font-size: 1.15em;
+      font-weight: 500;
+      letter-spacing: 0.7px;
+
+      padding: 5px 0;
+
+      u {
+        padding-left: 10px;
+        cursor: pointer;
+      }
+
+      &:last-child u {
+        text-decoration: none;
+        cursor: text;
+      }
+    }
+  }
+
+  .user-footer {
   }
 }

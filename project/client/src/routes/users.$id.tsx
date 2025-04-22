@@ -5,6 +5,8 @@ import { UserDataFull } from "../models/user";
 import useAuthStore from "../store/authStore";
 import { useEffect, useState } from "react";
 import URLEncryption from "../services/url-encryption-service";
+import UserIcon from "../components/UserIcon";
+import { usePopup } from "../CustomHooks/ModalPopup";
 
 export const Route = createFileRoute("/users/$id")({
   component: RouteComponent,
@@ -15,12 +17,20 @@ function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
 
   const [userData, setUserData] = useState<UserDataFull>();
+  const { showPopup } = usePopup();
 
   const loadUserData = async () => {
     const decodedId = URLEncryption.decryptPart(encodedId, selfEmail);
 
     const res = await $api.get(`/users/${decodedId}`);
     setUserData(res.data);
+  };
+
+  const copyEmail = () => {
+    if (userData?.email) {
+      navigator.clipboard.writeText(userData.email);
+      showPopup("Email copied to the clipboard!");
+    }
   };
 
   useEffect(() => {
@@ -30,8 +40,25 @@ function RouteComponent() {
   return (
     <div className="user-page-container">
       <div className="user-window">
-        <div className="user-header">{userData?.firstName}</div>
-        <div className="user-body">//</div>
+        <div className="user-header">
+          <UserIcon />
+          <div>
+            <h2>{`${userData?.firstName} ${userData?.lastName}`}</h2>
+            <h3>{userData?.role}</h3>
+          </div>
+        </div>
+        <div className="user-body">
+          <p>
+            Email:
+            <u title="Copy Email" onClick={copyEmail}>
+              {userData?.email}
+            </u>
+          </p>
+          <p>
+            Joined on: <u>{userData?.created}</u>
+          </p>
+        </div>
+        <div className="user-footer"></div>
       </div>
     </div>
   );
