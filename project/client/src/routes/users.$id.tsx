@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/user.scss";
 import $api from "../http/axios-client";
 import { UserDataFull } from "../models/user";
@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import URLEncryption from "../services/url-encryption-service";
 import UserIcon from "../components/UserIcon";
 import { usePopup } from "../CustomHooks/ModalPopup";
+import { CgClose } from "react-icons/cg";
+import DateExtended from "../ModifiedClasses/DateExtended";
 
 export const Route = createFileRoute("/users/$id")({
   component: RouteComponent,
@@ -55,10 +57,14 @@ function RouteComponent() {
             </u>
           </p>
           <p>
-            Joined on: <u>{userData?.created}</u>
+            Joined on:{" "}
+            <u>{new DateExtended(userData?.created).buildWordDate()}</u>
           </p>
         </div>
         <div className="user-footer"></div>
+        <Link to="/users" className="close">
+          <CgClose />
+        </Link>
       </div>
     </div>
   );

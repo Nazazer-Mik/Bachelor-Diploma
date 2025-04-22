@@ -10,6 +10,10 @@ class DateExtended extends Date {
   buildStringTime() {
     return `${this.getHours().toString().padStart(2, "0")}:${this.getMinutes().toString().padStart(2, "0")}`;
   }
+
+  buildWordDate() {
+    return `${this.getDate()} ${this.toLocaleString("eng", { month: "long" })} ${this.getFullYear()}`;
+  }
 }
 
 export default DateExtended;

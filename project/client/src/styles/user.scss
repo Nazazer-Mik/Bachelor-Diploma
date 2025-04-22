@@ -14,6 +14,8 @@
   align-items: center;
 
   .user-window {
+    position: relative;
+
     background-color: var(--light-fresh);
     padding: 2.5vw;
     border-radius: 25px;
@@ -84,5 +86,13 @@
   }
 
   .user-footer {
+  }
+
+  .close {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    font-size: 1.75em;
+    cursor: pointer;
   }
 }
