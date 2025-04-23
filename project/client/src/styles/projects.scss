@@ -8,6 +8,37 @@
     padding: 50px 75px;
   }
 
+  .control-panel {
+    width: 100%;
+
+    background-color: var(--text-shallow);
+    padding: 15px 35px;
+    border-radius: 25px;
+    margin-bottom: 25px;
+
+    button {
+      box-shadow: none;
+      color: var(--light-fresh);
+      background-color: transparent;
+      font-size: 1.25em;
+      transition: all 0.3s ease;
+      padding-top: 5px;
+
+      border-bottom: solid 3px var(--light-cool);
+      border-radius: 0;
+
+      &:hover {
+        border-bottom: solid 3px var(--secondary);
+        color: var(--secondary);
+      }
+
+      svg {
+        font-size: 1.3em;
+        stroke-width: 2.5px;
+      }
+    }
+  }
+
   .no-projects {
     font-family: "Public Sans", serif;
     font-size: 1.5em;

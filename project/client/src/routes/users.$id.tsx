@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import "../styles/user.scss";
 import $api from "../http/axios-client";
 import { UserDataFull } from "../models/user";
