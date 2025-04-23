@@ -1,5 +1,21 @@
 import { pool } from "./db";
 
+export type ProjectStatus =
+  | "preparation"
+  | "peer review"
+  | "voting"
+  | "ended"
+  | "cancelled";
+
+export interface Project {
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  status?: ProjectStatus;
+  owner?: string;
+}
+
 export default class ProjectModel {
   static async getAll(search: string) {
     const result = await pool.query(
@@ -48,5 +64,13 @@ export default class ProjectModel {
       [search]
     );
     return result.rows[0].count;
+  }
+
+  static async create(data: Project) {
+    await pool.query(
+      `INSERT INTO projects(name, description, creation_date, start_date, deadline_date, owner_fk, anonymous, status) VALUES($1, $2, NOW(), $3, $4, $5, FALSE, 'preparation');`,
+      [data.name, data.description, data.startDate, data.endDate, data.owner]
+    );
+    return;
   }
 }

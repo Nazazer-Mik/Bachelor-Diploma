@@ -12,6 +12,7 @@ import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
 import CommonInput from "../components/CommonInput";
 import CommonTextarea from "../components/CommonTextarea";
 import { useForm } from "react-hook-form";
+import $api from "../http/axios-client";
 
 export const Route = createFileRoute("/")({
   component: ProjectsComponent,
@@ -50,9 +51,12 @@ function ProjectsComponent() {
     formState: { errors, isSubmitted },
   } = useForm<ProjectFormInputs>();
 
-  const createProject = (data: ProjectFormInputs) => {
-    console.log(data);
+  const createProject = async (data: ProjectFormInputs) => {
+    await $api.post("/projects", {
+      ...data,
+    });
 
+    await fetchProjects();
     reset();
     setOpen(false);
   };

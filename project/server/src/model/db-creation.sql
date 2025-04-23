@@ -52,6 +52,7 @@ CREATE TABLE "projects" (
 	"name" VARCHAR(255) NOT NULL,
 	"description" TEXT NOT NULL,
 	"creation_date" TIMESTAMP(0) WITH TIME ZONE NOT NULL,
+	"start_date" TIMESTAMP(0) WITH TIME ZONE NOT NULL,
 	"deadline_date" TIMESTAMP(0) WITH TIME ZONE NOT NULL,
 	"owner_fk" BIGINT NOT NULL REFERENCES users(id),
 	"anonymous" BOOLEAN NOT NULL DEFAULT '0',

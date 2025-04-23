@@ -55,10 +55,14 @@
 
         font-family: "Inter", sans-serif;
         font-size: 1.2em;
+        color: var(--text-heavy);
       }
 
-      input {
+      input,
+      textarea {
         flex: 1;
+
+        background-color: var(--light-fresh-persist);
       }
     }
   }
