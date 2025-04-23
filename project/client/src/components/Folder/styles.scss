@@ -48,6 +48,13 @@
     transition: all 0.3s ease;
     padding: 20px;
     padding-top: 0;
+
+    // Experimental design
+    border-left: solid 3px var(--text-shallow);
+    padding-left: 40px;
+    margin-left: 15px;
+    padding-top: 0px;
+    margin-top: 20px;
   }
 
   &.folded {
