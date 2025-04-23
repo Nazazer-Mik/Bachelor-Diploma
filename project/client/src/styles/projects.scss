@@ -6,30 +6,36 @@
 
   .projects-container {
     padding: 50px 75px;
+
+    & > div:nth-child(2) {
+      .project-tile.alive {
+        background-color: var(--cta-subtle) !important;
+      }
+    }
   }
 
   .control-panel {
     width: 100%;
 
-    background-color: var(--text-shallow);
-    padding: 15px 35px;
-    border-radius: 25px;
+    // background-color: var(--text-shallow);
+    // padding: 15px 35px;
+    // border-radius: 25px;
     margin-bottom: 25px;
 
     button {
       box-shadow: none;
-      color: var(--light-fresh-persist);
+      color: var(--secondary);
       background-color: transparent;
       font-size: 1.25em;
       transition: all 0.3s ease;
       padding-top: 5px;
 
-      border-bottom: solid 3px var(--light-cool-persist);
+      border-bottom: solid 3px var(--secondary-subtle);
       border-radius: 0;
 
       &:hover {
         border-bottom: solid 3px var(--secondary);
-        color: var(--secondary);
+        // color: var(--secondary);
       }
 
       svg {

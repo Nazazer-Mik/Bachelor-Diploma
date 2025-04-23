@@ -2,6 +2,7 @@ import ProjectTile from "../components/ProjectTile";
 import DateExtended from "../ModifiedClasses/DateExtended";
 
 export type ProjectStatus =
+  | "preparation"
   | "Collecting weights"
   | "Awaiting start"
   | "Voting"

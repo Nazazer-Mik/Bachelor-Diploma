@@ -94,6 +94,8 @@ function ProjectsComponent() {
     fetchProjects();
   }, [search]);
 
+  console.log(projects);
+
   return (
     <div className="projects">
       <TopBar color="secondary" search={search} setSearch={setSearch} />
@@ -105,6 +107,9 @@ function ProjectsComponent() {
             onClick={() => setOpen(true)}
           />
         </div>
+        <Folder name="Finish creation of the project">
+          {Project.getProjectsByStatus(projects, "preparation") ?? notFound}
+        </Folder>
         <Folder name="User strength assignment">
           {Project.getProjectsByStatus(projects, "Collecting weights") ??
             notFound}

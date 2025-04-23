@@ -15,6 +15,7 @@ export default function Folder({ name, children }: FolderProps) {
       <div className="title-wrapper" onClick={() => setFolded(!folded)}>
         <IoIosArrowDown />
         <h4>{name}</h4>
+        <hr />
       </div>
 
       <div className="items-container">{children}</div>
