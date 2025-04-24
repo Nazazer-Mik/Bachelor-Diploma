@@ -1,5 +1,7 @@
+import { Link } from "@tanstack/react-router";
 import ProjectTile from "../components/ProjectTile";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import URLEncryption from "../services/url-encryption-service";
 
 export type ProjectStatus =
   | "preparation"
@@ -50,19 +52,28 @@ export class Project {
     }
   }
 
-  static getProjectsByStatus(projects: Project[], status: ProjectStatus) {
+  static getProjectsByStatus(
+    projects: Project[],
+    status: ProjectStatus,
+    email: string
+  ) {
     const filteredProjects = projects.filter((p) => p.status === status);
 
     if (filteredProjects.length === 0) return null;
 
+    const link =
+      status === "preparation" ? "/projects/incomplete/" : "/projects/";
+
     return filteredProjects.map((p) => (
-      <ProjectTile
-        id={p.id}
-        title={p.name}
-        description={p.description}
-        dueDate={p.getConciseDate()}
-        key={p.id}
-      />
+      <Link to={link + URLEncryption.encryptPart(String(p.id), email)}>
+        <ProjectTile
+          id={p.id}
+          title={p.name}
+          description={p.description}
+          dueDate={p.getConciseDate()}
+          key={p.id}
+        />
+      </Link>
     ));
   }
 }

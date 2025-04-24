@@ -28,6 +28,7 @@ export default class ProjectController {
       }
 
       const project = await ProjectModel.getOne(id);
+
       res.status(200).json({ project });
     } catch (e) {
       next(e);

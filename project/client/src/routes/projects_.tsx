@@ -8,14 +8,12 @@ import { Project } from "../models/project";
 import { GiCheckMark } from "react-icons/gi";
 import TableButton from "../components/TableButton";
 import { FiPlus } from "react-icons/fi";
-import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
-import CommonInput from "../components/CommonInput";
-import CommonTextarea from "../components/CommonTextarea";
-import { useForm } from "react-hook-form";
 import $api from "../http/axios-client";
 import AddProjectWindow, {
   ProjectFormInputs,
 } from "../components/ProjectComponents/AddProjectWindow";
+import useUserStore from "../store/userStore";
+import useAuthStore from "../store/authStore";
 
 export const Route = createFileRoute("/")({
   component: ProjectsComponent,
@@ -23,6 +21,7 @@ export const Route = createFileRoute("/")({
 
 function ProjectsComponent() {
   const projects = useProjectsStore((state) => state.projects);
+  const selfEmail = useAuthStore((state) => state.user?.email) || "";
 
   const search = useProjectsStore(
     (state) => state.resultSettings.searchCriteria
@@ -50,7 +49,7 @@ function ProjectsComponent() {
 
   useEffect(() => {
     fetchProjects();
-  }, [search]);
+  }, [search, selfEmail]);
 
   return (
     <div className="projects">
@@ -67,20 +66,29 @@ function ProjectsComponent() {
         {projects.filter((p) => p.status === "preparation") && (
           <div className="new-projects">
             <Folder name="Finish creation of the project">
-              {Project.getProjectsByStatus(projects, "preparation") ?? notFound}
+              {Project.getProjectsByStatus(
+                projects,
+                "preparation",
+                selfEmail
+              ) ?? notFound}
             </Folder>
           </div>
         )}
 
         <Folder name="User strength assignment">
-          {Project.getProjectsByStatus(projects, "Collecting weights") ??
-            notFound}
+          {Project.getProjectsByStatus(
+            projects,
+            "Collecting weights",
+            selfEmail
+          ) ?? notFound}
         </Folder>
         <Folder name="Starting soon">
-          {Project.getProjectsByStatus(projects, "Awaiting start") ?? notFound}
+          {Project.getProjectsByStatus(projects, "Awaiting start", selfEmail) ??
+            notFound}
         </Folder>
         <Folder name="Awaiting your vote">
-          {Project.getProjectsByStatus(projects, "Voting") ?? notFound}
+          {Project.getProjectsByStatus(projects, "Voting", selfEmail) ??
+            notFound}
         </Folder>
       </div>
 
