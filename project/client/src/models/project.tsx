@@ -11,6 +11,13 @@ export type ProjectStatus =
   | "Ended"
   | "Cancelled";
 
+export interface ProjectFull {
+  name: string;
+  description: string;
+  startDate: DateExtended;
+  endDate: DateExtended;
+}
+
 export interface IProject {
   id: number;
   name: string;

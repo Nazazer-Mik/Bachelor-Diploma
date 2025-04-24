@@ -14,4 +14,11 @@ export default class PermissionsError extends Error {
       "User doesn't have permission to modify this group!"
     );
   }
+
+  static ContentPermissions() {
+    return new PermissionsError(
+      403,
+      "User doesn't have permission access this content!"
+    );
+  }
 }

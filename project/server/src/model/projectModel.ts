@@ -1,6 +1,6 @@
 import { pool } from "./db";
 
-export type ProjectStatus =
+export type ProjectStatusDB =
   | "preparation"
   | "peer review"
   | "voting"
@@ -12,8 +12,20 @@ export interface Project {
   description: string;
   startDate: string;
   endDate: string;
-  status?: ProjectStatus;
+  status?: ProjectStatusDB;
   owner?: string;
+}
+
+export interface ProjectDB {
+  id: string;
+  name: string;
+  description: string;
+  creation_date: Date;
+  start_date: Date;
+  deadline_date: Date;
+  status: ProjectStatusDB;
+  anonymous: boolean;
+  owner_fk: string;
 }
 
 export default class ProjectModel {
@@ -25,7 +37,7 @@ export default class ProjectModel {
     return result.rows;
   }
 
-  static async getOne(id: number) {
+  static async getOne(id: number): Promise<ProjectDB> {
     const result = await pool.query("SELECT * FROM projects WHERE id=$1;", [
       id,
     ]);

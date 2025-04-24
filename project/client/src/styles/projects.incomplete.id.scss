@@ -1,0 +1,16 @@
+.project-incomplete-container {
+  width: 100%;
+  min-height: 100vh;
+
+  background: linear-gradient(to right, var(--cta-bleak), var(--secondary));
+
+  padding: 0 15vw;
+
+  .project-page {
+    background-color: var(--light-hr);
+    width: 100%;
+    min-height: 100vh;
+
+    box-shadow: 0 0 6px 4px var(--medium-shade);
+  }
+}

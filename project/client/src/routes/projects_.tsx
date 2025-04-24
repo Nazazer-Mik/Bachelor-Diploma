@@ -12,7 +12,6 @@ import $api from "../http/axios-client";
 import AddProjectWindow, {
   ProjectFormInputs,
 } from "../components/ProjectComponents/AddProjectWindow";
-import useUserStore from "../store/userStore";
 import useAuthStore from "../store/authStore";
 
 export const Route = createFileRoute("/")({
