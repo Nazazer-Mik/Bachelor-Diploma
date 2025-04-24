@@ -65,12 +65,16 @@
       padding: 10px;
       padding-left: 15px;
       padding-right: 15px;
+      color: var(--light-fresh-persist);
     }
 
     p:first-child {
       padding-bottom: 5px;
-      background-color: #d09940;
+      background-color: #edae49;
       text-shadow: 0 0 5px var(--light-shade);
+      color: var(--text-light);
+      font-size: 1.4em;
+      font-weight: 500;
     }
 
     p:last-child {

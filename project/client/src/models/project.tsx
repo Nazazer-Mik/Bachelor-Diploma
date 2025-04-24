@@ -5,11 +5,13 @@ import URLEncryption from "../services/url-encryption-service";
 
 export type ProjectStatus =
   | "preparation"
-  | "Collecting weights"
-  | "Awaiting start"
-  | "Voting"
-  | "Ended"
-  | "Cancelled";
+  | "upcoming"
+  | "assessment"
+  | "reviewed"
+  | "voting"
+  | "voted"
+  | "ended"
+  | "cancelled";
 
 export interface ProjectFull {
   name: string;

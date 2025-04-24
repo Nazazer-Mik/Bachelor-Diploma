@@ -4,7 +4,7 @@ import TopBar from "../components/TopBar";
 import Folder from "../components/Folder";
 import { useEffect, useState } from "react";
 import useProjectsStore from "../store/projectsStore";
-import { Project } from "../models/project";
+import { Project, ProjectStatus } from "../models/project";
 import { GiCheckMark } from "react-icons/gi";
 import TableButton from "../components/TableButton";
 import { FiPlus } from "react-icons/fi";
@@ -33,6 +33,26 @@ function ProjectsComponent() {
     <div className="no-projects">
       No projects left here <GiCheckMark />
     </div>
+  );
+
+  // Folders collection
+  type ProjectStatusPartial = Exclude<
+    ProjectStatus,
+    "preparation" | "ended" | "cancelled"
+  >;
+
+  const statuses: Record<ProjectStatusPartial, string> = {
+    upcoming: "Starting soon",
+    assessment: "Mutual evaluation",
+    reviewed: "Evaluation done, waiting for others",
+    voting: "Voting for project options",
+    voted: "Voted, waiting for others",
+  };
+
+  const generateStatusGroup = (status: ProjectStatus, title: string) => (
+    <Folder name={title}>
+      {Project.getProjectsByStatus(projects, status, selfEmail) ?? notFound}
+    </Folder>
   );
 
   // CREATE PROJECT MODAL WINDOW CONFIG
@@ -74,21 +94,9 @@ function ProjectsComponent() {
           </div>
         )}
 
-        <Folder name="User strength assignment">
-          {Project.getProjectsByStatus(
-            projects,
-            "Collecting weights",
-            selfEmail
-          ) ?? notFound}
-        </Folder>
-        <Folder name="Starting soon">
-          {Project.getProjectsByStatus(projects, "Awaiting start", selfEmail) ??
-            notFound}
-        </Folder>
-        <Folder name="Awaiting your vote">
-          {Project.getProjectsByStatus(projects, "Voting", selfEmail) ??
-            notFound}
-        </Folder>
+        {Object.entries(statuses).map(([status, title]) =>
+          generateStatusGroup(status as ProjectStatus, title)
+        )}
       </div>
 
       <AddProjectWindow

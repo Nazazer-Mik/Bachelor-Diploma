@@ -17,4 +17,24 @@
 
     box-shadow: 0 0 6px 4px var(--medium-shade);
   }
+
+  .control-panel {
+    width: 100%;
+    padding: 10px 3vw;
+    background-color: var(--bg-weird);
+
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    gap: 20px;
+
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.3);
+
+    input {
+      background-color: var(--light-fresh);
+      margin-left: auto;
+      color: var(--text-heavy);
+    }
+  }
 }
