@@ -2,11 +2,22 @@
   background-color: var(--secondary-subtle);
   padding: 0px 3vw;
   padding-bottom: 20px;
+  position: relative;
+
+  & > svg {
+    position: absolute;
+    font-size: 1.75em;
+    color: var(--text-light);
+
+    top: 25px;
+    left: 25px;
+    cursor: pointer;
+  }
 
   h1 {
     text-align: center;
     font-family: "Poppins", sans-serif;
-    color: var(--light-fresh);
+    color: var(--light-fresh-persist);
     text-shadow: 0 4px 4px var(--bg-weird);
     font-size: 2.3rem;
     font-weight: 600;
@@ -20,6 +31,14 @@
       border-bottom: solid 4px var(--text-cloudy);
       padding: 0 15px;
       padding-bottom: 10px;
+
+      svg {
+        display: inline-block;
+        margin-left: 15px;
+        stroke-width: 0.8px;
+        font-size: 1.5em;
+        color: var(--text-cloudy);
+      }
     }
   }
 
@@ -31,6 +50,35 @@
     b {
       font-weight: 600;
       text-shadow: 1px 3px 3px var(--medium-shade);
+      color: inherit;
+      margin-right: 10px;
+    }
+  }
+
+  .text-wrapper {
+    backdrop-filter: brightness(75%);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+
+    p {
+      padding: 10px;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    p:first-child {
+      padding-bottom: 5px;
+      background-color: #d09940;
+      text-shadow: 0 0 5px var(--light-shade);
+    }
+
+    p:last-child {
+      padding-top: 5px;
+
+      b {
+        display: block;
+      }
     }
   }
 
@@ -38,12 +86,24 @@
     display: flex;
     flex-direction: row;
     justify-content: end;
-    gap: 25px;
+    gap: 35px;
     align-items: center;
 
     margin-top: 15px;
 
     p {
+      user-select: none;
+      font-weight: 600;
+      color: var(--text-cloudy);
+
+      display: flex;
+      align-items: center;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 10px;
       color: var(--text-misterious);
     }
   }
