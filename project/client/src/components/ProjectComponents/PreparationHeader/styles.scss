@@ -89,6 +89,8 @@
       p {
         padding-top: 15px;
         transition: all 0.3s ease;
+        font-weight: 400;
+
         &:hover {
           backdrop-filter: brightness(90%);
         }

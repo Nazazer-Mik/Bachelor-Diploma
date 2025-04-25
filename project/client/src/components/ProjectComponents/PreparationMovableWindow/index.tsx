@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./styles.scss";
 import PreparationHeader from "../PreparationHeader";
 import { ProjectFull } from "../../../models/project";
@@ -10,21 +10,52 @@ export default function PreparationMovableWindow({
   projectData: ProjectFull | undefined;
 }) {
   const [mouse, mouseRef] = useMouse<HTMLDivElement>();
-  const componentRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null); // the window itself
+  const sizeRef = useRef<{ w: number; h: number }>(null); // cached rect
+  const rafRef = useRef<number>(null); // rAF id
 
-  const p = componentRef.current?.getBoundingClientRect();
-  if (p)
-    console.log(
-      "EL X: " + (mouse.elementX - p?.x) + ", EL Y: " + (mouse.elementY - p?.y)
-    );
-  //   console.log(p);
+  // cache width/height once (runs after first paint)
+  useLayoutEffect(() => {
+    if (!pageRef.current) return;
+    const { width: w, height: h } = pageRef.current.getBoundingClientRect();
+    sizeRef.current = { w, h };
+  }, []);
 
-  useEffect(() => {
-    if (componentRef.current) mouseRef.current = componentRef.current;
-  }, [componentRef]);
+  // move the window every frame
+  useLayoutEffect(() => {
+    const el = pageRef.current;
+    const size = sizeRef.current;
+    if (!el || !size) return;
+
+    const clamp = (n: number, min: number, max: number) =>
+      Math.min(Math.max(n, min), max);
+    const movementLength = 10;
+
+    const loop = () => {
+      const { elementX, elementY } = mouse; // latest coords
+      const { w, h } = size;
+
+      const dx = (movementLength * elementX - w / 2) / w;
+      const dy = (movementLength * elementY) / h;
+
+      const newX = Math.abs(dx) > movementLength ? 0 : dx;
+      const newY = Math.abs(dy) > movementLength ? 0 : dy;
+
+      el.style.transform = `translate(${newX}px, ${newY}px)`;
+      rafRef.current = requestAnimationFrame(loop);
+    };
+
+    rafRef.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(rafRef.current!);
+  }, [mouse]); // <- updates rAF callback when the hook object changes
+
+  // tell useMouse which element we’re tracking
+  useLayoutEffect(() => {
+    mouseRef.current = pageRef.current!;
+  }, []);
 
   return (
-    <div className="project-page" ref={componentRef}>
+    <div className="project-page" ref={pageRef}>
       <PreparationHeader project={projectData} />
     </div>
   );
