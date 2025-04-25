@@ -1,27 +1,41 @@
 .project-incomplete-container {
   width: 100%;
   min-height: 100vh;
+  position: relative;
 
-  background: linear-gradient(
-    to right top,
-    var(--secondary),
-    var(--secondary-subtle)
-  );
-
-  padding: 0 15vw;
+  background: var(--light-cool);
 
   .project-page {
     background-color: var(--light-hr);
-    width: 100%;
-    min-height: 100vh;
+    min-height: 96vh;
 
-    box-shadow: 0 0 6px 4px var(--medium-shade);
+    box-shadow: 0 0 7px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+    position: absolute;
+    top: 2vh;
+    bottom: 2vh;
+    left: 2%;
+    right: 52%;
+    border-radius: 50px;
+    overflow: hidden;
+  }
+
+  .members-page {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 50%;
+    z-index: 5;
+    padding-top: calc(30px + 7vh);
   }
 
   .control-panel {
     width: 100%;
-    padding: 10px 3vw;
+    padding: 15px 25px;
     background-color: var(--bg-weird);
+    padding-left: 50%;
 
     display: flex;
     flex-direction: row;

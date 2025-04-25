@@ -14,31 +14,34 @@ export default function PreparationHeader({
 
   return (
     <div className="preparation-header">
-      <FaChevronLeft onClick={() => navigate({ to: "/projects" })} />
-      <h1>
-        <u>
-          Finish setting up new project <GoLaw />{" "}
-        </u>
-      </h1>
-      <div className="text-wrapper">
-        <p>
-          <b>Name: </b>
-          {project?.name}
-        </p>
-        <p>
-          <b>Description: </b>
-          {project?.description}
-        </p>
+      <div className="page-title">
+        <FaChevronLeft onClick={() => navigate({ to: "/projects" })} />
+        <h1>Finish setting up new project</h1>
+        <GoLaw />
       </div>
-      <div className="date-panel">
+
+      <div className="content-wrapper">
         <div>
+          <p>
+            <b>Name: </b>
+            {project?.name}
+          </p>
+        </div>
+        <div>
+          <p>
+            <b>Description: </b>
+            {project?.description}
+          </p>
+        </div>
+
+        <div className="date-row">
           <p>
             <FaCalendarAlt />
             <b>Start Date: </b>
             {project?.startDate.buildStringDate()}
           </p>
         </div>
-        <div>
+        <div className="date-row">
           <p>
             <FaCalendarCheck />
             <b>End Date: </b>

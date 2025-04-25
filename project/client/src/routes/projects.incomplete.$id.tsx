@@ -50,27 +50,27 @@ function RouteComponent() {
 
   return (
     <div className="project-incomplete-container">
+      <div className="control-panel">
+        <TableButton
+          innerText="Add Participants"
+          innerIcon={<FaPlus />}
+          onClick={() => {}}
+        />
+        <TableButton
+          innerText="Remove Participants"
+          innerIcon={<FaTrash />}
+          onClick={() => {}}
+          color="#D1495B"
+        />
+        <CommonInput
+          type="text"
+          placeholder="Search..."
+          value={""}
+          onChange={() => {}}
+        />
+      </div>
       <div className="project-page">
         <PreparationHeader project={projectData} />
-        <div className="control-panel">
-          <TableButton
-            innerText="Add Participants"
-            innerIcon={<FaPlus />}
-            onClick={() => {}}
-          />
-          <TableButton
-            innerText="Remove Participants"
-            innerIcon={<FaTrash />}
-            onClick={() => {}}
-            color="#D1495B"
-          />
-          <CommonInput
-            type="text"
-            placeholder="Search..."
-            value={""}
-            onChange={() => {}}
-          />
-        </div>
         <div className="table-container">
           {/* {members ? (
           members.length ? (
@@ -119,6 +119,7 @@ function RouteComponent() {
         )} */}
         </div>
       </div>
+      <div className="members-page">//</div>
     </div>
   );
 }
