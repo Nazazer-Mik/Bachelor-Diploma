@@ -15,43 +15,4 @@
     padding-left: 50%;
     flex-grow: 1;
   }
-
-  .control-panel {
-    width: 100%;
-    padding: 15px 25px;
-    background-color: var(--bg-weird);
-    padding-left: 50%;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: left;
-    align-items: center;
-    gap: 20px;
-
-    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.3);
-
-    input {
-      background-color: var(--light-fresh);
-      margin-left: auto;
-      color: var(--text-heavy);
-    }
-  }
-
-  .project-controls {
-    width: 100%;
-    background-color: var(--bg-weird);
-    padding: 10px 25px;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: end;
-    align-items: center;
-    gap: 25px;
-
-    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.3);
-
-    button:first-child svg {
-      font-size: 1.25em;
-    }
-  }
 }

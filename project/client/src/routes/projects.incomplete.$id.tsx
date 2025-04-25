@@ -25,6 +25,8 @@ import PagePanel from "../components/PagePanel";
 import { RxCross2 } from "react-icons/rx";
 import { IoClose } from "react-icons/io5";
 import PreparationMovableWindow from "../components/ProjectComponents/PreparationMovableWindow";
+import PreparationControlPanel from "../components/ProjectComponents/PreparationControlPanel";
+import PreparationProjectControls from "../components/ProjectComponents/PreparationProjectControls";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -55,39 +57,14 @@ function RouteComponent() {
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={projectData} />
       <div className="page-bones">
-        <div className="control-panel">
-          <TableButton
-            innerText="Add Participants"
-            innerIcon={<FaPlus />}
-            onClick={() => {}}
-          />
-          <TableButton
-            innerText="Remove Participants"
-            innerIcon={<FaTrash />}
-            onClick={() => {}}
-            color="#D1495B"
-          />
-          <CommonInput
-            type="text"
-            placeholder="Search..."
-            value={""}
-            onChange={() => {}}
-          />
-        </div>
+        <PreparationControlPanel
+          onAddParticipants={() => {}}
+          onRemoveParticipants={() => {}}
+          searchValue=""
+          searchOnChange={() => {}}
+        />
         <div className="members-page">//</div>
-        <div className="project-controls">
-          <TableButton
-            innerText="Delete Project"
-            innerIcon={<IoClose />}
-            onClick={() => {}}
-            color="#D1495B"
-          />
-          <TableButton
-            innerText="Publish Project"
-            innerIcon={<FaCloudUploadAlt />}
-            onClick={() => {}}
-          />
-        </div>
+        <PreparationProjectControls onPublish={() => {}} onDelete={() => {}} />
       </div>
     </div>
   );
