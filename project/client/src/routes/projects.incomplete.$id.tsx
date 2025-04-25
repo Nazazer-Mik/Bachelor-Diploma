@@ -1,29 +1,11 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import $api from "../http/axios-client";
 import URLEncryption from "../services/url-encryption-service";
 import useAuthStore from "../store/authStore";
 import "../styles/projects.incomplete.id.scss";
-import { ProjectFull } from "../models/project";
+import { ProjectFull, ProjectMember } from "../models/project";
 import DateExtended from "../ModifiedClasses/DateExtended";
-import PreparationHeader from "../components/ProjectComponents/PreparationHeader";
-import TableButton from "../components/TableButton";
-import { FaCloudUploadAlt, FaPlus, FaTrash } from "react-icons/fa";
-import CommonInput from "../components/CommonInput";
-import { Table } from "@table-library/react-table-library/table/Table";
-import { GroupMember } from "../models/group";
-import Header from "../components/Header";
-import { HeaderRow, Row } from "@table-library/react-table-library/table/Row";
-import { HeaderCellSelect } from "@table-library/react-table-library/select/HeaderCellSelect";
-import {
-  Cell,
-  HeaderCell,
-} from "@table-library/react-table-library/table/Cell";
-import { Body } from "@table-library/react-table-library/table/Body";
-import { CellSelect } from "@table-library/react-table-library/select/CellSelect";
-import PagePanel from "../components/PagePanel";
-import { RxCross2 } from "react-icons/rx";
-import { IoClose } from "react-icons/io5";
 import PreparationMovableWindow from "../components/ProjectComponents/PreparationMovableWindow";
 import PreparationControlPanel from "../components/ProjectComponents/PreparationControlPanel";
 import PreparationProjectControls from "../components/ProjectComponents/PreparationProjectControls";
@@ -34,6 +16,7 @@ export const Route = createFileRoute("/projects/incomplete/$id")({
 
 function RouteComponent() {
   const [projectData, setProjectData] = useState<ProjectFull>();
+  const [members, setMembers] = useState<ProjectMember[]>();
 
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
@@ -49,8 +32,19 @@ function RouteComponent() {
     });
   };
 
+  const fetchMembers = async () => {
+    if (!selfEmail) return;
+
+    const res = await $api.get(`/projects/${projectId}/members`);
+    setMembers(res.data);
+  };
+
   useEffect(() => {
-    fetchProject();
+    const fetchData = async () => {
+      await fetchProject();
+      await fetchMembers();
+    };
+    fetchData();
   }, [selfEmail]);
 
   return (

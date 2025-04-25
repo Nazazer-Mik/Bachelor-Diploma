@@ -113,4 +113,29 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getMembers(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const user = req.user as SafeUser;
+      const projectId = Number(req.params.id);
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      const project = await ProjectModel.getOne(projectId);
+
+      if (
+        project.status === "preparation" &&
+        project.owner_fk !== String(userId)
+      ) {
+        throw PermissionsError.ContentPermissions();
+      }
+
+      const members = await ProjectModel.getMembers(projectId);
+
+      res.status(200).json(members);
+    } catch (e) {
+      next(e);
+    }
+  }
 }

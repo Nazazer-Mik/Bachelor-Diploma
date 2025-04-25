@@ -80,9 +80,22 @@ export default class ProjectModel {
 
   static async create(data: Project) {
     await pool.query(
-      `INSERT INTO projects(name, description, creation_date, start_date, deadline_date, owner_fk, anonymous, status) VALUES($1, $2, NOW(), $3, $4, $5, FALSE, 'preparation');`,
+      `INSERT INTO projects(name, description, creation_date, start_date, deadline_date, owner_fk, anonymous, status) \
+       VALUES($1, $2, NOW(), $3, $4, $5, FALSE, 'preparation');`,
       [data.name, data.description, data.startDate, data.endDate, data.owner]
     );
     return;
+  }
+
+  static async getMembers(id: number) {
+    const res = await pool.query(
+      `SELECT u.id AS id, u.first_name || ' ' || u.last_name AS name, pp.weight AS weight \
+      FROM project_participants pp \
+      INNER JOIN users u ON u.id = pp.user_id_fk \
+      WHERE project_id_fk = $1;`,
+      [id]
+    );
+
+    return res.rows;
   }
 }

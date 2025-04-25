@@ -20,6 +20,12 @@ export interface ProjectFull {
   endDate: DateExtended;
 }
 
+export interface ProjectMember {
+  id: number;
+  name: string;
+  weight: number;
+}
+
 export interface IProject {
   id: number;
   name: string;
