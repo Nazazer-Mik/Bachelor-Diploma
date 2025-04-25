@@ -1,5 +1,5 @@
 .preparation-header {
-  background-color: var(--secondary-subtle);
+  background-color: var(--cta-subtle);
   position: relative;
   height: 96vh;
   display: flex;
@@ -13,7 +13,8 @@
 
     padding: 20px 30px;
 
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: var(--cta-bleak);
+    border-bottom: solid 3px var(--text-cloudy);
 
     svg {
       display: block;
@@ -27,7 +28,7 @@
 
     svg:last-child {
       stroke-width: 0.8px;
-      color: var(--button-orange);
+      color: var(--text-light);
       font-size: 2.5em;
     }
 
@@ -59,6 +60,31 @@
       }
     }
 
+    div:first-child p {
+      padding-bottom: 15px;
+    }
+
+    div:nth-child(2) p {
+      padding-top: 15px;
+    }
+
+    div:first-child,
+    div:nth-child(2) {
+      background-color: var(--light-cool);
+
+      p {
+        color: var(--text-heavy);
+
+        b {
+          font-size: 1.2em;
+        }
+      }
+
+      &:hover {
+        filter: brightness(90%);
+      }
+    }
+
     div:nth-child(2) {
       flex-grow: 1;
 
@@ -69,7 +95,7 @@
     }
 
     div:nth-child(3) {
-      border-top: solid 3px var(--text-shallow);
+      border-top: solid 3px var(--text-cloudy);
     }
 
     p {
@@ -106,6 +132,10 @@
       vertical-align: middle;
       margin-right: 10px;
       color: var(--text-misterious);
+    }
+
+    &:last-child {
+      padding-bottom: 5px;
     }
   }
 }

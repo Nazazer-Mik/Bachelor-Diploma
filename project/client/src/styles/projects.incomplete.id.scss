@@ -17,18 +17,19 @@
     bottom: 2vh;
     left: 2%;
     right: 52%;
-    border-radius: 50px;
+    border-radius: 35px;
     overflow: hidden;
   }
 
+  .page-bones {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
   .members-page {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 50%;
-    z-index: 5;
-    padding-top: calc(30px + 7vh);
+    padding-left: 50%;
+    flex-grow: 1;
   }
 
   .control-panel {
@@ -49,6 +50,24 @@
       background-color: var(--light-fresh);
       margin-left: auto;
       color: var(--text-heavy);
+    }
+  }
+
+  .project-controls {
+    width: 100%;
+    background-color: var(--bg-weird);
+    padding: 10px 25px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    align-items: center;
+    gap: 25px;
+
+    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.3);
+
+    button:first-child svg {
+      font-size: 1.25em;
     }
   }
 }
