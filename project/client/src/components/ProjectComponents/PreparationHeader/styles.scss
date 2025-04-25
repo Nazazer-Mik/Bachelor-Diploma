@@ -64,10 +64,6 @@
       padding-bottom: 15px;
     }
 
-    div:nth-child(2) p {
-      padding-top: 15px;
-    }
-
     div:first-child,
     div:nth-child(2) {
       background-color: var(--light-cool);
@@ -82,6 +78,20 @@
 
       &:hover {
         filter: brightness(90%);
+      }
+    }
+
+    div:nth-child(2) {
+      &:hover {
+        filter: brightness(100%);
+      }
+
+      p {
+        padding-top: 15px;
+        transition: all 0.3s ease;
+        &:hover {
+          backdrop-filter: brightness(90%);
+        }
       }
     }
 

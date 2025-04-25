@@ -24,6 +24,7 @@ import { CellSelect } from "@table-library/react-table-library/select/CellSelect
 import PagePanel from "../components/PagePanel";
 import { RxCross2 } from "react-icons/rx";
 import { IoClose } from "react-icons/io5";
+import PreparationMovableWindow from "../components/ProjectComponents/PreparationMovableWindow";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -52,10 +53,7 @@ function RouteComponent() {
 
   return (
     <div className="project-incomplete-container">
-      <div className="project-page">
-        <PreparationHeader project={projectData} />
-        <div className="table-container"></div>
-      </div>
+      <PreparationMovableWindow projectData={projectData} />
       <div className="page-bones">
         <div className="control-panel">
           <TableButton

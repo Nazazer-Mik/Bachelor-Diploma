@@ -1,0 +1,19 @@
+.project-incomplete-container {
+  .project-page {
+    background-color: var(--light-hr);
+    min-height: 96vh;
+
+    box-shadow: 0 0 7px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+
+    position: absolute;
+    top: 2vh;
+    bottom: 2vh;
+    left: 2%;
+    right: 52%;
+    border-radius: 35px;
+    overflow: hidden;
+
+    transition: all 0.15s ease;
+  }
+}
