@@ -49,11 +49,21 @@ function ProjectsComponent() {
     voted: "Voted, waiting for others",
   };
 
-  const generateStatusGroup = (status: ProjectStatus, title: string) => (
-    <Folder name={title}>
-      {Project.getProjectsByStatus(projects, status, selfEmail) ?? notFound}
-    </Folder>
-  );
+  const generateStatusGroup = (status: ProjectStatus, title: string) => {
+    const checkEmpty = (s: ProjectStatus) =>
+      projects.filter((p) => p.status === s).length === 0;
+    const checkCondition = (s: ProjectStatus) => status === s && !checkEmpty(s);
+
+    return (
+      (checkCondition("reviewed") ||
+        checkCondition("voted") ||
+        (status !== "reviewed" && status !== "voted")) && (
+        <Folder name={title} key={title}>
+          {Project.getProjectsByStatus(projects, status, selfEmail) ?? notFound}
+        </Folder>
+      )
+    );
+  };
 
   // CREATE PROJECT MODAL WINDOW CONFIG
   const [open, setOpen] = useState(false);
