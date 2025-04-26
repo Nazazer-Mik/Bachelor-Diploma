@@ -11,8 +11,15 @@ const colors = {
 
 type Mode = "info" | "error" | "success";
 
+type Shade = "light" | "dark";
+
 type PopupContextType = {
-  showPopup: (message: string, mode?: Mode, duration?: number) => void;
+  showPopup: (
+    message: string,
+    mode?: Mode,
+    shade?: Shade,
+    duration?: number
+  ) => void;
 };
 
 const PopupContext = createContext<PopupContextType | null>(null);
@@ -28,14 +35,21 @@ export default function PopupProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [bgColor, setBgColor] = useState("#42b4d0");
+  const [shadeColor, setShadeColor] = useState<Shade>("light");
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
-  const showPopup = (msg: string, mode: Mode = "info", duration = 3000) => {
+  const showPopup = (
+    msg: string,
+    mode: Mode = "info",
+    shade: Shade = "light",
+    duration = 3000
+  ) => {
     if (visible || message) return;
 
     setBgColor(colors[mode]);
     setMessage(msg);
     setVisible(true);
+    setShadeColor(shade);
 
     setTimeout(() => setVisible(false), duration);
     setTimeout(() => setMessage(null), duration + 500);
@@ -45,7 +59,7 @@ export default function PopupProvider({ children }: { children: ReactNode }) {
     <PopupContext.Provider value={{ showPopup }}>
       {children}
       <div
-        className={`modal-popup ${visible ? "" : "hidden"} ${darkMode ? "dark" : ""}`}
+        className={`modal-popup ${visible ? "" : "hidden"} ${darkMode ? "dark" : ""} shade-${shadeColor}`}
         style={{ backgroundColor: bgColor }}
       >
         {message}

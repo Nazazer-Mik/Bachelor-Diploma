@@ -19,6 +19,11 @@ import {
 import { Action, State } from "@table-library/react-table-library/types/common";
 import PreparationTable from "../components/ProjectComponents/PreparationTable";
 import { useDebounce } from "@uidotdev/usehooks";
+import { ModalWindow } from "../components/ModalWindow";
+import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow";
+import { usePopup } from "../CustomHooks/ModalPopup";
+import { AxiosError } from "axios";
+import PreparationRemoveMemberWindow from "../components/ProjectComponents/PreparationRemoveMemberWindow";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -39,6 +44,7 @@ function RouteComponent() {
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
 
   const membersComponent = useRef<HTMLDivElement>(null);
+  const { showPopup } = usePopup();
 
   const fetchProject = async () => {
     if (!selfEmail || !projectId) return;
@@ -123,7 +129,16 @@ function RouteComponent() {
     fetchData();
   }, [selfEmail, tableConfig.page, tableConfig.membersByPage, searchDebounced]);
 
-  console.log(tableConfig);
+  // REMOVE MEMBER CONFIG
+  const [removeWindowOpen, setRemoveWindowOpen] = useState(false);
+
+  const checkRemoveSelected = () => {
+    if (controlledTableSelectState.ids.length) {
+      setRemoveWindowOpen(true);
+    } else {
+      showPopup("Please select members first.", "info", "dark");
+    }
+  };
 
   return (
     <div className="project-incomplete-container">
@@ -131,7 +146,7 @@ function RouteComponent() {
       <div className="page-bones">
         <PreparationControlPanel
           onAddParticipants={() => {}}
-          onRemoveParticipants={() => {}}
+          onRemoveParticipants={checkRemoveSelected}
           searchValue={tableConfig.search}
           searchOnChange={(search) =>
             setTableConfig((state) => ({ ...state, search }))
@@ -162,6 +177,12 @@ function RouteComponent() {
         </div>
         <PreparationProjectControls onPublish={() => {}} onDelete={() => {}} />
       </div>
+      <PreparationRemoveMemberWindow
+        open={removeWindowOpen}
+        setOpen={setRemoveWindowOpen}
+        setSelect={setControlledTableSelectState}
+        fetchMembers={() => fetchMembers(tableConfig)}
+      />
     </div>
   );
 }
