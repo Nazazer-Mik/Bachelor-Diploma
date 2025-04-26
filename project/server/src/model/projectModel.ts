@@ -1,3 +1,4 @@
+import { PageConfig } from "../dtos/pageDTO";
 import { pool } from "./db";
 
 export type ProjectStatusDB =
@@ -87,15 +88,30 @@ export default class ProjectModel {
     return;
   }
 
-  static async getMembers(id: number) {
+  static async getMembers(id: number, pageParams: PageConfig) {
     const res = await pool.query(
       `SELECT u.id AS id, u.first_name || ' ' || u.last_name AS name, pp.weight AS weight \
       FROM project_participants pp \
       INNER JOIN users u ON u.id = pp.user_id_fk \
-      WHERE project_id_fk = $1;`,
-      [id]
+      WHERE project_id_fk = $1 AND u.first_name || ' ' || u.last_name ILIKE '%' || $4 || '%' \
+      OFFSET $2 \ 
+      LIMIT $3;`,
+      [
+        id,
+        (pageParams.pageNumber - 1) * pageParams.pageSize,
+        pageParams.pageSize,
+        pageParams.search,
+      ]
     );
 
-    return res.rows;
+    const resTotal = await pool.query(
+      `SELECT COUNT(*) \
+      FROM project_participants pp \
+      INNER JOIN users u ON u.id = pp.user_id_fk \
+      WHERE project_id_fk = $1 AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%';`,
+      [id, pageParams.search]
+    );
+
+    return { members: res.rows, total: resTotal.rows[0].count };
   }
 }

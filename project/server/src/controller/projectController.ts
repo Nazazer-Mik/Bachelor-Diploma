@@ -6,6 +6,7 @@ import { SafeUser } from "../dtos/userDTO";
 import UserModel from "../model/userModel";
 import DBError from "../exceptions/db-error";
 import PermissionsError from "../exceptions/permissions-error";
+import PageDTO from "../dtos/pageDTO";
 
 export default class ProjectController {
   static async getAllProjects(req: Request, res: Response, next: NextFunction) {
@@ -118,6 +119,7 @@ export default class ProjectController {
     try {
       const user = req.user as SafeUser;
       const projectId = Number(req.params.id);
+      const pageParams = new PageDTO(req.query);
 
       const userId = (await UserModel.getByEmail(user?.email))[0].id;
       if (!userId) throw DBError.NotFound();
@@ -131,9 +133,14 @@ export default class ProjectController {
         throw PermissionsError.ContentPermissions();
       }
 
-      const members = await ProjectModel.getMembers(projectId);
+      const { members, total } = await ProjectModel.getMembers(
+        projectId,
+        pageParams.getPageProps()
+      );
 
-      res.status(200).json(members);
+      res
+        .status(200)
+        .json({ members, totalPages: Math.ceil(total / pageParams.pageSize) });
     } catch (e) {
       next(e);
     }

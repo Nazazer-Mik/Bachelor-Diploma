@@ -18,6 +18,7 @@ import {
 } from "@table-library/react-table-library/select";
 import { Action, State } from "@table-library/react-table-library/types/common";
 import PreparationTable from "../components/ProjectComponents/PreparationTable";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -62,12 +63,13 @@ function RouteComponent() {
     });
 
     // Temporary measure until user icons are stored
-    const membersWithIcons = (res.data as ProjectMember[]).map((m) => ({
+    const membersWithIcons = (res.data.members as ProjectMember[]).map((m) => ({
       ...m,
       icon: <UserIcon />,
     }));
 
     setMembers(membersWithIcons);
+    setTableConfig((state) => ({ ...state, totalPages: res.data.totalPages }));
   };
 
   // TABLE CONFIGURATION
@@ -95,7 +97,7 @@ function RouteComponent() {
     const tableComponent = membersComponent.current;
     const pageHeight = tableComponent!.getBoundingClientRect().height;
     const lineHeight = 80; // 40px SVG + 2*20px padding
-    return Math.floor(pageHeight / lineHeight - 2); // first line is heading, last line is page panel
+    return Math.floor(pageHeight / lineHeight - 3); // first line is heading, last line is page panel
   };
 
   const [tableConfig, setTableConfig] = useState<TableConfigType>({
@@ -104,6 +106,7 @@ function RouteComponent() {
     membersByPage: 1,
     search: "",
   });
+  const searchDebounced = useDebounce(tableConfig.search, 300);
 
   useEffect(() => {
     if (membersComponent.current) {
@@ -118,7 +121,7 @@ function RouteComponent() {
       await fetchMembers(tableConfig);
     };
     fetchData();
-  }, [selfEmail]);
+  }, [selfEmail, tableConfig.page, tableConfig.membersByPage, searchDebounced]);
 
   console.log(tableConfig);
 
