@@ -24,6 +24,8 @@ import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow
 import { usePopup } from "../CustomHooks/ModalPopup";
 import { AxiosError } from "axios";
 import PreparationRemoveMemberWindow from "../components/ProjectComponents/PreparationRemoveMemberWindow";
+import SelectionWindow, { SimpleEntity } from "../components/SelectionWindow";
+import { SimpleUser } from "../models/user";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -140,12 +142,22 @@ function RouteComponent() {
     }
   };
 
+  // ADD MEMBER CONFIG
+  const [addWindowOpen, setAddWindowOpen] = useState(false);
+
+  const fetchAvailableUsers = async (search: string) => {
+    const res = await $api.get(`/projects/${projectId}/available-users`);
+    console.log(res.data);
+
+    return [] as SimpleEntity[];
+  };
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={projectData} />
       <div className="page-bones">
         <PreparationControlPanel
-          onAddParticipants={() => {}}
+          onAddParticipants={() => setAddWindowOpen(true)}
           onRemoveParticipants={checkRemoveSelected}
           searchValue={tableConfig.search}
           searchOnChange={(search) =>
@@ -184,6 +196,12 @@ function RouteComponent() {
         fetchMembers={() => fetchMembers(tableConfig)}
         projectId={projectId}
         selectedIds={controlledTableSelectState.ids}
+      />
+      <SelectionWindow
+        title="Add project members"
+        open={addWindowOpen}
+        onClose={() => setAddWindowOpen(false)}
+        fetchAvailableUsers={fetchAvailableUsers}
       />
     </div>
   );

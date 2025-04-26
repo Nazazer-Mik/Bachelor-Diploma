@@ -132,4 +132,8 @@ export default class GroupModel {
 
     return res.rows[0].id;
   }
+
+  static async getAllSimple() {
+    return (await pool.query("SELECT id, name FROM groups;")).rows;
+  }
 }

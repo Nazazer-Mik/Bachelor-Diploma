@@ -7,6 +7,7 @@ import UserModel from "../model/userModel";
 import DBError from "../exceptions/db-error";
 import PermissionsError from "../exceptions/permissions-error";
 import PageDTO from "../dtos/pageDTO";
+import GroupModel from "../model/groupModel";
 
 export default class ProjectController {
   static async getAllProjects(req: Request, res: Response, next: NextFunction) {
@@ -173,6 +174,36 @@ export default class ProjectController {
       }
 
       console.log(userIdsToDelete);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async getAvailableUsers(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const user = req.user as SafeUser;
+      const projectId = Number(req.params.id);
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      const project = await ProjectModel.getOne(projectId);
+
+      if (
+        project.status === "preparation" &&
+        project.owner_fk !== String(userId)
+      ) {
+        throw PermissionsError.ContentPermissions();
+      }
+
+      const groups = await GroupModel.getAllSimple();
+      // select available users, modify groupIds to be group-xyz
 
       res.send("OK");
     } catch (e) {
