@@ -29,7 +29,7 @@ export default function PreparationMovableWindow({
 
     const clamp = (n: number, min: number, max: number) =>
       Math.min(Math.max(n, min), max);
-    const movementLength = 3;
+    const movementLength = 10;
 
     const loop = () => {
       const { elementX, elementY } = mouse; // latest coords

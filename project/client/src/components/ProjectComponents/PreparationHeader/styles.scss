@@ -60,17 +60,18 @@
       }
     }
 
-    div:first-child p {
-      padding-bottom: 15px;
-    }
-
-    div:first-child {
+    & > div:first-child {
       background-color: var(--light-cool);
+      padding-top: 15px;
 
       p {
+        font-family: "Open Sans", sans-serif;
         color: var(--text-heavy);
+        padding-bottom: 15px;
+        font-size: 1.15em;
 
         b {
+          font-family: "Inter", sans-serif;
           font-size: 1.2em;
         }
       }
@@ -96,10 +97,10 @@
       }
     }
 
-    div:nth-child(1) {
+    & > div:nth-child(1) {
       flex-grow: 1;
 
-      b {
+      div:last-child b {
         color: var(--text-light);
         display: block;
       }

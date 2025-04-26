@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import $api from "../http/axios-client";
 import URLEncryption from "../services/url-encryption-service";
 import useAuthStore from "../store/authStore";
@@ -9,7 +9,6 @@ import DateExtended from "../ModifiedClasses/DateExtended";
 import PreparationMovableWindow from "../components/ProjectComponents/PreparationMovableWindow";
 import PreparationControlPanel from "../components/ProjectComponents/PreparationControlPanel";
 import PreparationProjectControls from "../components/ProjectComponents/PreparationProjectControls";
-import { GroupMember } from "../models/group";
 import PagePanel from "../components/PagePanel";
 import FlowerIcon from "../components/SVG/FlowerIcon";
 import UserIcon from "../components/SVG/UserIcon";
@@ -24,12 +23,21 @@ export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
 });
 
+interface TableConfigType {
+  page: number;
+  totalPages: number;
+  membersByPage: number;
+  search: string;
+}
+
 function RouteComponent() {
   const [projectData, setProjectData] = useState<ProjectFull>();
   const [members, setMembers] = useState<ProjectMember[]>();
 
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
+
+  const membersComponent = useRef<HTMLDivElement>(null);
 
   const fetchProject = async () => {
     if (!selfEmail || !projectId) return;
@@ -42,10 +50,16 @@ function RouteComponent() {
     });
   };
 
-  const fetchMembers = async () => {
+  const fetchMembers = async (tbCfg: TableConfigType) => {
     if (!selfEmail) return;
 
-    const res = await $api.get(`/projects/${projectId}/members`);
+    const res = await $api.get(`/projects/${projectId}/members`, {
+      params: {
+        pageNumber: tbCfg.page,
+        pageSize: tbCfg.membersByPage,
+        search: tbCfg.search,
+      },
+    });
 
     // Temporary measure until user icons are stored
     const membersWithIcons = (res.data as ProjectMember[]).map((m) => ({
@@ -55,14 +69,6 @@ function RouteComponent() {
 
     setMembers(membersWithIcons);
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      await fetchProject();
-      await fetchMembers();
-    };
-    fetchData();
-  }, [selfEmail]);
 
   // TABLE CONFIGURATION
   const [controlledTableSelectState, setControlledTableSelectState] = useState<{
@@ -84,6 +90,38 @@ function RouteComponent() {
     }
   );
 
+  // TABLE - Page settings
+  const countMembersByPage = () => {
+    const tableComponent = membersComponent.current;
+    const pageHeight = tableComponent!.getBoundingClientRect().height;
+    const lineHeight = 80; // 40px SVG + 2*20px padding
+    return Math.floor(pageHeight / lineHeight - 2); // first line is heading, last line is page panel
+  };
+
+  const [tableConfig, setTableConfig] = useState<TableConfigType>({
+    page: 1,
+    totalPages: 1,
+    membersByPage: 1,
+    search: "",
+  });
+
+  useEffect(() => {
+    if (membersComponent.current) {
+      const membersByPage = countMembersByPage();
+      setTableConfig((state) => ({ ...state, membersByPage }));
+    }
+  }, [membersComponent.current?.getBoundingClientRect().height]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      await fetchProject();
+      await fetchMembers(tableConfig);
+    };
+    fetchData();
+  }, [selfEmail]);
+
+  console.log(tableConfig);
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={projectData} />
@@ -91,15 +129,23 @@ function RouteComponent() {
         <PreparationControlPanel
           onAddParticipants={() => {}}
           onRemoveParticipants={() => {}}
-          searchValue=""
-          searchOnChange={() => {}}
+          searchValue={tableConfig.search}
+          searchOnChange={(search) =>
+            setTableConfig((state) => ({ ...state, search }))
+          }
         />
-        <div className="members-page">
+        <div className="members-page" ref={membersComponent}>
           {members ? (
             members.length ? (
               <>
                 <PreparationTable members={members} select={select} />
-                <PagePanel currentPage={1} totalPages={1} setPage={() => {}} />
+                <PagePanel
+                  currentPage={tableConfig.page}
+                  totalPages={tableConfig.totalPages}
+                  setPage={(page) =>
+                    setTableConfig((state) => ({ ...state, page }))
+                  }
+                />
               </>
             ) : (
               <div className="no-members">
