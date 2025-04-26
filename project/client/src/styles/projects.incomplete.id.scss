@@ -4,6 +4,7 @@
   position: relative;
 
   background: var(--light-cool);
+  overflow: hidden;
 
   .page-bones {
     display: flex;
@@ -14,5 +15,71 @@
   .members-page {
     padding-left: 50%;
     flex-grow: 1;
+
+    table {
+      width: 100%;
+      background-color: transparent;
+      grid-template-columns: 0.1fr 0.1fr 1fr 1fr !important;
+
+      input {
+        max-width: 8vw;
+        text-align: center;
+
+        border-color: var(--bg-weird);
+        background-color: var(--light-fresh);
+        font-weight: 600;
+      }
+
+      tr {
+        background-color: inherit;
+      }
+
+      thead {
+        font-family: "Inter", sans-serif;
+
+        th {
+          font-size: 1.2em;
+        }
+
+        th:nth-child(4) {
+          text-align: center;
+        }
+      }
+
+      td,
+      th {
+        padding: 20px 1.5vw;
+        border-bottom: none;
+        border-top: none;
+      }
+
+      th {
+        border-bottom: 3px solid var(--bg-weird);
+        color: var(--text-heavy);
+      }
+
+      tbody {
+        td {
+          border-bottom: 2px solid var(--light-hr) !important;
+          font-family: "Public Sans", sans-serif;
+          color: var(--text-light);
+          font-size: 1.1em;
+        }
+
+        td:nth-child(4) {
+          text-align: center;
+        }
+
+        tr:hover,
+        tr.row-select-selected {
+          background-color: var(--light-shade);
+        }
+      }
+    }
+
+    svg {
+      max-width: 40px;
+      max-height: 40px;
+    }
   }
 }

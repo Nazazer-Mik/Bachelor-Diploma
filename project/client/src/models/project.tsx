@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import ProjectTile from "../components/ProjectTile";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import URLEncryption from "../services/url-encryption-service";
+import { ReactNode } from "react";
 
 export type ProjectStatus =
   | "preparation"
@@ -22,6 +23,7 @@ export interface ProjectFull {
 
 export interface ProjectMember {
   id: number;
+  icon?: ReactNode;
   name: string;
   weight: number;
 }
