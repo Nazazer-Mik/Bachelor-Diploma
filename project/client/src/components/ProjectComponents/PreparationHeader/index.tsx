@@ -22,16 +22,18 @@ export default function PreparationHeader({
 
       <div className="content-wrapper">
         <div>
-          <p>
-            <b>Name: </b>
-            {project?.name}
-          </p>
-        </div>
-        <div>
-          <p>
-            <b>Description: </b>
-            {project?.description}
-          </p>
+          <div>
+            <p>
+              <b>Name: </b>
+              {project?.name}
+            </p>
+          </div>
+          <div>
+            <p>
+              <b>Description: </b>
+              {project?.description}
+            </p>
+          </div>
         </div>
 
         <div className="date-row">
