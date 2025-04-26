@@ -182,6 +182,8 @@ function RouteComponent() {
         setOpen={setRemoveWindowOpen}
         setSelect={setControlledTableSelectState}
         fetchMembers={() => fetchMembers(tableConfig)}
+        projectId={projectId}
+        selectedIds={controlledTableSelectState.ids}
       />
     </div>
   );

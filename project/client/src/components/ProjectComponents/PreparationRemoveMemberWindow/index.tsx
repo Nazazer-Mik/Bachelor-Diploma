@@ -2,6 +2,7 @@ import React, { Dispatch, SetStateAction } from "react";
 import { ModalWindow } from "../../ModalWindow";
 import { usePopup } from "../../../CustomHooks/ModalPopup";
 import { AxiosError } from "axios";
+import $api from "../../../http/axios-client";
 
 interface Props {
   open: boolean;
@@ -12,21 +13,25 @@ interface Props {
     }>
   >;
   fetchMembers: () => void;
+  projectId: string;
+  selectedIds: string[];
 }
 
 export default function PreparationRemoveMemberWindow({
   open,
   setOpen,
+  selectedIds,
   setSelect,
   fetchMembers,
+  projectId,
 }: Props) {
   const { showPopup } = usePopup();
 
   const processRemoveUsers = async () => {
     try {
-      // await $api.delete(`/projects/${projectId}/members`, {
-      //   data: { userIds: controlledTableSelectState.ids },
-      // });
+      await $api.delete(`/projects/${projectId}/members`, {
+        data: { userIds: selectedIds },
+      });
 
       setOpen(false);
       setSelect({ ids: [] });

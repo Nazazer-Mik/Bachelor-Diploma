@@ -114,4 +114,11 @@ export default class ProjectModel {
 
     return { members: res.rows, total: resTotal.rows[0].count };
   }
+
+  static async deleteMember(projectId: string, userId: string) {
+    await pool.query(
+      `DELETE FROM project_participants WHERE project_id_fk = $1 AND user_id_fk = $2;`,
+      [projectId, userId]
+    );
+  }
 }
