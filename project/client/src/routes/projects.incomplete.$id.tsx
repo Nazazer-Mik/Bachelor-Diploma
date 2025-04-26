@@ -15,23 +15,10 @@ import FlowerIcon from "../components/SVG/FlowerIcon";
 import UserIcon from "../components/SVG/UserIcon";
 import {
   useRowSelect,
-  HeaderCellSelect,
-  CellSelect,
   SelectTypes,
 } from "@table-library/react-table-library/select";
 import { Action, State } from "@table-library/react-table-library/types/common";
-import { useTheme } from "@table-library/react-table-library/theme";
-import { getTheme } from "@table-library/react-table-library/baseline";
-import {
-  Table,
-  Header,
-  HeaderRow,
-  HeaderCell,
-  Body,
-  Row,
-  Cell,
-} from "@table-library/react-table-library/table";
-import CommonInput from "../components/CommonInput";
+import PreparationTable from "../components/ProjectComponents/PreparationTable";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -83,14 +70,6 @@ function RouteComponent() {
   }>({
     ids: [],
   });
-  const theme = useTheme([
-    getTheme(),
-    {
-      Table: `
-        --data-table-library_grid-template-columns:  0.1fr 0.1fr 1fr 1fr;
-      `,
-    },
-  ]);
 
   const select = useRowSelect(
     { nodes: members ? members : [] },
@@ -119,37 +98,7 @@ function RouteComponent() {
           {members ? (
             members.length ? (
               <>
-                <Table data={{ nodes: members }} select={select} theme={theme}>
-                  {(tableList: ProjectMember[]) => (
-                    <>
-                      <Header>
-                        <HeaderRow>
-                          <HeaderCellSelect />
-                          <HeaderCell />
-                          <HeaderCell>Full Name</HeaderCell>
-                          <HeaderCell>Power</HeaderCell>
-                        </HeaderRow>
-                      </Header>
-
-                      <Body>
-                        {tableList?.map((item) => (
-                          <Row key={item.id} item={item}>
-                            <CellSelect item={item} />
-                            <Cell>{item.icon}</Cell>
-                            <Cell>{item.name}</Cell>
-                            <Cell>
-                              <CommonInput
-                                type="number"
-                                value={String(item.weight)}
-                                onChange={() => {}}
-                              />
-                            </Cell>
-                          </Row>
-                        ))}
-                      </Body>
-                    </>
-                  )}
-                </Table>
+                <PreparationTable members={members} select={select} />
                 <PagePanel currentPage={1} totalPages={1} setPage={() => {}} />
               </>
             ) : (
