@@ -19,13 +19,9 @@ import {
 import { Action, State } from "@table-library/react-table-library/types/common";
 import PreparationTable from "../components/ProjectComponents/PreparationTable";
 import { useDebounce } from "@uidotdev/usehooks";
-import { ModalWindow } from "../components/ModalWindow";
-import RemoveMemberWindow from "../components/GroupComponents/RemoveMemberWindow";
 import { usePopup } from "../CustomHooks/ModalPopup";
-import { AxiosError } from "axios";
 import PreparationRemoveMemberWindow from "../components/ProjectComponents/PreparationRemoveMemberWindow";
 import SelectionWindow, { SimpleEntity } from "../components/SelectionWindow";
-import { SimpleUser } from "../models/user";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -34,7 +30,7 @@ export const Route = createFileRoute("/projects/incomplete/$id")({
 interface TableConfigType {
   page: number;
   totalPages: number;
-  membersByPage: number;
+  membersByPage: number | null;
   search: string;
 }
 
@@ -111,7 +107,7 @@ function RouteComponent() {
   const [tableConfig, setTableConfig] = useState<TableConfigType>({
     page: 1,
     totalPages: 1,
-    membersByPage: 1,
+    membersByPage: null,
     search: "",
   });
   const searchDebounced = useDebounce(tableConfig.search, 300);
@@ -124,11 +120,11 @@ function RouteComponent() {
   }, [membersComponent.current?.getBoundingClientRect().height]);
 
   useEffect(() => {
-    const fetchData = async () => {
-      await fetchProject();
-      await fetchMembers(tableConfig);
-    };
-    fetchData();
+    fetchProject();
+  }, [selfEmail]);
+
+  useEffect(() => {
+    if (tableConfig.membersByPage !== null) fetchMembers(tableConfig);
   }, [selfEmail, tableConfig.page, tableConfig.membersByPage, searchDebounced]);
 
   // REMOVE MEMBER CONFIG
@@ -146,6 +142,8 @@ function RouteComponent() {
   const [addWindowOpen, setAddWindowOpen] = useState(false);
 
   const fetchAvailableUsers = async (search: string) => {
+    if (!projectId) return [];
+
     const res = await $api.get(`/projects/${projectId}/available-users`, {
       params: { search },
     });
@@ -199,6 +197,7 @@ function RouteComponent() {
         selectedIds={controlledTableSelectState.ids}
       />
       <SelectionWindow
+        objectId={projectId}
         title="Add project members"
         open={addWindowOpen}
         onClose={() => setAddWindowOpen(false)}

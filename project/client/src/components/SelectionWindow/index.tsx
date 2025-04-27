@@ -12,6 +12,7 @@ import UserIcon from "../SVG/UserIcon";
 import InitAvatar from "../InitAvatar";
 
 interface Props {
+  objectId: string;
   title: string;
   open: boolean;
   onClose: () => void;
@@ -25,6 +26,7 @@ export interface SimpleEntity {
 }
 
 export default function SelectionWindow({
+  objectId,
   title,
   open,
   onClose,
@@ -58,18 +60,24 @@ export default function SelectionWindow({
     }
   };
 
+  const onWindowClose = () => {
+    onClose();
+    setAddMemberSearch("");
+    setSelectedUsers(new Set());
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       const users = await fetchAvailableUsers(searchDebounced);
       setAvailableUsers(users);
     };
     fetchData();
-  }, [searchDebounced]);
+  }, [searchDebounced, objectId]);
 
   return (
     <ModalWindow
       open={open}
-      onClose={onClose}
+      onClose={onWindowClose}
       onSubmit={() => {}}
       title={title}
       type="form"
