@@ -200,8 +200,12 @@ function RouteComponent() {
         objectId={projectId}
         title="Add project members"
         open={addWindowOpen}
-        onClose={() => setAddWindowOpen(false)}
+        onClose={() => {
+          setAddWindowOpen(false);
+          fetchMembers(tableConfig);
+        }}
         fetchAvailableUsers={fetchAvailableUsers}
+        onSubmitURL={`/projects/${projectId}/members`}
       />
     </div>
   );

@@ -8,6 +8,7 @@ router.post("/", ProjectController.createProject);
 router.get("/archived", ProjectController.getArchivedProjects);
 router.get("/:id", ProjectController.getProjectById);
 router.get("/:id/members", ProjectController.getMembers);
+router.post("/:id/members", ProjectController.addMembers);
 router.delete("/:id/members", ProjectController.deleteMembers);
 router.get("/:id/available-users", ProjectController.getAvailableUsers);
 

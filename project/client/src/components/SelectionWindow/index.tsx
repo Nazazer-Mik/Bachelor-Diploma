@@ -10,11 +10,13 @@ import { useDebounce } from "@uidotdev/usehooks";
 import { ReactNode } from "@tanstack/react-router";
 import UserIcon from "../SVG/UserIcon";
 import InitAvatar from "../InitAvatar";
+import $api from "../../http/axios-client";
 
 interface Props {
   objectId: string;
   title: string;
   open: boolean;
+  onSubmitURL: string;
   onClose: () => void;
   fetchAvailableUsers: (search: string) => Promise<SimpleUser[]>;
 }
@@ -29,6 +31,7 @@ export default function SelectionWindow({
   objectId,
   title,
   open,
+  onSubmitURL,
   onClose,
   fetchAvailableUsers,
 }: Props) {
@@ -66,6 +69,17 @@ export default function SelectionWindow({
     setSelectedUsers(new Set());
   };
 
+  const onSubmit = async () => {
+    try {
+      await $api.post(onSubmitURL, { entities: [...selectedUsers] });
+
+      onWindowClose();
+      showPopup("Users added!", "success", "dark");
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       const users = await fetchAvailableUsers(searchDebounced);
@@ -78,7 +92,7 @@ export default function SelectionWindow({
     <ModalWindow
       open={open}
       onClose={onWindowClose}
-      onSubmit={() => {}}
+      onSubmit={onSubmit}
       title={title}
       type="form"
     >
