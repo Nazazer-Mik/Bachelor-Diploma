@@ -133,7 +133,12 @@ export default class GroupModel {
     return res.rows[0].id;
   }
 
-  static async getAllSimple() {
-    return (await pool.query("SELECT id, name FROM groups;")).rows;
+  static async getAllSimple(search: string) {
+    return (
+      await pool.query(
+        "SELECT 'group-' || id AS id, name FROM groups WHERE name ILIKE '%' || $1 || '%' LIMIT 10;",
+        [search]
+      )
+    ).rows;
   }
 }

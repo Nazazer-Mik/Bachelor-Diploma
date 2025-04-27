@@ -29,6 +29,11 @@ export interface ProjectDB {
   owner_fk: string;
 }
 
+export interface SimpleEntity {
+  id: string;
+  name: string;
+}
+
 export default class ProjectModel {
   static async getAll(search: string) {
     const result = await pool.query(
@@ -120,5 +125,17 @@ export default class ProjectModel {
       `DELETE FROM project_participants WHERE project_id_fk = $1 AND user_id_fk = $2;`,
       [projectId, userId]
     );
+  }
+
+  static async getAvailableUsers(projectId: number, search: string) {
+    const res = await pool.query(
+      `SELECT DISTINCT u.id AS id, u.first_name || ' ' || u.last_name AS name FROM users u \
+      LEFT JOIN project_participants pp ON u.id = pp.user_id_fk AND pp.project_id_fk = $1 \
+      WHERE pp.project_id_fk IS NULL AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%' \
+      LIMIT 15;`,
+      [projectId, search]
+    );
+
+    return res.rows;
   }
 }

@@ -10,6 +10,8 @@ import { SimpleUser } from "../../../models/user";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { GiCheckMark } from "react-icons/gi";
 import "./styles.scss";
+import UserIcon from "../../SVG/UserIcon";
+import InitAvatar from "../../InitAvatar";
 
 interface AddMemberWindowProps {
   groupId: string;

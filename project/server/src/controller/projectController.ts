@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import ProjectModel, { Project } from "../model/projectModel";
+import ProjectModel, { Project, SimpleEntity } from "../model/projectModel";
 import ValidationError from "../exceptions/validation-error";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import { SafeUser } from "../dtos/userDTO";
@@ -189,6 +189,7 @@ export default class ProjectController {
     try {
       const user = req.user as SafeUser;
       const projectId = Number(req.params.id);
+      const search = req.query.search as string;
 
       const userId = (await UserModel.getByEmail(user?.email))[0].id;
       if (!userId) throw DBError.NotFound();
@@ -202,10 +203,16 @@ export default class ProjectController {
         throw PermissionsError.ContentPermissions();
       }
 
-      const groups = await GroupModel.getAllSimple();
-      // select available users, modify groupIds to be group-xyz
+      const groups = await GroupModel.getAllSimple(search);
+      const users = await ProjectModel.getAvailableUsers(projectId, search);
 
-      res.send("OK");
+      res
+        .status(200)
+        .json(
+          [...users, ...groups].sort(
+            (a: SimpleEntity, b: SimpleEntity) => Number(a.id) - Number(b.id)
+          )
+        );
     } catch (e) {
       next(e);
     }

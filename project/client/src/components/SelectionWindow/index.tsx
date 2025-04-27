@@ -8,6 +8,8 @@ import { usePopup } from "../../CustomHooks/ModalPopup";
 import { SimpleUser } from "../../models/user";
 import { useDebounce } from "@uidotdev/usehooks";
 import { ReactNode } from "@tanstack/react-router";
+import UserIcon from "../SVG/UserIcon";
+import InitAvatar from "../InitAvatar";
 
 interface Props {
   title: string;
@@ -97,7 +99,16 @@ export default function SelectionWindow({
           {availableUsers?.map((u) => (
             <AvailableUserLine
               key={u.name}
-              user={u}
+              user={{
+                ...u,
+                avatar: u.id.includes("group") ? (
+                  <div className="custom-avatar-wrapper">
+                    <InitAvatar name={u.name} />
+                  </div>
+                ) : (
+                  <UserIcon />
+                ),
+              }}
               onClick={() => selectUser(u)}
             />
           ))}

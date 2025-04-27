@@ -146,10 +146,11 @@ function RouteComponent() {
   const [addWindowOpen, setAddWindowOpen] = useState(false);
 
   const fetchAvailableUsers = async (search: string) => {
-    const res = await $api.get(`/projects/${projectId}/available-users`);
-    console.log(res.data);
+    const res = await $api.get(`/projects/${projectId}/available-users`, {
+      params: { search },
+    });
 
-    return [] as SimpleEntity[];
+    return res.data as SimpleEntity[];
   };
 
   return (
