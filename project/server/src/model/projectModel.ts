@@ -1,5 +1,6 @@
 import { PageConfig } from "../dtos/pageDTO";
 import { pool } from "./db";
+import GroupModel from "./groupModel";
 
 export type ProjectStatusDB =
   | "preparation"
@@ -137,5 +138,30 @@ export default class ProjectModel {
     );
 
     return res.rows;
+  }
+
+  static async addMember(projectId: number, userId: number, weight: number) {
+    await pool.query(
+      `INSERT INTO project_participants(project_id_fk, user_id_fk, weight) VALUES($1, $2, $3);`,
+      [projectId, userId, weight]
+    );
+  }
+
+  static async addGroup(projectId: number, groupId: number, weight: number) {
+    const users = await GroupModel.getAllMembers(groupId);
+    const client = await pool.connect();
+
+    try {
+      await client.query("BEGIN");
+
+      for (const u of users) await this.addMember(projectId, u.id!, weight);
+
+      await client.query("COMMIT");
+    } catch (e) {
+      await client.query("ROLLBACK");
+      throw e;
+    } finally {
+      client.release();
+    }
   }
 }

@@ -22,32 +22,32 @@ export default function PreparationMovableWindow({
   }, []);
 
   // move the window every frame
-  useLayoutEffect(() => {
-    const el = pageRef.current;
-    const size = sizeRef.current;
-    if (!el || !size) return;
+  // useLayoutEffect(() => { --------------------- ANIMATION DISABLED
+  //   const el = pageRef.current;
+  //   const size = sizeRef.current;
+  //   if (!el || !size) return;
 
-    const clamp = (n: number, min: number, max: number) =>
-      Math.min(Math.max(n, min), max);
-    const movementLength = 10;
+  //   const clamp = (n: number, min: number, max: number) =>
+  //     Math.min(Math.max(n, min), max);
+  //   const movementLength = 10;
 
-    const loop = () => {
-      const { elementX, elementY } = mouse; // latest coords
-      const { w, h } = size;
+  //   const loop = () => {
+  //     const { elementX, elementY } = mouse; // latest coords
+  //     const { w, h } = size;
 
-      const dx = (movementLength * elementX - w / 2) / w;
-      const dy = (movementLength * elementY) / h;
+  //     const dx = (movementLength * elementX - w / 2) / w;
+  //     const dy = (movementLength * elementY) / h;
 
-      const newX = Math.abs(dx) > movementLength ? 0 : dx;
-      const newY = Math.abs(dy) > movementLength ? 0 : dy;
+  //     const newX = Math.abs(dx) > movementLength ? 0 : dx;
+  //     const newY = Math.abs(dy) > movementLength ? 0 : dy;
 
-      el.style.transform = `translate(${newX}px, ${newY}px)`;
-      rafRef.current = requestAnimationFrame(loop);
-    };
+  //     el.style.transform = `translate(${newX}px, ${newY}px)`;
+  //     rafRef.current = requestAnimationFrame(loop);
+  //   };
 
-    rafRef.current = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(rafRef.current!);
-  }, [mouse]); // <- updates rAF callback when the hook object changes
+  //   rafRef.current = requestAnimationFrame(loop);
+  //   return () => cancelAnimationFrame(rafRef.current!);
+  // }, [mouse]); // <- updates rAF callback when the hook object changes
 
   // tell useMouse which element we’re tracking
   useLayoutEffect(() => {

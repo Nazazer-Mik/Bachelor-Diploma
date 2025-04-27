@@ -74,7 +74,7 @@ export default function SelectionWindow({
       await $api.post(onSubmitURL, { entities: [...selectedUsers] });
 
       onWindowClose();
-      showPopup("Users added!", "success", "dark");
+      showPopup("Users successfully added!", "success", "dark");
     } catch (e) {
       console.log(e);
     }

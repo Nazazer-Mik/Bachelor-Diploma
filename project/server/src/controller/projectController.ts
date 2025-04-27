@@ -173,8 +173,6 @@ export default class ProjectController {
         await ProjectModel.deleteMember(String(projectId), id);
       }
 
-      console.log(userIdsToDelete);
-
       res.send("OK");
     } catch (e) {
       next(e);
@@ -219,10 +217,12 @@ export default class ProjectController {
   }
 
   static async addMembers(req: AuthRequest, res: Response, next: NextFunction) {
+    const DEFAULT_WEIGHT = 100;
+
     try {
       const user = req.user as SafeUser;
       const projectId = Number(req.params.id);
-      const entities = req.body.entities;
+      const entities = req.body.entities as SimpleEntity[];
 
       const userId = (await UserModel.getByEmail(user?.email))[0].id;
       if (!userId) throw DBError.NotFound();
@@ -236,8 +236,22 @@ export default class ProjectController {
         throw PermissionsError.ContentPermissions();
       }
 
-      console.log(entities);
-      // Need to ad users and pour users from groups into project
+      for (const entity of entities) {
+        if (entity.id.includes("group")) {
+          const groupId = entity.id.replace("group-", "");
+          await ProjectModel.addGroup(
+            projectId,
+            Number(groupId),
+            DEFAULT_WEIGHT
+          );
+        } else {
+          await ProjectModel.addMember(
+            projectId,
+            Number(entity.id),
+            DEFAULT_WEIGHT
+          );
+        }
+      }
 
       res.send("OK");
     } catch (e) {

@@ -128,15 +128,23 @@
   }
 
   .date-row {
-    font-size: 1.1em;
+    b {
+      padding-right: 10px;
+      font-size: 1.4em;
+    }
 
     p {
+      font-size: 1.25em;
       user-select: none;
       font-weight: 600;
-      color: var(--text-cloudy);
+      color: var(--text-heavy);
 
       display: flex;
       align-items: center;
+    }
+
+    div {
+      padding-top: 3px;
     }
 
     svg {

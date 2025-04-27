@@ -1,4 +1,5 @@
 import { pool } from "./db";
+import { User } from "./userModel";
 
 export interface Group {
   id: number;
@@ -44,6 +45,17 @@ export default class GroupModel {
       [id]
     );
     return result.rows[0].count;
+  }
+
+  static async getAllMembers(id: number): Promise<User[]> {
+    const result = await pool.query(
+      `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name, u.role, is_owner AS owner
+       FROM group_members gm
+       INNER JOIN users u on u.id = gm.user_id_fk
+       WHERE gm.group_id_fk = $1;`,
+      [id]
+    );
+    return result.rows;
   }
 
   static async getMembers(
