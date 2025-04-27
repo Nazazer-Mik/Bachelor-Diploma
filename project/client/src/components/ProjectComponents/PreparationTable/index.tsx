@@ -20,13 +20,19 @@ import {
 } from "@table-library/react-table-library/table";
 import CommonInput from "../../CommonInput";
 import "./styles.scss";
+import $api from "../../../http/axios-client";
 
 interface Props {
   members: ProjectMember[];
   select: Select<ProjectMember>;
+  projectId: string;
 }
 
-export default function PreparationTable({ members, select }: Props) {
+export default function PreparationTable({
+  members,
+  select,
+  projectId,
+}: Props) {
   const theme = useTheme([
     getTheme(),
     {
@@ -35,6 +41,19 @@ export default function PreparationTable({ members, select }: Props) {
           `,
     },
   ]);
+
+  const updateWeight = async (userId: string, weight: number) => {
+    try {
+      await $api.put(`/projects/${projectId}/member`, {
+        data: {
+          userId,
+          weight,
+        },
+      });
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   return (
     <Table data={{ nodes: members }} select={select} theme={theme}>
@@ -58,8 +77,13 @@ export default function PreparationTable({ members, select }: Props) {
                 <Cell>
                   <CommonInput
                     type="number"
-                    value={String(item.weight)}
+                    defaultValue={String(item.weight)}
                     onChange={() => {}}
+                    onBlur={(e) =>
+                      updateWeight(String(item.id), e.target.value)
+                    }
+                    min={1}
+                    max={100}
                   />
                 </Cell>
               </Row>

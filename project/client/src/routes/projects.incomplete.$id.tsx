@@ -167,7 +167,11 @@ function RouteComponent() {
           {members ? (
             members.length ? (
               <>
-                <PreparationTable members={members} select={select} />
+                <PreparationTable
+                  projectId={projectId}
+                  members={members}
+                  select={select}
+                />
                 <PagePanel
                   currentPage={tableConfig.page}
                   totalPages={tableConfig.totalPages}

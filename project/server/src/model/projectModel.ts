@@ -164,4 +164,11 @@ export default class ProjectModel {
       client.release();
     }
   }
+
+  static async updateMember(projectId: number, userId: number, weight: number) {
+    await pool.query(
+      "UPDATE project_participants SET weight = $3 WHERE project_id_fk = $1 AND user_Id_fk = $2;",
+      [projectId, userId, weight]
+    );
+  }
 }
