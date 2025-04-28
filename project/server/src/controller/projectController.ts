@@ -61,7 +61,7 @@ export default class ProjectController {
         startDate: Date
       ) => {
         switch (currentStatus) {
-          case "peer review":
+          case "assessment":
             if (Date.now() <= startDate.getTime()) {
               return "upcoming";
             } else {

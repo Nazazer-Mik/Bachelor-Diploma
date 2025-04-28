@@ -4,7 +4,7 @@ import GroupModel from "./groupModel";
 
 export type ProjectStatusDB =
   | "preparation"
-  | "peer review"
+  | "assessment"
   | "voting"
   | "ended"
   | "cancelled";
@@ -187,7 +187,7 @@ export default class ProjectModel {
 
   static async publishProject(projectId: number) {
     await pool.query(
-      "UPDATE projects SET status='peer review', creation_date = NOW() WHERE id = $1;",
+      "UPDATE projects SET status='assessment', creation_date = NOW() WHERE id = $1;",
       [projectId]
     );
   }
