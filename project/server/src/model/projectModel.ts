@@ -175,4 +175,11 @@ export default class ProjectModel {
   static async deleteProject(projectId: number) {
     await pool.query("DELETE FROM projects WHERE id = $1;", [projectId]);
   }
+
+  static async publishProject(projectId: number) {
+    await pool.query(
+      "UPDATE projects SET status='peer review' WHERE id = $1;",
+      [projectId]
+    );
+  }
 }

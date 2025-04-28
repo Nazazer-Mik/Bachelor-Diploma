@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import $api from "../http/axios-client";
 import URLEncryption from "../services/url-encryption-service";
@@ -36,6 +36,7 @@ interface TableConfigType {
 }
 
 function RouteComponent() {
+  const navigate = useNavigate({ from: "/projects/incomplete/$id" });
   const [projectData, setProjectData] = useState<ProjectFull>();
   const [members, setMembers] = useState<ProjectMember[]>();
 
@@ -155,6 +156,18 @@ function RouteComponent() {
   // REMOVE PROJECT CONFIG
   const [rmProjectWindowOpen, setRmProjectWindowOpen] = useState(false);
 
+  // PUBLISH
+  const publishProject = async () => {
+    try {
+      await $api.post(`/projects/${projectId}/publish`);
+      showPopup("Project published successfully!", "success");
+      navigate({ to: "/projects" });
+    } catch (e) {
+      console.log(e);
+      showPopup("Unknown exception occured!", "error");
+    }
+  };
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={projectData} />
@@ -195,7 +208,7 @@ function RouteComponent() {
           )}
         </div>
         <PreparationProjectControls
-          onPublish={() => {}}
+          onPublish={publishProject}
           onDelete={() => setRmProjectWindowOpen(true)}
         />
       </div>
