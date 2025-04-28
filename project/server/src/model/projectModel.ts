@@ -142,7 +142,9 @@ export default class ProjectModel {
 
   static async addMember(projectId: number, userId: number, weight: number) {
     await pool.query(
-      `INSERT INTO project_participants(project_id_fk, user_id_fk, weight) VALUES($1, $2, $3);`,
+      `INSERT INTO project_participants (project_id_fk, user_id_fk, weight) \
+      VALUES ($1, $2, $3) \
+      ON CONFLICT (project_id_fk, user_id_fk) DO NOTHING;`,
       [projectId, userId, weight]
     );
   }

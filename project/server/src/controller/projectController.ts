@@ -11,6 +11,29 @@ import GroupModel from "../model/groupModel";
 import LogicError from "../exceptions/logic-error";
 
 export default class ProjectController {
+  static async #getIds(req: AuthRequest) {
+    const user = req.user as SafeUser;
+    const projectId = Number(req.params.id);
+
+    const userId = (await UserModel.getByEmail(user?.email))[0].id;
+    if (!userId) throw DBError.NotFound();
+
+    return { projectId, userId };
+  }
+
+  static async #checkUserOwner(projectId: number, userId: number) {
+    const project = await ProjectModel.getOne(projectId);
+
+    if (
+      project.status === "preparation" &&
+      project.owner_fk !== String(userId)
+    ) {
+      throw PermissionsError.ContentPermissions();
+    }
+
+    return project;
+  }
+
   static async getAllProjects(req: Request, res: Response, next: NextFunction) {
     try {
       const { search } = req.query;
@@ -119,21 +142,9 @@ export default class ProjectController {
 
   static async getMembers(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
+      const { projectId, userId } = await ProjectController.#getIds(req);
       const pageParams = new PageDTO(req.query);
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       const { members, total } = await ProjectModel.getMembers(
         projectId,
@@ -154,21 +165,9 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
+      const { projectId, userId } = await ProjectController.#getIds(req);
       const userIdsToDelete = req.body.userIds as string[];
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       for (const id of userIdsToDelete) {
         await ProjectModel.deleteMember(String(projectId), id);
@@ -186,21 +185,9 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
+      const { projectId, userId } = await ProjectController.#getIds(req);
       const search = req.query.search as string;
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       const groups = await GroupModel.getAllSimple(search);
       const users = await ProjectModel.getAvailableUsers(projectId, search);
@@ -221,21 +208,10 @@ export default class ProjectController {
     const DEFAULT_WEIGHT = 100;
 
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
+      const { projectId, userId } = await ProjectController.#getIds(req);
       const entities = req.body.entities as SimpleEntity[];
 
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       for (const entity of entities) {
         if (entity.id.includes("group")) {
@@ -266,21 +242,10 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
+      const { projectId, userId } = await ProjectController.#getIds(req);
       const newData = req.body.data as { userId: string; weight: string };
 
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       await ProjectModel.updateMember(
         projectId,
@@ -300,20 +265,11 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      const project = await ProjectController.#checkUserOwner(
+        projectId,
+        userId
+      );
 
       if (project.status !== "preparation") {
         const msg = "Project can only be deleted on preparation stage!";
@@ -334,20 +290,8 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const user = req.user as SafeUser;
-      const projectId = Number(req.params.id);
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(projectId);
-
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserOwner(projectId, userId);
 
       await ProjectModel.publishProject(projectId);
 
