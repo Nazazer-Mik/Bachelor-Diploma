@@ -22,12 +22,12 @@ export interface ProjectDB {
   id: string;
   name: string;
   description: string;
-  creation_date: Date;
+  creation_date?: Date;
   start_date: Date;
   deadline_date: Date;
   status: ProjectStatusDB;
-  anonymous: boolean;
-  owner_fk: string;
+  anonymous?: boolean;
+  owner_fk?: string;
 }
 
 export interface SimpleEntity {
@@ -36,10 +36,17 @@ export interface SimpleEntity {
 }
 
 export default class ProjectModel {
-  static async getAll(search: string) {
+  static async getAllCurrent(
+    search: string,
+    userId: number
+  ): Promise<ProjectDB[]> {
     const result = await pool.query(
-      "SELECT id, name, description, deadline_date, status FROM projects WHERE name ILIKE '%' || $1 || '%';",
-      [search]
+      `SELECT DISTINCT id, name, description, start_date, deadline_date, status \
+      FROM projects \
+      INNER JOIN project_participants pp ON pp.project_id_fk = id \
+      WHERE name ILIKE '%' || $1 || '%' AND status NOT IN ('ended', 'cancelled') \
+      AND (owner_fk = $2 OR (pp.user_id_fk = $2 AND status != 'preparation'));`,
+      [search, userId]
     );
     return result.rows;
   }
@@ -66,7 +73,7 @@ export default class ProjectModel {
 
     const result = await pool.query(
       `SELECT id, name, description, deadline_date, status FROM projects \
-      WHERE (name ILIKE '%' || $1 || '%') AND status IN ('Ended', 'Cancelled') \
+      WHERE (name ILIKE '%' || $1 || '%') AND status IN ('ended', 'cancelled') \
       ORDER BY ${sortOption} \
       OFFSET $2 \
       LIMIT $3;`,
@@ -180,7 +187,7 @@ export default class ProjectModel {
 
   static async publishProject(projectId: number) {
     await pool.query(
-      "UPDATE projects SET status='peer review' WHERE id = $1;",
+      "UPDATE projects SET status='peer review', creation_date = NOW() WHERE id = $1;",
       [projectId]
     );
   }

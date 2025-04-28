@@ -3,7 +3,7 @@ import ProjectController from "../controller/projectController";
 
 const router = Router();
 
-router.get("/", ProjectController.getAllProjects);
+router.get("/", ProjectController.getAllCurrentProjects);
 router.post("/", ProjectController.createProject);
 router.get("/archived", ProjectController.getArchivedProjects);
 router.get("/:id", ProjectController.getProjectById);

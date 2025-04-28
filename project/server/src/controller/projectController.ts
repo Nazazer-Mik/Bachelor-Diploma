@@ -1,5 +1,9 @@
 import { NextFunction, Request, Response } from "express";
-import ProjectModel, { Project, SimpleEntity } from "../model/projectModel";
+import ProjectModel, {
+  Project,
+  ProjectStatusDB,
+  SimpleEntity,
+} from "../model/projectModel";
 import ValidationError from "../exceptions/validation-error";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import { SafeUser } from "../dtos/userDTO";
@@ -11,12 +15,18 @@ import GroupModel from "../model/groupModel";
 import LogicError from "../exceptions/logic-error";
 
 export default class ProjectController {
-  static async #getIds(req: AuthRequest) {
+  static async #getUserId(req: AuthRequest) {
     const user = req.user as SafeUser;
-    const projectId = Number(req.params.id);
 
     const userId = (await UserModel.getByEmail(user?.email))[0].id;
     if (!userId) throw DBError.NotFound();
+
+    return userId;
+  }
+
+  static async #getIds(req: AuthRequest) {
+    const projectId = Number(req.params.id);
+    const userId = await ProjectController.#getUserId(req);
 
     return { projectId, userId };
   }
@@ -34,13 +44,46 @@ export default class ProjectController {
     return project;
   }
 
-  static async getAllProjects(req: Request, res: Response, next: NextFunction) {
+  static async getAllCurrentProjects(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
     try {
+      const userId = await ProjectController.#getUserId(req);
       const { search } = req.query;
 
-      const projects = await ProjectModel.getAll(String(search));
+      const projects = await ProjectModel.getAllCurrent(String(search), userId);
 
-      res.status(200).json({ projects });
+      // Converting DB status format to the frontend format
+      const transformStatus = (
+        currentStatus: ProjectStatusDB,
+        startDate: Date
+      ) => {
+        switch (currentStatus) {
+          case "peer review":
+            if (Date.now() <= startDate.getTime()) {
+              return "upcoming";
+            } else {
+              return currentStatus;
+            }
+            break;
+          default:
+            return currentStatus;
+        }
+      };
+
+      const reformedProjects = projects.map((p) => ({
+        ...p,
+        status: transformStatus(p.status, p.start_date),
+      }));
+
+      console.log("PROJECTS:\n\n");
+      console.log(projects);
+      console.log("REFORMED PROJECTS:\n\n");
+      console.log(reformedProjects);
+
+      res.status(200).json({ projects: reformedProjects });
     } catch (e) {
       next(e);
     }
