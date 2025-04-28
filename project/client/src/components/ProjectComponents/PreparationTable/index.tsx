@@ -44,10 +44,12 @@ export default function PreparationTable({
 
   const updateWeight = async (userId: string, weight: number) => {
     try {
+      const clampedWeight = Math.max(Math.min(weight, 100), 1);
+
       await $api.put(`/projects/${projectId}/member`, {
         data: {
           userId,
-          weight,
+          weight: clampedWeight,
         },
       });
     } catch (e) {
@@ -64,7 +66,7 @@ export default function PreparationTable({
               <HeaderCellSelect />
               <HeaderCell />
               <HeaderCell>Full Name</HeaderCell>
-              <HeaderCell>Power</HeaderCell>
+              <HeaderCell>Power (1 - 100)</HeaderCell>
             </HeaderRow>
           </Header>
 

@@ -18,13 +18,13 @@ export default function PreparationProjectControls({
       <TableButton
         innerText="Delete Project"
         innerIcon={<IoClose />}
-        onClick={onPublish}
+        onClick={onDelete}
         color="#D1495B"
       />
       <TableButton
         innerText="Publish Project"
         innerIcon={<FaCloudUploadAlt />}
-        onClick={onDelete}
+        onClick={onPublish}
       />
     </div>
   );

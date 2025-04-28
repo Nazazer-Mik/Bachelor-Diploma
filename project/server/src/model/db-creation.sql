@@ -66,7 +66,7 @@ ADD CONSTRAINT "projects_name_unique" UNIQUE ("name");
 
 
 CREATE TABLE "project_participants" (
-	"project_id_fk" BIGINT NOT NULL REFERENCES projects(id),
+	"project_id_fk" BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
 	"user_id_fk" BIGINT NOT NULL REFERENCES users(id),
     "weight" SMALLINT NOT NULL,
     PRIMARY KEY("project_id_fk", "user_id_fk")

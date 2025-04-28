@@ -171,4 +171,8 @@ export default class ProjectModel {
       [projectId, userId, weight]
     );
   }
+
+  static async deleteProject(projectId: number) {
+    await pool.query("DELETE FROM projects WHERE id = $1;", [projectId]);
+  }
 }

@@ -8,6 +8,7 @@ import DBError from "../exceptions/db-error";
 import PermissionsError from "../exceptions/permissions-error";
 import PageDTO from "../dtos/pageDTO";
 import GroupModel from "../model/groupModel";
+import LogicError from "../exceptions/logic-error";
 
 export default class ProjectController {
   static async getAllProjects(req: Request, res: Response, next: NextFunction) {
@@ -286,6 +287,40 @@ export default class ProjectController {
         Number(newData.userId),
         Number(newData.weight)
       );
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async deleteProject(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const user = req.user as SafeUser;
+      const projectId = Number(req.params.id);
+
+      const userId = (await UserModel.getByEmail(user?.email))[0].id;
+      if (!userId) throw DBError.NotFound();
+
+      const project = await ProjectModel.getOne(projectId);
+
+      if (
+        project.status === "preparation" &&
+        project.owner_fk !== String(userId)
+      ) {
+        throw PermissionsError.ContentPermissions();
+      }
+
+      if (project.status !== "preparation") {
+        const msg = "Project can only be deleted on preparation stage!";
+        throw LogicError.ConflictAction(msg);
+      }
+
+      await ProjectModel.deleteProject(projectId);
 
       res.send("OK");
     } catch (e) {

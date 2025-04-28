@@ -22,6 +22,7 @@ import { useDebounce } from "@uidotdev/usehooks";
 import { usePopup } from "../CustomHooks/ModalPopup";
 import PreparationRemoveMemberWindow from "../components/ProjectComponents/PreparationRemoveMemberWindow";
 import SelectionWindow, { SimpleEntity } from "../components/SelectionWindow";
+import PreparationRemoveProjectWindow from "../components/ProjectComponents/PreparationRemoveProjectWindow";
 
 export const Route = createFileRoute("/projects/incomplete/$id")({
   component: RouteComponent,
@@ -151,6 +152,9 @@ function RouteComponent() {
     return res.data as SimpleEntity[];
   };
 
+  // REMOVE PROJECT CONFIG
+  const [rmProjectWindowOpen, setRmProjectWindowOpen] = useState(false);
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={projectData} />
@@ -190,7 +194,10 @@ function RouteComponent() {
             <p>Loading...</p>
           )}
         </div>
-        <PreparationProjectControls onPublish={() => {}} onDelete={() => {}} />
+        <PreparationProjectControls
+          onPublish={() => {}}
+          onDelete={() => setRmProjectWindowOpen(true)}
+        />
       </div>
       <PreparationRemoveMemberWindow
         open={removeWindowOpen}
@@ -210,6 +217,11 @@ function RouteComponent() {
         }}
         fetchAvailableUsers={fetchAvailableUsers}
         onSubmitURL={`/projects/${projectId}/members`}
+      />
+      <PreparationRemoveProjectWindow
+        projectId={projectId}
+        open={rmProjectWindowOpen}
+        setOpen={setRmProjectWindowOpen}
       />
     </div>
   );

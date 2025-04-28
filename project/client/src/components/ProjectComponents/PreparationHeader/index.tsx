@@ -40,14 +40,14 @@ export default function PreparationHeader({
           <p>
             <FaCalendarAlt />
             <b>Start Date: </b>
-            <div>{project?.startDate.buildStringDate()}</div>
+            {project?.startDate.buildStringDate()}
           </p>
         </div>
         <div className="date-row">
           <p>
             <FaCalendarCheck />
             <b>End Date: </b>
-            <div>{project?.endDate.buildStringDate()}</div>
+            {project?.endDate.buildStringDate()}
           </p>
         </div>
       </div>
