@@ -19,6 +19,7 @@ function RouteComponent() {
   const encodedId = Route.useParams().id;
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const decodedId = URLEncryption.decryptPart(encodedId, selfEmail);
+  const navigate = useNavigate({ from: "/users/$id" });
 
   const [userData, setUserData] = useState<
     UserDataFull & { approved: boolean }
@@ -53,8 +54,11 @@ function RouteComponent() {
   }, [selfEmail]);
 
   return (
-    <div className="user-page-container">
-      <div className="user-window">
+    <div
+      className="user-page-container"
+      onClick={() => navigate({ to: "/users" })}
+    >
+      <div className="user-window" onClick={(e) => e.stopPropagation()}>
         <div className="user-header">
           <UserIcon />
           <div>
