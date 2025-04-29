@@ -46,11 +46,14 @@ export default class ProjectModel {
     userId: number
   ): Promise<ProjectDB[]> {
     const result = await pool.query(
-      `SELECT DISTINCT id, name, description, start_date, deadline_date, status \
-      FROM projects \
-      INNER JOIN project_participants pp ON pp.project_id_fk = id \
-      WHERE name ILIKE '%' || $1 || '%' AND status NOT IN ('ended', 'cancelled') \
-      AND (owner_fk = $2 OR (pp.user_id_fk = $2 AND status != 'preparation'));`,
+      `SELECT id, name, description, start_date, deadline_date, status 
+      FROM projects
+      WHERE name ILIKE '%' || $1 || '%' AND status NOT IN ('ended', 'cancelled') 
+      AND (owner_fk = $2 OR EXISTS (
+          SELECT 1
+          FROM project_participants pp
+          WHERE pp.project_id_fk = $2
+        ));`,
       [search, userId]
     );
     return result.rows;

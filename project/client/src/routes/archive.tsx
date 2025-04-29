@@ -31,7 +31,14 @@ function RouteComponent() {
 
   useEffect(() => {
     fetchProjects(true);
-  }, [settings]);
+  }, [
+    settings.pageNumber,
+    settings.pageSize,
+    settings.searchCriteria,
+    settings.sort,
+  ]);
+
+  console.log(settings);
 
   return (
     <div className="archive">
@@ -57,22 +64,26 @@ function RouteComponent() {
         </div>
 
         <div>
-          {projects.map((p) => (
-            <ProjectTile
-              id={p.id}
-              title={p.name}
-              description={p.description}
-              dueDate={p.getConciseDate()}
-              color="dead"
-              key={p.id}
-            >
-              <span className="decision">
-                <hr />
-                <strong>Final decision: </strong>
-                {"Final decision - option to be fetched or None if cancelled."}
-              </span>
-            </ProjectTile>
-          )) ?? notFound}
+          {projects.length
+            ? projects.map((p) => (
+                <ProjectTile
+                  id={p.id}
+                  title={p.name}
+                  description={p.description}
+                  dueDate={p.getConciseDate()}
+                  color="dead"
+                  key={p.id}
+                >
+                  <span className="decision">
+                    <hr />
+                    <strong>Final decision: </strong>
+                    {
+                      "Final decision - option to be fetched or None if cancelled."
+                    }
+                  </span>
+                </ProjectTile>
+              ))
+            : notFound}
           <PagePanel
             currentPage={settings.pageNumber}
             totalPages={settings.totalPages || 1}
