@@ -35,6 +35,11 @@ export interface SimpleEntity {
   name: string;
 }
 
+export interface MemberData {
+  userId: string;
+  weight: string;
+}
+
 export default class ProjectModel {
   static async getAllCurrent(
     search: string,

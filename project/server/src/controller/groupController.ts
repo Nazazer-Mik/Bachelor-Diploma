@@ -1,31 +1,38 @@
 import { NextFunction, Request, Response } from "express";
-import GroupModel, { Group } from "../model/groupModel";
+import GroupModel from "../model/groupModel";
 import ValidationError from "../exceptions/validation-error";
 import { AuthRequest } from "../middlewares/auth-middleware";
-import UserController from "./userController";
 import UserModel from "../model/userModel";
 import { SafeUser } from "../dtos/userDTO";
 import PrivilegesChecker from "../services/privileges-service";
 import DBError from "../exceptions/db-error";
-import CredentialsValidatorService from "../services/validation-service";
+import GroupService from "../services/group-service";
 
 export default class GroupController {
+  static #getGroupId(req: AuthRequest) {
+    const groupId = Number(req.params.id);
+
+    if (!groupId) {
+      throw ValidationError.InvalidReqParams();
+    }
+
+    return groupId;
+  }
+
+  static async #getUserId(user: SafeUser) {
+    const userId = (await UserModel.getByEmail(user?.email))[0].id;
+    if (!userId) throw DBError.NotFound();
+    return userId;
+  }
+
   static async getAll(req: Request, res: Response, next: NextFunction) {
     try {
       const { search } = req.query;
 
-      const groups = await GroupModel.getAll(String(search));
-
-      type GroupWithMembers = Group & { membersNumber: number };
-      const groupsConcise: GroupWithMembers[] = await Promise.all(
-        groups.map(async (g) => {
-          const membersNumber = await GroupModel.getMembersNumber(g.id);
-          return { ...g, membersNumber };
-        })
-      );
+      const groups = await GroupService.getAll(String(search));
 
       res.status(200).json({
-        groups: groupsConcise,
+        groups,
       });
     } catch (e) {
       console.log(e);
@@ -37,16 +44,13 @@ export default class GroupController {
     try {
       const { name, description } = req.body;
       const user = req.user as SafeUser;
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
+      const userId = await GroupController.#getUserId(user);
 
       if (!name || !description) {
         throw ValidationError.InvalidReqParams();
       }
 
-      const id = await GroupModel.createGroup(name, description);
-      await GroupModel.addMember(id, userId, true);
+      await GroupService.createOne(name, description, userId);
 
       res.send("OK");
     } catch (e) {
@@ -56,40 +60,14 @@ export default class GroupController {
   }
 
   static async getOne(req: Request, res: Response, next: NextFunction) {
-    const MEMBERS_PER_PAGE = 10;
-
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const page = Number(req.query.page);
       const search = String(req.query.search);
 
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
+      const groupData = await GroupService.getOne(groupId, page, search);
 
-      const groupData = await GroupModel.getOne(groupId);
-      const membersNumber = await GroupModel.getMembersNumber(groupId);
-      const ownersNumber = await GroupModel.getOwnersNumber(groupId);
-      const members = await GroupModel.getMembers(
-        groupId,
-        MEMBERS_PER_PAGE,
-        page,
-        search
-      );
-      const membersNumberWithSearch = await GroupModel.getMembersNumber(
-        groupId,
-        search
-      );
-
-      res.status(200).json({
-        name: groupData.name,
-        description: groupData.description,
-        membersNumber,
-        ownersNumber,
-        lastModified: groupData.last_modified,
-        members,
-        totalPages: Math.ceil(membersNumberWithSearch / MEMBERS_PER_PAGE),
-      });
+      res.status(200).json(groupData);
     } catch (e) {
       console.log(e);
       next(e);
@@ -98,20 +76,13 @@ export default class GroupController {
 
   static async getNotMembers(req: Request, res: Response, next: NextFunction) {
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const search = req.query.search || "";
 
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const notGroupMembers = await GroupModel.getNotMembers(
-        groupId,
-        search as string
-      );
+      const users = await GroupService.getNotMembers(groupId, String(search));
 
       res.status(200).json({
-        users: notGroupMembers,
+        users,
       });
     } catch (e) {
       console.log(e);
@@ -121,15 +92,11 @@ export default class GroupController {
 
   static async addMembers(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const user = req.user as SafeUser;
-
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
+      const userId = await GroupController.#getUserId(user);
+      const usersToAdd = req.body.users as string[];
+      const privileges = Boolean(req.body.privileges);
 
       // In case user by mistake deleted themselves from the group,
       // they need to be able to access it again.
@@ -138,14 +105,10 @@ export default class GroupController {
         await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
       }
 
-      const usersToAdd = req.body.users as string[];
-      const privileges = Boolean(req.body.privileges);
+      // In case no users are chosen to add
       if (usersToAdd.length < 1) res.send("OK");
 
-      for (const u of usersToAdd) {
-        await GroupModel.addMember(groupId, Number(u), privileges);
-      }
-      await GroupModel.updateLastModified(groupId);
+      await GroupService.addMembers(groupId, usersToAdd, privileges);
 
       res.send("OK");
     } catch (e) {
@@ -160,25 +123,17 @@ export default class GroupController {
     next: NextFunction
   ) {
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const user = req.user as SafeUser;
-
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
+      const userId = await GroupController.#getUserId(user);
 
       await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
 
+      // Case when no users were selected
       const userIdsToDelete = req.body.userIds;
       if (userIdsToDelete.length < 1) res.send("OK");
 
-      for (const u of userIdsToDelete) {
-        await GroupModel.deleteMember(groupId, Number(u));
-      }
-      await GroupModel.updateLastModified(groupId);
+      await GroupService.deleteMembers(groupId, userIdsToDelete);
 
       res.send("OK");
     } catch (e) {
@@ -189,27 +144,16 @@ export default class GroupController {
 
   static async updateOne(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const user = req.user as SafeUser;
-
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
+      const userId = await GroupController.#getUserId(user);
 
       await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
 
       const updateField = req.body.type;
       const updateValue = req.body[updateField];
 
-      CredentialsValidatorService.checkSimpleField(
-        updateValue,
-        "group " + updateField
-      );
-      await GroupModel.updateField(groupId, updateField, updateValue);
-      await GroupModel.updateLastModified(groupId);
+      await GroupService.updateOne(groupId, updateField, updateValue);
 
       res.send("OK");
     } catch (e) {
@@ -220,23 +164,11 @@ export default class GroupController {
 
   static async deleteOne(req: AuthRequest, res: Response, next: NextFunction) {
     try {
-      const groupId = Number(req.params.id);
+      const groupId = GroupController.#getGroupId(req);
       const user = req.user as SafeUser;
+      const userId = await GroupController.#getUserId(user);
 
-      if (!groupId) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const membersNumber = await GroupModel.getMembersNumber(groupId);
-
-      if (!membersNumber) {
-        await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
-      }
-
-      await GroupModel.deleteOne(groupId);
+      await GroupService.deleteOne(groupId, userId);
 
       res.send("OK");
     } catch (e) {

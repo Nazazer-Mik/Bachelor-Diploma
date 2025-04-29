@@ -3,9 +3,8 @@ import UserModel from "../model/userModel";
 import ValidationError from "../exceptions/validation-error";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import ApiError from "../exceptions/api-error";
-import CredentialsModel from "../model/credentialsModel";
-import UserDTO from "../dtos/userDTO";
 import DBError from "../exceptions/db-error";
+import UserService from "../services/user-service";
 
 export default class UserController {
   static async getAll(req: Request, res: Response, next: NextFunction) {
@@ -16,24 +15,15 @@ export default class UserController {
         throw ValidationError.InvalidReqParams();
       }
 
-      const users = await UserModel.getPagesMainData(
+      const { users, totalPages } = await UserService.getAll(
         Number(pageNumber),
         Number(pageSize),
         String(sort),
         String(search)
       );
-      const usersConverted = users.map((u) => ({
-        id: u.id,
-        fullName: u.first_name + " " + u.last_name,
-        email: u.email_fk,
-        role: u.role,
-      }));
-
-      const totalUsers = await UserModel.countTotalAmount(String(search));
-      const totalPages = Math.ceil(totalUsers / Number(pageSize));
 
       res.status(200).json({
-        users: usersConverted,
+        users,
         totalPages,
       });
     } catch (e) {
@@ -50,25 +40,14 @@ export default class UserController {
         const user = req.user;
         if (!user) throw ApiError.UnauthorizedError();
 
-        const userData = (await UserModel.getByEmail(user.email))[0];
-        const userDTO = new UserDTO(userData);
+        const userData = UserService.getByEmail(user.email);
 
-        res.status(200).json(userDTO.toFull());
+        res.status(200).json(userData);
         return;
       }
 
-      const userData = await UserModel.getById(id);
-      if (userData.length === 0) {
-        throw DBError.NotFound();
-      }
-
-      const approved = await CredentialsModel.checkApproved(
-        userData[0].email_fk as string
-      );
-
-      const userDTO = new UserDTO(userData[0]);
-
-      res.status(200).json({ ...userDTO.toFull(), approved });
+      const userData = await UserService.getById(id);
+      res.status(200).json(userData);
     } catch (e) {
       console.log(e);
       next(e);
@@ -84,7 +63,7 @@ export default class UserController {
         throw DBError.NotFound();
       }
 
-      await CredentialsModel.approve(userData[0].email_fk as string);
+      await UserService.approveUser(userData[0]);
 
       res.send("OK");
     } catch (e) {

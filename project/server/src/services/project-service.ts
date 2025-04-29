@@ -1,0 +1,143 @@
+import PageDTO from "../dtos/pageDTO";
+import { SafeUser } from "../dtos/userDTO";
+import DBError from "../exceptions/db-error";
+import LogicError from "../exceptions/logic-error";
+import GroupModel from "../model/groupModel";
+import ProjectModel, {
+  MemberData,
+  Project,
+  ProjectDB,
+  ProjectStatusDB,
+  SimpleEntity,
+} from "../model/projectModel";
+import UserModel from "../model/userModel";
+import DateUtils from "../utils/date";
+
+class ProjectService {
+  static async getAllCurrentProjects(userId: number, search: string) {
+    const projects = await ProjectModel.getAllCurrent(String(search), userId);
+
+    // Converting DB status format to the frontend format
+    const transformStatus = (
+      currentStatus: ProjectStatusDB,
+      startDate: Date
+    ) => {
+      switch (currentStatus) {
+        case "assessment":
+          if (Date.now() <= startDate.getTime()) {
+            return "upcoming";
+          } else {
+            return currentStatus;
+          }
+        default:
+          return currentStatus;
+      }
+    };
+
+    const reformedProjects = projects.map((p) => ({
+      ...p,
+      status: transformStatus(p.status, p.start_date),
+    }));
+
+    return reformedProjects;
+  }
+
+  static async getArchivedProjects(
+    search: string,
+    sort: string,
+    pageSize: number,
+    pageNumber: number
+  ) {
+    const projects = await ProjectModel.getArchived(
+      search,
+      sort,
+      pageSize,
+      pageNumber
+    );
+
+    const totalArchived = await ProjectModel.countTotalAmountArchived(
+      String(search)
+    );
+    const totalPages = Math.ceil(totalArchived / Number(pageSize));
+
+    return { projects, totalPages };
+  }
+
+  static async createProject(user: SafeUser, projectData: Project) {
+    const userId = (await UserModel.getByEmail(user?.email))[0].id;
+    if (!userId) throw DBError.NotFound();
+
+    await ProjectModel.create({
+      ...projectData,
+      startDate: DateUtils.convertDateToSQLFormat(projectData.startDate),
+      endDate: DateUtils.convertDateToSQLFormat(projectData.endDate),
+      owner: userId.toString(),
+    });
+  }
+
+  static async getProjectMembers(projectId: number, pageParams: PageDTO) {
+    const { members, total } = await ProjectModel.getMembers(
+      projectId,
+      pageParams.getPageProps()
+    );
+
+    const totalPages = Math.ceil(total / pageParams.pageSize);
+
+    return { members, totalPages };
+  }
+
+  static async deleteMembers(projectId: number, userIds: string[]) {
+    for (const id of userIds) {
+      await ProjectModel.deleteMember(String(projectId), id);
+    }
+  }
+
+  static async getAvailableEntities(projectId: number, search: string) {
+    const groups = await GroupModel.getAllSimple(search);
+    const users = await ProjectModel.getAvailableUsers(projectId, search);
+
+    return [...users, ...groups].sort(
+      (a: SimpleEntity, b: SimpleEntity) => Number(a.id) - Number(b.id)
+    );
+  }
+
+  static async addMembers(projectId: number, entities: SimpleEntity[]) {
+    const DEFAULT_WEIGHT = 100;
+
+    for (const entity of entities) {
+      if (entity.id.includes("group")) {
+        const groupId = entity.id.replace("group-", "");
+        await ProjectModel.addGroup(projectId, Number(groupId), DEFAULT_WEIGHT);
+      } else {
+        await ProjectModel.addMember(
+          projectId,
+          Number(entity.id),
+          DEFAULT_WEIGHT
+        );
+      }
+    }
+  }
+
+  static async updateMember(projectId: number, newData: MemberData) {
+    await ProjectModel.updateMember(
+      projectId,
+      Number(newData.userId),
+      Number(newData.weight)
+    );
+  }
+
+  static async deleteProject(projectId: number, project: ProjectDB) {
+    if (project.status !== "preparation") {
+      const msg = "Project can only be deleted on preparation stage!";
+      throw LogicError.ConflictAction(msg);
+    }
+
+    await ProjectModel.deleteProject(projectId);
+  }
+
+  static async publishProject(projectId: number) {
+    await ProjectModel.publishProject(projectId);
+  }
+}
+
+export default ProjectService;

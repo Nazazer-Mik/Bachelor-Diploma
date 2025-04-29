@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import ProjectModel, {
+  MemberData,
   Project,
-  ProjectStatusDB,
   SimpleEntity,
 } from "../model/projectModel";
 import ValidationError from "../exceptions/validation-error";
@@ -11,8 +11,7 @@ import UserModel from "../model/userModel";
 import DBError from "../exceptions/db-error";
 import PermissionsError from "../exceptions/permissions-error";
 import PageDTO from "../dtos/pageDTO";
-import GroupModel from "../model/groupModel";
-import LogicError from "../exceptions/logic-error";
+import ProjectService from "../services/project-service";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -24,8 +23,17 @@ export default class ProjectController {
     return userId;
   }
 
-  static async #getIds(req: AuthRequest) {
+  static #getProjectId(req: AuthRequest) {
     const projectId = Number(req.params.id);
+    if (!projectId) {
+      throw ValidationError.InvalidReqParams();
+    }
+
+    return projectId;
+  }
+
+  static async #getIds(req: AuthRequest) {
+    const projectId = ProjectController.#getProjectId(req);
     const userId = await ProjectController.#getUserId(req);
 
     return { projectId, userId };
@@ -51,39 +59,14 @@ export default class ProjectController {
   ) {
     try {
       const userId = await ProjectController.#getUserId(req);
-      const { search } = req.query;
+      const { search } = req.query || "";
 
-      const projects = await ProjectModel.getAllCurrent(String(search), userId);
+      const projects = await ProjectService.getAllCurrentProjects(
+        userId,
+        String(search)
+      );
 
-      // Converting DB status format to the frontend format
-      const transformStatus = (
-        currentStatus: ProjectStatusDB,
-        startDate: Date
-      ) => {
-        switch (currentStatus) {
-          case "assessment":
-            if (Date.now() <= startDate.getTime()) {
-              return "upcoming";
-            } else {
-              return currentStatus;
-            }
-            break;
-          default:
-            return currentStatus;
-        }
-      };
-
-      const reformedProjects = projects.map((p) => ({
-        ...p,
-        status: transformStatus(p.status, p.start_date),
-      }));
-
-      console.log("PROJECTS:\n\n");
-      console.log(projects);
-      console.log("REFORMED PROJECTS:\n\n");
-      console.log(reformedProjects);
-
-      res.status(200).json({ projects: reformedProjects });
+      res.status(200).json({ projects });
     } catch (e) {
       next(e);
     }
@@ -95,25 +78,13 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const id = Number(req.params.id);
-      const user = req.user as SafeUser;
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserOwner(projectId, userId);
 
-      if (!id) {
-        throw ValidationError.InvalidReqParams();
-      }
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      const project = await ProjectModel.getOne(id);
-
-      // Check if project is in preparation state and user is owner of it
-      if (
-        project.status === "preparation" &&
-        project.owner_fk !== String(userId)
-      ) {
-        throw PermissionsError.ContentPermissions();
-      }
+      const project = await ProjectController.#checkUserOwner(
+        projectId,
+        userId
+      );
 
       res.status(200).json({
         name: project.name,
@@ -134,17 +105,12 @@ export default class ProjectController {
     try {
       const { search, sort, pageSize, pageNumber } = req.query;
 
-      const projects = await ProjectModel.getArchived(
+      const { projects, totalPages } = await ProjectService.getArchivedProjects(
         String(search),
         String(sort),
         Number(pageSize),
         Number(pageNumber)
       );
-
-      const totalArchived = await ProjectModel.countTotalAmountArchived(
-        String(search)
-      );
-      const totalPages = Math.ceil(totalArchived / Number(pageSize));
 
       res.status(200).json({ projects, totalPages });
     } catch (e) {
@@ -161,21 +127,7 @@ export default class ProjectController {
       const user = req.user as SafeUser;
       const projectData = req.body as Project;
 
-      // Converts JS Date(dd/mm/yyyy) to yyyy-mm-dd
-      const convertDateToSQLFormat = (date: string) => {
-        const parts = new Date(date).toLocaleDateString("en-GB").split("/");
-        return parts.reverse().join("-");
-      };
-
-      const userId = (await UserModel.getByEmail(user?.email))[0].id;
-      if (!userId) throw DBError.NotFound();
-
-      await ProjectModel.create({
-        ...projectData,
-        startDate: convertDateToSQLFormat(projectData.startDate),
-        endDate: convertDateToSQLFormat(projectData.endDate),
-        owner: userId.toString(),
-      });
+      await ProjectService.createProject(user, projectData);
 
       res.send("OK");
     } catch (e) {
@@ -189,14 +141,12 @@ export default class ProjectController {
       const pageParams = new PageDTO(req.query);
       await ProjectController.#checkUserOwner(projectId, userId);
 
-      const { members, total } = await ProjectModel.getMembers(
+      const { members, totalPages } = await ProjectService.getProjectMembers(
         projectId,
-        pageParams.getPageProps()
+        pageParams
       );
 
-      res
-        .status(200)
-        .json({ members, totalPages: Math.ceil(total / pageParams.pageSize) });
+      res.status(200).json({ members, totalPages });
     } catch (e) {
       next(e);
     }
@@ -212,9 +162,7 @@ export default class ProjectController {
       const userIdsToDelete = req.body.userIds as string[];
       await ProjectController.#checkUserOwner(projectId, userId);
 
-      for (const id of userIdsToDelete) {
-        await ProjectModel.deleteMember(String(projectId), id);
-      }
+      await ProjectService.deleteMembers(projectId, userIdsToDelete);
 
       res.send("OK");
     } catch (e) {
@@ -222,7 +170,9 @@ export default class ProjectController {
     }
   }
 
-  static async getAvailableUsers(
+  // Enities who can be added to the Project, who are not there yet
+  // Entity can be a User or a Group
+  static async getAvailableEntities(
     req: AuthRequest,
     res: Response,
     next: NextFunction
@@ -232,46 +182,24 @@ export default class ProjectController {
       const search = req.query.search as string;
       await ProjectController.#checkUserOwner(projectId, userId);
 
-      const groups = await GroupModel.getAllSimple(search);
-      const users = await ProjectModel.getAvailableUsers(projectId, search);
+      const entities = await ProjectService.getAvailableEntities(
+        projectId,
+        search
+      );
 
-      res
-        .status(200)
-        .json(
-          [...users, ...groups].sort(
-            (a: SimpleEntity, b: SimpleEntity) => Number(a.id) - Number(b.id)
-          )
-        );
+      res.status(200).json(entities);
     } catch (e) {
       next(e);
     }
   }
 
   static async addMembers(req: AuthRequest, res: Response, next: NextFunction) {
-    const DEFAULT_WEIGHT = 100;
-
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
       const entities = req.body.entities as SimpleEntity[];
 
       await ProjectController.#checkUserOwner(projectId, userId);
-
-      for (const entity of entities) {
-        if (entity.id.includes("group")) {
-          const groupId = entity.id.replace("group-", "");
-          await ProjectModel.addGroup(
-            projectId,
-            Number(groupId),
-            DEFAULT_WEIGHT
-          );
-        } else {
-          await ProjectModel.addMember(
-            projectId,
-            Number(entity.id),
-            DEFAULT_WEIGHT
-          );
-        }
-      }
+      await ProjectService.addMembers(projectId, entities);
 
       res.send("OK");
     } catch (e) {
@@ -286,15 +214,10 @@ export default class ProjectController {
   ) {
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
-      const newData = req.body.data as { userId: string; weight: string };
+      const newData = req.body.data as MemberData;
 
       await ProjectController.#checkUserOwner(projectId, userId);
-
-      await ProjectModel.updateMember(
-        projectId,
-        Number(newData.userId),
-        Number(newData.weight)
-      );
+      await ProjectService.updateMember(projectId, newData);
 
       res.send("OK");
     } catch (e) {
@@ -314,12 +237,7 @@ export default class ProjectController {
         userId
       );
 
-      if (project.status !== "preparation") {
-        const msg = "Project can only be deleted on preparation stage!";
-        throw LogicError.ConflictAction(msg);
-      }
-
-      await ProjectModel.deleteProject(projectId);
+      await ProjectService.deleteProject(projectId, project);
 
       res.send("OK");
     } catch (e) {
@@ -336,7 +254,7 @@ export default class ProjectController {
       const { projectId, userId } = await ProjectController.#getIds(req);
       await ProjectController.#checkUserOwner(projectId, userId);
 
-      await ProjectModel.publishProject(projectId);
+      await ProjectService.publishProject(projectId);
 
       res.send("OK");
     } catch (e) {

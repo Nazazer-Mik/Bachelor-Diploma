@@ -6,12 +6,17 @@ export interface Group {
   name: string;
   description: string;
   last_modified: string;
+  members_number?: string;
 }
 
 export default class GroupModel {
   static async getAll(search: string): Promise<Group[]> {
     const result = await pool.query(
-      "SELECT * FROM groups WHERE name ILIKE '%' || $1 || '%';",
+      `SELECT g.id, g.name, g.description, g.last_modified, COUNT(gm.user_id_fk) AS members_number
+      FROM groups g
+      INNER JOIN group_members gm ON gm.group_id_fk = id
+      WHERE name ILIKE '%' || $1 || '%'
+      GROUP BY g.id, g.name, g.description, g.last_modified;`,
       [search]
     );
     return result.rows;

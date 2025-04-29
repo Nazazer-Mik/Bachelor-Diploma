@@ -13,6 +13,6 @@ router.put("/:id/member", ProjectController.updateMember);
 router.get("/:id/members", ProjectController.getMembers);
 router.post("/:id/members", ProjectController.addMembers);
 router.delete("/:id/members", ProjectController.deleteMembers);
-router.get("/:id/available-users", ProjectController.getAvailableUsers);
+router.get("/:id/available-users", ProjectController.getAvailableEntities);
 
 export default router;
