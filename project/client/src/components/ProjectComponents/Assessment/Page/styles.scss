@@ -29,6 +29,8 @@
     .card-container {
       display: flex;
       flex-wrap: wrap;
+      justify-content: start;
+      gap: 2vw;
       margin-top: 5vh;
     }
   }

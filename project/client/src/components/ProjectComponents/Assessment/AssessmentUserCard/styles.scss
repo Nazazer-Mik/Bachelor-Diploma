@@ -3,11 +3,11 @@
   border-radius: 25px;
   padding: 15px 25px;
   box-shadow: 0px 0px 5px var(--medium-shade);
-  width: 18vw;
+  width: 45%;
 
   .card-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: start;
     align-items: center;
 
     svg {
@@ -17,7 +17,8 @@
 
     p {
       font-family: "Inter", sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
+      margin: 0 auto;
     }
   }
 }

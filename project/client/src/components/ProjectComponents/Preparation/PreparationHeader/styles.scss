@@ -1,5 +1,6 @@
 .preparation-header {
-  background-color: var(--cta-subtle);
+  background: linear-gradient(to right, var(--cta-subtle), var(--cta));
+  // background-color: var(--cta-subtle);
   position: relative;
   height: 96vh;
   display: flex;
@@ -13,7 +14,8 @@
 
     padding: 20px 30px;
 
-    background-color: var(--cta-bleak);
+    background: linear-gradient(to right, var(--cta-bleak), var(--cta-subtle));
+    // background-color: var(--cta-bleak);
     border-bottom: solid 3px var(--text-cloudy);
 
     svg {
@@ -22,7 +24,7 @@
     }
 
     svg:first-child {
-      color: var(--text-heavy);
+      color: var(--text-light);
       cursor: pointer;
     }
 
@@ -37,7 +39,7 @@
       text-align: center;
       font-family: "Poppins", sans-serif;
       color: var(--light-fresh-persist);
-      text-shadow: 0 4px 4px var(--bg-weird);
+      text-shadow: 2px 2px 3px var(--bg-weird);
       font-size: 2.3rem;
       font-weight: 600;
     }
@@ -130,14 +132,14 @@
   .date-row {
     b {
       padding-right: 10px;
-      font-size: 1.4em;
+      font-size: 1.3em;
     }
 
     p {
       font-size: 1.25em;
       user-select: none;
       font-weight: 600;
-      color: var(--text-heavy);
+      color: var(--text-light);
 
       display: flex;
       align-items: baseline;

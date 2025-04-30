@@ -18,6 +18,22 @@ export default function AssessmentProjectPage({ project }: Props) {
             name="Nazar Mikhailychenko"
             avatar={<UserIcon />}
           />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
         </div>
       </div>
       <div className="project-details">
