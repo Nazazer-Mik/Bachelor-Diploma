@@ -1,6 +1,8 @@
 import { FaCalendarAlt, FaCalendarCheck } from "react-icons/fa";
 import { ProjectFullId } from "../../../../models/project";
 import "./styles.scss";
+import AssessmentUserCard from "../AssessmentUserCard";
+import UserIcon from "../../../SVG/UserIcon";
 
 interface Props {
   project: ProjectFullId;
@@ -11,6 +13,12 @@ export default function AssessmentProjectPage({ project }: Props) {
     <div className="project-assessment-container">
       <div className="main-content">
         <h1>Voting Power Assignment</h1>
+        <div className="card-container">
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+        </div>
       </div>
       <div className="project-details">
         <h3>Project details</h3>
@@ -23,15 +31,21 @@ export default function AssessmentProjectPage({ project }: Props) {
           <br />
           {project.description}
         </p>
-        <div className="date-row">
-          <FaCalendarAlt />
-          <p>Start Date: </p>
-          <p>{project?.startDate.buildStringDate()}</p>
-        </div>
-        <div className="date-row">
-          <FaCalendarCheck />
-          <p>End Date: </p>
-          <p> {project?.endDate.buildStringDate()}</p>
+        <div>
+          <div className="date-row">
+            <FaCalendarAlt />
+            <p>
+              <b>Start Date: </b>
+            </p>
+            <p>{project?.startDate.buildStringDate()}</p>
+          </div>
+          <div className="date-row">
+            <FaCalendarCheck />
+            <p>
+              <b>End Date: </b>
+            </p>
+            <p> {project?.endDate.buildStringDate()}</p>
+          </div>
         </div>
       </div>
     </div>

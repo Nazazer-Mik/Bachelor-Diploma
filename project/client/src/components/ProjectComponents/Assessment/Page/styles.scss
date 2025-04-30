@@ -25,6 +25,12 @@
 
   .main-content {
     flex: 1;
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 5vh;
+    }
   }
 
   .project-details {
@@ -32,6 +38,8 @@
     position: relative;
     top: 0;
     padding: 15px 25px;
+    padding-bottom: 35px;
+    align-self: start;
 
     background-color: var(--light-cool);
     box-shadow: 0px 0px 5px var(--medium-shade);
@@ -63,12 +71,25 @@
     .date-row {
       display: flex;
       justify-content: start;
-      align-items: baseline;
+      align-items: center;
       gap: 10px;
-      padding-top: 10px;
-      padding-bottom: 10px;
+      padding-top: 8px;
+      padding-bottom: 8px;
 
-      font-size: 1.3rem;
+      p {
+        font-size: 1.3rem;
+        padding: 0;
+        margin: 0;
+      }
+
+      svg {
+        font-size: 1.4rem;
+        color: var(--text-misterious);
+      }
+    }
+
+    & > div {
+      margin-top: 25px;
     }
   }
 }
