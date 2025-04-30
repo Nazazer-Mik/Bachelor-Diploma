@@ -19,6 +19,7 @@ export interface ProjectFull {
   description: string;
   startDate: DateExtended;
   endDate: DateExtended;
+  status?: ProjectStatus;
 }
 
 export interface ProjectMember {

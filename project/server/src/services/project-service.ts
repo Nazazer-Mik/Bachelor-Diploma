@@ -14,29 +14,26 @@ import UserModel from "../model/userModel";
 import DateUtils from "../utils/date";
 
 class ProjectService {
+  // Converting DB status format to the frontend format
+  static transformStatus(currentStatus: ProjectStatusDB, startDate: Date) {
+    switch (currentStatus) {
+      case "assessment":
+        if (Date.now() <= startDate.getTime()) {
+          return "upcoming";
+        } else {
+          return currentStatus;
+        }
+      default:
+        return currentStatus;
+    }
+  }
+
   static async getAllCurrentProjects(userId: number, search: string) {
     const projects = await ProjectModel.getAllCurrent(String(search), userId);
 
-    // Converting DB status format to the frontend format
-    const transformStatus = (
-      currentStatus: ProjectStatusDB,
-      startDate: Date
-    ) => {
-      switch (currentStatus) {
-        case "assessment":
-          if (Date.now() <= startDate.getTime()) {
-            return "upcoming";
-          } else {
-            return currentStatus;
-          }
-        default:
-          return currentStatus;
-      }
-    };
-
     const reformedProjects = projects.map((p) => ({
       ...p,
-      status: transformStatus(p.status, p.start_date),
+      status: ProjectService.transformStatus(p.status, p.start_date),
     }));
 
     return reformedProjects;

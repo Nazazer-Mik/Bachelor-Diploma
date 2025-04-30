@@ -86,11 +86,17 @@ export default class ProjectController {
         userId
       );
 
+      const status = ProjectService.transformStatus(
+        project.status,
+        project.start_date
+      );
+
       res.status(200).json({
         name: project.name,
         description: project.description,
         startDate: project.start_date,
         endDate: project.deadline_date,
+        status,
       });
     } catch (e) {
       next(e);
