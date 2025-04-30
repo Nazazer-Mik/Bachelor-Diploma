@@ -3,9 +3,10 @@ import $api from "../http/axios-client";
 import URLEncryption from "../services/url-encryption-service";
 import { useEffect, useState } from "react";
 import useAuthStore from "../store/authStore";
-import { ProjectFull } from "../models/project";
+import { ProjectFullId } from "../models/project";
 import PreparationProjectPage from "../components/ProjectComponents/Preparation/Page";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import AssessmentProjectPage from "../components/ProjectComponents/Assessment/Page";
 
 export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/projects/$id")({
 function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
-  const [projectData, setProjectData] = useState<ProjectFull>();
+  const [projectData, setProjectData] = useState<ProjectFullId>();
 
   const fetchProject = async () => {
     if (!selfEmail) return;
@@ -24,6 +25,7 @@ function RouteComponent() {
       ...res.data,
       startDate: new DateExtended(res.data.startDate),
       endDate: new DateExtended(res.data.endDate),
+      id: projectId,
     });
   };
 
@@ -33,12 +35,9 @@ function RouteComponent() {
 
   switch (projectData?.status) {
     case "preparation":
-      return (
-        <PreparationProjectPage
-          projectId={projectId}
-          projectData={projectData}
-        />
-      );
+      return <PreparationProjectPage project={projectData} />;
+    case "assessment":
+      return <AssessmentProjectPage project={projectData} />;
     default:
       return <p>Loading...</p>;
   }

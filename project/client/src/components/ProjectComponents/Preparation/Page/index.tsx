@@ -1,4 +1,4 @@
-import { ProjectFull, ProjectMember } from "../../../../models/project";
+import { ProjectFullId, ProjectMember } from "../../../../models/project";
 import "./styles.scss";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -29,14 +29,10 @@ interface TableConfigType {
 }
 
 interface Props {
-  projectId: string;
-  projectData: ProjectFull;
+  project: ProjectFullId;
 }
 
-export default function PreparationProjectPage({
-  projectId,
-  projectData,
-}: Props) {
+export default function PreparationProjectPage({ project }: Props) {
   const navigate = useNavigate({ from: "/projects/incomplete/$id" });
   const [members, setMembers] = useState<ProjectMember[]>();
 
@@ -44,9 +40,9 @@ export default function PreparationProjectPage({
   const { showPopup } = usePopup();
 
   const fetchMembers = async (tbCfg: TableConfigType) => {
-    if (!projectId) return;
+    if (!project.id) return;
 
-    const res = await $api.get(`/projects/${projectId}/members`, {
+    const res = await $api.get(`/projects/${project.id}/members`, {
       params: {
         pageNumber: tbCfg.page,
         pageSize: tbCfg.membersByPage,
@@ -109,7 +105,12 @@ export default function PreparationProjectPage({
 
   useEffect(() => {
     if (tableConfig.membersByPage !== null) fetchMembers(tableConfig);
-  }, [projectId, tableConfig.page, tableConfig.membersByPage, searchDebounced]);
+  }, [
+    project.id,
+    tableConfig.page,
+    tableConfig.membersByPage,
+    searchDebounced,
+  ]);
 
   // REMOVE MEMBER CONFIG
   const [removeWindowOpen, setRemoveWindowOpen] = useState(false);
@@ -126,9 +127,9 @@ export default function PreparationProjectPage({
   const [addWindowOpen, setAddWindowOpen] = useState(false);
 
   const fetchAvailableUsers = async (search: string) => {
-    if (!projectId) return [];
+    if (!project.id) return [];
 
-    const res = await $api.get(`/projects/${projectId}/available-users`, {
+    const res = await $api.get(`/projects/${project.id}/available-users`, {
       params: { search },
     });
 
@@ -141,7 +142,7 @@ export default function PreparationProjectPage({
   // PUBLISH
   const publishProject = async () => {
     try {
-      await $api.post(`/projects/${projectId}/publish`);
+      await $api.post(`/projects/${project.id}/publish`);
       showPopup("Project published successfully!", "success");
       navigate({ to: "/projects" });
     } catch (e) {
@@ -152,7 +153,7 @@ export default function PreparationProjectPage({
 
   return (
     <div className="project-incomplete-container">
-      <PreparationMovableWindow projectData={projectData} />
+      <PreparationMovableWindow projectData={project} />
       <div className="page-bones">
         <PreparationControlPanel
           onAddParticipants={() => setAddWindowOpen(true)}
@@ -167,7 +168,7 @@ export default function PreparationProjectPage({
             members.length ? (
               <>
                 <PreparationTable
-                  projectId={projectId}
+                  projectId={project.id}
                   members={members}
                   select={select}
                 />
@@ -199,11 +200,11 @@ export default function PreparationProjectPage({
         setOpen={setRemoveWindowOpen}
         setSelect={setControlledTableSelectState}
         fetchMembers={() => fetchMembers(tableConfig)}
-        projectId={projectId}
+        projectId={project.id}
         selectedIds={controlledTableSelectState.ids}
       />
       <SelectionWindow
-        objectId={projectId}
+        objectId={project.id}
         title="Add project members"
         open={addWindowOpen}
         onClose={() => {
@@ -211,10 +212,10 @@ export default function PreparationProjectPage({
           fetchMembers(tableConfig);
         }}
         fetchAvailableUsers={fetchAvailableUsers}
-        onSubmitURL={`/projects/${projectId}/members`}
+        onSubmitURL={`/projects/${project.id}/members`}
       />
       <PreparationRemoveProjectWindow
-        projectId={projectId}
+        projectId={project.id}
         open={rmProjectWindowOpen}
         setOpen={setRmProjectWindowOpen}
       />

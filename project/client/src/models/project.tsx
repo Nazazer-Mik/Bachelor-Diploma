@@ -22,6 +22,8 @@ export interface ProjectFull {
   status?: ProjectStatus;
 }
 
+export type ProjectFullId = ProjectFull & { id: string };
+
 export interface ProjectMember {
   id: number;
   icon?: ReactNode;
