@@ -1,4 +1,4 @@
-import { ProjectMember } from "../../../models/project";
+import { ProjectMember } from "../../../../models/project";
 import {
   useRowSelect,
   HeaderCellSelect,
@@ -18,9 +18,9 @@ import {
   Row,
   Cell,
 } from "@table-library/react-table-library/table";
-import CommonInput from "../../CommonInput";
+import CommonInput from "../../../CommonInput";
 import "./styles.scss";
-import $api from "../../../http/axios-client";
+import $api from "../../../../http/axios-client";
 
 interface Props {
   members: ProjectMember[];

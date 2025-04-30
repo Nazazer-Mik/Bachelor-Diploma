@@ -1,8 +1,8 @@
 import React, { Dispatch, SetStateAction } from "react";
-import { ModalWindow } from "../../ModalWindow";
+import { ModalWindow } from "../../../ModalWindow";
 import { useNavigate } from "@tanstack/react-router";
-import { usePopup } from "../../../CustomHooks/ModalPopup";
-import $api from "../../../http/axios-client";
+import { usePopup } from "../../../../CustomHooks/ModalPopup";
+import $api from "../../../../http/axios-client";
 
 interface Props {
   projectId: string;

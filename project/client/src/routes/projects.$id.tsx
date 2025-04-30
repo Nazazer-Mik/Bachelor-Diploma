@@ -4,6 +4,8 @@ import URLEncryption from "../services/url-encryption-service";
 import { useEffect, useState } from "react";
 import useAuthStore from "../store/authStore";
 import { ProjectFull } from "../models/project";
+import PreparationProjectPage from "../components/ProjectComponents/Preparation/Page";
+import DateExtended from "../ModifiedClasses/DateExtended";
 
 export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,
@@ -12,22 +14,31 @@ export const Route = createFileRoute("/projects/$id")({
 function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
-  const [project, setProject] = useState<ProjectFull>();
+  const [projectData, setProjectData] = useState<ProjectFull>();
 
   const fetchProject = async () => {
     if (!selfEmail) return;
 
     const res = await $api.get(`/projects/${projectId}`);
-    setProject(res.data);
+    setProjectData({
+      ...res.data,
+      startDate: new DateExtended(res.data.startDate),
+      endDate: new DateExtended(res.data.endDate),
+    });
   };
 
   useEffect(() => {
     fetchProject();
   }, [selfEmail]);
 
-  switch (project?.status) {
+  switch (projectData?.status) {
     case "preparation":
-      return <p>prep</p>;
+      return (
+        <PreparationProjectPage
+          projectId={projectId}
+          projectData={projectData}
+        />
+      );
     default:
       return <p>Loading...</p>;
   }

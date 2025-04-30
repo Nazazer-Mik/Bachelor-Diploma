@@ -1,6 +1,6 @@
 import React from "react";
-import TableButton from "../../TableButton";
-import CommonInput from "../../CommonInput";
+import TableButton from "../../../TableButton";
+import CommonInput from "../../../CommonInput";
 import { FaPlus, FaTrash } from "react-icons/fa";
 import "./styles.scss";
 

@@ -79,11 +79,8 @@ export class Project {
 
     if (filteredProjects.length === 0) return null;
 
-    const link =
-      status === "preparation" ? "/projects/incomplete/" : "/projects/";
-
     return filteredProjects.map((p) => (
-      <Link to={link + URLEncryption.encryptPart(String(p.id), email)}>
+      <Link to={`/projects/` + URLEncryption.encryptPart(String(p.id), email)}>
         <ProjectTile
           id={p.id}
           title={p.name}

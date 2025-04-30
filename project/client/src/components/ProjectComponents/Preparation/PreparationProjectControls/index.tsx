@@ -1,5 +1,5 @@
 import React from "react";
-import TableButton from "../../TableButton";
+import TableButton from "../../../TableButton";
 import { IoClose } from "react-icons/io5";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import "./styles.scss";

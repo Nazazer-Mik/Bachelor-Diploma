@@ -1,6 +1,6 @@
 import React from "react";
 import "./styles.scss";
-import { ProjectFull } from "../../../models/project";
+import { ProjectFull } from "../../../../models/project";
 import { FaCalendarAlt, FaCalendarCheck, FaChevronLeft } from "react-icons/fa";
 import { useNavigate } from "@tanstack/react-router";
 import { GoLaw } from "react-icons/go";

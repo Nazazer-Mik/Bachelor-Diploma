@@ -1,8 +1,8 @@
 import React, { Dispatch, SetStateAction } from "react";
-import { ModalWindow } from "../../ModalWindow";
-import { usePopup } from "../../../CustomHooks/ModalPopup";
+import { ModalWindow } from "../../../ModalWindow";
+import { usePopup } from "../../../../CustomHooks/ModalPopup";
 import { AxiosError } from "axios";
-import $api from "../../../http/axios-client";
+import $api from "../../../../http/axios-client";
 
 interface Props {
   open: boolean;
