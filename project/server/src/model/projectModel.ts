@@ -115,6 +115,7 @@ export default class ProjectModel {
       FROM project_participants pp \
       INNER JOIN users u ON u.id = pp.user_id_fk \
       WHERE project_id_fk = $1 AND u.first_name || ' ' || u.last_name ILIKE '%' || $4 || '%' \
+      ORDER BY u.first_name \
       OFFSET $2 \ 
       LIMIT $3;`,
       [

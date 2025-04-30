@@ -40,7 +40,7 @@ export default class UserController {
         const user = req.user;
         if (!user) throw ApiError.UnauthorizedError();
 
-        const userData = UserService.getByEmail(user.email);
+        const userData = await UserService.getByEmail(user.email);
 
         res.status(200).json(userData);
         return;

@@ -5,13 +5,9 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import $api from "../http/axios-client";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import UserIcon from "../components/SVG/UserIcon";
-import { useForm } from "react-hook-form";
-import ValidationError from "../exceptions/validation-error";
-import DataValidationService from "../services/validation-service";
 import { BsCheckCircle } from "react-icons/bs";
 import ChangeableProperty from "../components/ChangeableProperty";
 import useUserStore from "../store/userStore";
-import useAuthStore from "../store/authStore";
 import useFormHandler from "../CustomHooks/useFormHandler";
 import {
   validateEmail,

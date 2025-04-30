@@ -1,0 +1,74 @@
+.project-assessment-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding: 3.5vw 5vw;
+  padding-right: 2vw;
+
+  background: linear-gradient(to right, var(--cta-subtle), var(--secondary));
+
+  display: flex;
+  gap: 2vw;
+
+  h1 {
+    font-family: "Poppins", sans-serif;
+    color: var(--light-fresh);
+    font-weight: 700;
+    font-size: 2.75rem;
+
+    padding-left: 2.5vw;
+    padding-right: 2.5vw;
+
+    text-transform: uppercase;
+    text-shadow: 2px 2px 5px var(--medium-shade);
+  }
+
+  .main-content {
+    flex: 1;
+  }
+
+  .project-details {
+    width: 23vw;
+    position: relative;
+    top: 0;
+    padding: 15px 25px;
+
+    background-color: var(--light-cool);
+    box-shadow: 0px 0px 5px var(--medium-shade);
+
+    h3 {
+      text-align: center;
+      color: var(--text-heavy);
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+
+      padding: 15px 0;
+      padding-bottom: 25px;
+    }
+
+    p {
+      font-family: "Inter", sans-serif;
+      color: var(--text-light);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+
+      b {
+        font-family: "Public Sans", sans-serif;
+        color: var(--text-misterious);
+        margin-right: 10px;
+      }
+    }
+
+    .date-row {
+      display: flex;
+      justify-content: start;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+
+      font-size: 1.3rem;
+    }
+  }
+}
