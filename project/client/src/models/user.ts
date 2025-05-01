@@ -30,3 +30,9 @@ export interface UserDataFull extends UserDataSafe {
   created: string;
   organizationId: string;
 }
+
+export interface UserWeight {
+  id: number;
+  name: string;
+  weight: number;
+}

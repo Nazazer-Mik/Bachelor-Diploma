@@ -277,9 +277,13 @@ export default class ProjectController {
       const { projectId, userId } = await ProjectController.#getIds(req);
       const pageParams = new PageDTO(req.query);
 
-      console.log(pageParams);
+      const usersWeights = await ProjectService.getUsersWeights(
+        projectId,
+        userId,
+        pageParams
+      );
 
-      res.send("OK");
+      res.status(200).json(usersWeights);
     } catch (e) {
       next(e);
     }

@@ -157,6 +157,32 @@ class ProjectService {
       }
     }
   }
+
+  static async getUsersWeights(
+    projecId: number,
+    userId: number,
+    pageParams: PageDTO
+  ) {
+    const usersWeights = await UserWeightsModel.getUserByVoter(
+      projecId,
+      userId
+    );
+
+    const usersWithNames = await Promise.all(
+      usersWeights.map(async (u) => {
+        const userFull = (await UserModel.getById(String(u.user_id_fk)))[0];
+        return {
+          id: u.user_id_fk,
+          name: userFull.first_name + " " + userFull.last_name,
+          weight: u.weight_from_voter,
+        };
+      })
+    );
+
+    return usersWithNames.filter((u) =>
+      u.name.toLowerCase().includes(pageParams.search.toLowerCase())
+    );
+  }
 }
 
 export default ProjectService;

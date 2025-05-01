@@ -7,6 +7,10 @@ import { motion } from "motion/react";
 import { createTheme, TextField } from "@mui/material";
 import { ThemeProvider } from "@emotion/react";
 import { IoSearchOutline } from "react-icons/io5";
+import { useEffect, useState } from "react";
+import $api from "../../../../http/axios-client";
+import { UserWeight } from "../../../../models/user";
+import { useDebounce } from "@uidotdev/usehooks";
 
 interface Props {
   project: ProjectFullId;
@@ -44,26 +48,25 @@ const theme = createTheme({
 });
 
 export default function AssessmentProjectPage({ project }: Props) {
-  // const fetchMembers = async (tbCfg: TableConfigType) => {
-  //   if (!project.id) return;
+  const [search, setSearch] = useState("");
+  const debouncedSearch = useDebounce(search, 300);
+  const [members, setMembers] = useState<UserWeight[]>([]);
 
-  //   const res = await $api.get(`/projects/${project.id}/members`, {
-  //     params: {
-  //       pageNumber: tbCfg.page,
-  //       pageSize: tbCfg.membersByPage,
-  //       search: tbCfg.search,
-  //     },
-  //   });
+  const fetchMembersWeights = async () => {
+    if (!project.id) return;
 
-  //   // Temporary measure until user icons are stored
-  //   const membersWithIcons = (res.data.members as ProjectMember[]).map((m) => ({
-  //     ...m,
-  //     icon: <UserIcon />,
-  //   }));
+    const res = await $api.get(`/projects/${project.id}/users-weights`, {
+      params: {
+        search: debouncedSearch,
+      },
+    });
 
-  //   setMembers(membersWithIcons);
-  //   setTableConfig((state) => ({ ...state, totalPages: res.data.totalPages }));
-  // };
+    setMembers(res.data);
+  };
+
+  useEffect(() => {
+    fetchMembersWeights();
+  }, [debouncedSearch]);
 
   return (
     <div className="project-assessment-container">
@@ -82,46 +85,20 @@ export default function AssessmentProjectPage({ project }: Props) {
               }
               variant="standard"
               fullWidth={true}
+              value={search}
+              onChange={(e) => setSearch(e.currentTarget.value)}
             />
           </div>
         </ThemeProvider>
         <div className="card-container">
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
-          <AssessmentUserCard
-            name="Nazar Mikhailychenko"
-            avatar={<UserIcon />}
-          />
+          {members.map((u) => (
+            <AssessmentUserCard
+              key={u.id}
+              name={u.name}
+              avatar={<UserIcon />}
+              defaultWeight={u.weight}
+            />
+          ))}
         </div>
       </div>
       <div className="project-details">

@@ -20,4 +20,16 @@ export default class UserWeightsModel {
       [userId, voterId, projectId, weight]
     );
   }
+
+  static async getUserByVoter(
+    projectId: number,
+    voterId: number
+  ): Promise<Pick<UsersWeights, "user_id_fk" | "weight_from_voter">[]> {
+    const res = await pool.query(
+      `SELECT user_id_fk, weight_from_voter \
+      FROM users_weights WHERE project_id_fk = $1 AND voter_id_fk = $2;`,
+      [projectId, voterId]
+    );
+    return res.rows;
+  }
 }

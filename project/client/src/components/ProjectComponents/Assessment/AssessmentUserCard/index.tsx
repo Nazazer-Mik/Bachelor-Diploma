@@ -9,6 +9,7 @@ import useSettingsStore from "../../../../store/settingsStore";
 interface Props {
   avatar: ReactNode;
   name: string;
+  defaultWeight: number;
 }
 
 const marks = [
@@ -34,10 +35,14 @@ const marks = [
   },
 ];
 
-export default function AssessmentUserCard({ name, avatar }: Props) {
+export default function AssessmentUserCard({
+  name,
+  avatar,
+  defaultWeight,
+}: Props) {
   const MIN = 10,
     MAX = 100;
-  const [value, setValue] = useState(100);
+  const [value, setValue] = useState(defaultWeight);
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
