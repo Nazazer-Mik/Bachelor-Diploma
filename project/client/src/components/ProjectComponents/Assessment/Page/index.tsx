@@ -3,6 +3,7 @@ import { ProjectFullId } from "../../../../models/project";
 import "./styles.scss";
 import AssessmentUserCard from "../AssessmentUserCard";
 import UserIcon from "../../../SVG/UserIcon";
+import { motion } from "motion/react";
 
 interface Props {
   project: ProjectFullId;
@@ -14,6 +15,22 @@ export default function AssessmentProjectPage({ project }: Props) {
       <div className="main-content">
         <h1>Voting Power Assignment</h1>
         <div className="card-container">
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
+          <AssessmentUserCard
+            name="Nazar Mikhailychenko"
+            avatar={<UserIcon />}
+          />
           <AssessmentUserCard
             name="Nazar Mikhailychenko"
             avatar={<UserIcon />}
@@ -62,6 +79,15 @@ export default function AssessmentProjectPage({ project }: Props) {
             </p>
             <p> {project?.endDate.buildStringDate()}</p>
           </div>
+        </div>
+        <div className="submit-section">
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            Submit Weights
+          </motion.button>
         </div>
       </div>
     </div>

@@ -88,6 +88,42 @@
         font-size: 1.4rem;
         color: var(--text-misterious);
       }
+
+      // Try if looks good
+      background-color: var(--text-light);
+      p,
+      svg,
+      b {
+        color: var(--light-fresh);
+      }
+      margin: 0 -25px;
+      margin-bottom: -35px;
+      padding: 25px;
+      padding-bottom: 30px;
+    }
+
+    .submit-section {
+      background-color: var(--text-light);
+      margin: 0 -25px;
+      margin-bottom: -35px;
+      padding: 40px;
+      padding-top: 50px;
+
+      display: flex;
+      justify-content: center;
+
+      button {
+        background-color: var(--secondary);
+        padding: 15px 20px;
+        width: 80%;
+        border-radius: 3px;
+
+        color: var(--light-fresh);
+        font-family: "Quicksand";
+        font-weight: 700;
+        font-size: 1.25em;
+        cursor: pointer;
+      }
     }
 
     & > div {
