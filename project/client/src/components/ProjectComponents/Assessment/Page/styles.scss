@@ -130,4 +130,17 @@
       margin-top: 25px;
     }
   }
+
+  .search-wrapper {
+    padding: 10px 2.5vw;
+    padding-right: 5vw;
+    margin-top: 5vh;
+  }
+
+  .search-label {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+  }
 }

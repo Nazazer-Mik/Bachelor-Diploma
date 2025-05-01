@@ -1,6 +1,6 @@
 import { pool } from "./db";
 
-export interface UserWeight {
+export interface UsersWeights {
   user_id_fk: number;
   voter_id_fk: number;
   project_id_fk: number;

@@ -11,7 +11,7 @@ import ProjectModel, {
   SimpleEntity,
 } from "../model/projectModel";
 import UserModel from "../model/userModel";
-import UserWeightsModel from "../model/UserWeightsModel";
+import UserWeightsModel from "../model/userWeightsModel";
 import DateUtils from "../utils/date";
 
 class ProjectService {

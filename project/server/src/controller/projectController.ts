@@ -267,4 +267,21 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getUsersWeights(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      const pageParams = new PageDTO(req.query);
+
+      console.log(pageParams);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }
