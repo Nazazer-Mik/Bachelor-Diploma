@@ -11,6 +11,8 @@ import { useEffect, useState } from "react";
 import $api from "../../../../http/axios-client";
 import { UserWeight } from "../../../../models/user";
 import { useDebounce } from "@uidotdev/usehooks";
+import { usePopup } from "../../../../CustomHooks/ModalPopup";
+import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   project: ProjectFullId;
@@ -51,6 +53,8 @@ export default function AssessmentProjectPage({ project }: Props) {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
   const [members, setMembers] = useState<UserWeight[]>([]);
+  const { showPopup } = usePopup();
+  const navigate = useNavigate({ from: "/projects/$id" });
 
   const fetchMembersWeights = async () => {
     if (!project.id) return;
@@ -62,6 +66,17 @@ export default function AssessmentProjectPage({ project }: Props) {
     });
 
     setMembers(res.data);
+  };
+
+  const submitWeights = async () => {
+    try {
+      await $api.post(`/projects/${project.id}/submit-weights`);
+      showPopup("Power assignment completed successfully!", "success", "dark");
+      navigate({ to: "/projects" });
+    } catch (e) {
+      console.log(e);
+      showPopup("Unexpected error happened.", "error");
+    }
   };
 
   useEffect(() => {
@@ -135,6 +150,7 @@ export default function AssessmentProjectPage({ project }: Props) {
             type="button"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={submitWeights}
           >
             Submit Weights
           </motion.button>

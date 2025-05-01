@@ -45,4 +45,12 @@ export default class UserWeightsModel {
       [weight, projectId, voterId, userId]
     );
   }
+
+  static async submitWeights(projectId: number, userId: number) {
+    await pool.query(
+      `UPDATE project_participants SET weights_submitted = TRUE \ 
+        WHERE project_id_fk = $1 AND user_id_fk = $2;`,
+      [projectId, userId]
+    );
+  }
 }

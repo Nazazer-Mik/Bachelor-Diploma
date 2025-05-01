@@ -69,6 +69,7 @@ CREATE TABLE "project_participants" (
 	"project_id_fk" BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
 	"user_id_fk" BIGINT NOT NULL REFERENCES users(id),
     "weight" SMALLINT NOT NULL,
+	"weights_submitted" BOOLEAN NOT NULL DEFAULT FALSE,
     PRIMARY KEY("project_id_fk", "user_id_fk")
 );
 

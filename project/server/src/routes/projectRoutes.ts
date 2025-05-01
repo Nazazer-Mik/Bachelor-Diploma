@@ -16,5 +16,6 @@ router.delete("/:id/members", ProjectController.deleteMembers);
 router.get("/:id/available-users", ProjectController.getAvailableEntities);
 router.get("/:id/users-weights", ProjectController.getUsersWeights);
 router.put("/:id/users-weights", ProjectController.putUsersWeights);
+router.post("/:id/submit-weights", ProjectController.submitUsersWeights);
 
 export default router;

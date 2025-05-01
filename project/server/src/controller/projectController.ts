@@ -299,12 +299,23 @@ export default class ProjectController {
       const { projectId, userId } = await ProjectController.#getIds(req);
       const { id, weight } = req.body.data;
 
-      await await UserWeightsModel.updateUserWeight(
-        projectId,
-        userId,
-        id,
-        weight
-      );
+      await UserWeightsModel.updateUserWeight(projectId, userId, id, weight);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async submitUsersWeights(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+
+      await UserWeightsModel.submitWeights(projectId, userId);
 
       res.send("OK");
     } catch (e) {
