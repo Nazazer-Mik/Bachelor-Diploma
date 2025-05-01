@@ -109,6 +109,15 @@ export default class ProjectModel {
     return;
   }
 
+  static async getAllMembers(id: number): Promise<{ id: string }[]> {
+    const res = await pool.query(
+      `SELECT user_id_fk AS id FROM project_participants WHERE project_id_fk = $1;`,
+      [id]
+    );
+
+    return res.rows;
+  }
+
   static async getMembers(id: number, pageParams: PageConfig) {
     const res = await pool.query(
       `SELECT u.id AS id, u.first_name || ' ' || u.last_name AS name, pp.weight AS weight \

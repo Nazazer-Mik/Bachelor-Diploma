@@ -142,6 +142,11 @@ export default function PreparationProjectPage({ project }: Props) {
   // PUBLISH
   const publishProject = async () => {
     try {
+      if (members && members?.length < 2) {
+        showPopup("Please select at least 2 members first.", "error", "dark");
+        return;
+      }
+
       await $api.post(`/projects/${project.id}/publish`);
       showPopup("Project published successfully!", "success");
       navigate({ to: "/projects" });

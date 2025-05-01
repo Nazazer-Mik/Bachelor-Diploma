@@ -11,6 +11,7 @@ import ProjectModel, {
   SimpleEntity,
 } from "../model/projectModel";
 import UserModel from "../model/userModel";
+import UserWeightsModel from "../model/UserWeightsModel";
 import DateUtils from "../utils/date";
 
 class ProjectService {
@@ -133,7 +134,28 @@ class ProjectService {
   }
 
   static async publishProject(projectId: number) {
+    const DEFAULT_WEIGHT = 100;
+
     await ProjectModel.publishProject(projectId);
+
+    // Filling user_weights table with primary values,
+    // which users can change later
+    const members = await ProjectModel.getAllMembers(projectId);
+    const memberIds = members.map((m) => m.id);
+
+    for (let i = 0; i < memberIds.length; i++) {
+      for (let j = 0; j < memberIds.length; j++) {
+        if (i === j) continue;
+
+        const pair = { voter: memberIds[i], user: memberIds[j] };
+        await UserWeightsModel.insertOne(
+          projectId,
+          Number(pair.voter),
+          Number(pair.user),
+          DEFAULT_WEIGHT
+        );
+      }
+    }
   }
 }
 

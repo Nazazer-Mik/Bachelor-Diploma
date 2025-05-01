@@ -89,18 +89,22 @@ CREATE TABLE "votes" (
 );
 
 
-CREATE TABLE "project_groups" (
-	"group_id_fk" BIGINT NOT NULL REFERENCES groups(id),
-	"project_id_fk" BIGINT NOT NULL REFERENCES projects(id),
-    PRIMARY KEY("group_id_fk", "project_id_fk")
-);
-
-
 CREATE TABLE "logs" (
 	"id" BIGSERIAL PRIMARY KEY NOT NULL,
 	"user_id_fk" BIGINT NOT NULL REFERENCES users(id),
 	"action" VARCHAR(255) NOT NULL,
 	"time" TIMESTAMP(0) WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE users_weights (
+    user_id_fk bigint NOT NULL,
+    voter_id_fk bigint NOT NULL,
+    project_id_fk bigint NOT NULL,
+    weight_from_voter smallint NOT NULL,
+    PRIMARY KEY (user_id_fk, voter_id_fk, project_id_fk),
+    FOREIGN KEY (user_id_fk) REFERENCES users(id),
+    FOREIGN KEY (voter_id_fk) REFERENCES users(id),
+    FOREIGN KEY (project_id_fk) REFERENCES projects(id)
 );
 
 ALTER TABLE "logs" ALTER COLUMN "time" SET DEFAULT NOW();
