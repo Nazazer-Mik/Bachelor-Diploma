@@ -171,7 +171,7 @@ export default function PreparationProjectPage({ project }: Props) {
         />
         <div className="members-page" ref={membersComponent}>
           {members ? (
-            <PlaceholderWrapper contentArray={members}>
+            <PlaceholderWrapper itemName="members" contentArray={members}>
               <>
                 <PreparationTable
                   projectId={project.id}

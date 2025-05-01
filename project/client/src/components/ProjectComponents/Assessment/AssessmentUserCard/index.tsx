@@ -1,15 +1,18 @@
 import { ReactNode } from "@tanstack/react-router";
 import "./styles.scss";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useRef, useState } from "react";
 import Slider from "@mui/material/Slider";
 import Input from "@mui/material/Input";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import useSettingsStore from "../../../../store/settingsStore";
+import $api from "../../../../http/axios-client";
 
 interface Props {
+  id: number;
   avatar: ReactNode;
   name: string;
   defaultWeight: number;
+  projectId: number;
 }
 
 const marks = [
@@ -36,25 +39,44 @@ const marks = [
 ];
 
 export default function AssessmentUserCard({
+  id,
   name,
   avatar,
   defaultWeight,
+  projectId,
 }: Props) {
   const MIN = 10,
     MAX = 100;
   const [value, setValue] = useState(defaultWeight);
+  const oldValue = useRef(value);
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setValue(event.target.value === "" ? 0 : Number(event.target.value));
   };
 
-  const handleBlur = () => {
+  const updateWeight = async () => {
+    if (value === oldValue.current) {
+      return;
+    }
+
+    oldValue.current = value;
+    await $api.put(`/projects/${projectId}/users-weights`, {
+      data: {
+        id,
+        weight: value,
+      },
+    });
+  };
+
+  const handleBlur = async () => {
     if (value < MIN) {
       setValue(MIN);
     } else if (value > MAX) {
       setValue(MAX);
     }
+
+    await updateWeight();
   };
 
   // Styles for MUI components
@@ -125,6 +147,7 @@ export default function AssessmentUserCard({
             min={MIN}
             max={MAX}
             valueLabelDisplay="auto"
+            onChangeCommitted={updateWeight}
           />
         </div>
       </div>

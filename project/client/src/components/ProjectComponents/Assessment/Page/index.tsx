@@ -94,9 +94,11 @@ export default function AssessmentProjectPage({ project }: Props) {
           {members.map((u) => (
             <AssessmentUserCard
               key={u.id}
+              id={u.id}
               name={u.name}
               avatar={<UserIcon />}
               defaultWeight={u.weight}
+              projectId={Number(project.id)}
             />
           ))}
         </div>

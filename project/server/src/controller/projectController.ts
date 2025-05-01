@@ -12,6 +12,7 @@ import DBError from "../exceptions/db-error";
 import PermissionsError from "../exceptions/permissions-error";
 import PageDTO from "../dtos/pageDTO";
 import ProjectService from "../services/project-service";
+import UserWeightsModel from "../model/userWeightsModel";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -284,6 +285,28 @@ export default class ProjectController {
       );
 
       res.status(200).json(usersWeights);
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async putUsersWeights(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      const { id, weight } = req.body.data;
+
+      await await UserWeightsModel.updateUserWeight(
+        projectId,
+        userId,
+        id,
+        weight
+      );
+
+      res.send("OK");
     } catch (e) {
       next(e);
     }

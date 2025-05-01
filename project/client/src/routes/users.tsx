@@ -59,7 +59,7 @@ function RouteComponent() {
             />
           </div>
           <div className="user-container">
-            <PlaceholderWrapper contentArray={users}>
+            <PlaceholderWrapper itemName="users" contentArray={users}>
               <SimpleTable
                 headings={["Full Name", "Email address", "Role"]}
                 data={users}

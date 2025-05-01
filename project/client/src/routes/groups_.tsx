@@ -113,7 +113,7 @@ function RouteComponent() {
           />
         </div>
 
-        <PlaceholderWrapper contentArray={groups}>
+        <PlaceholderWrapper itemName="groups" contentArray={groups}>
           {groupsView === "list" ? (
             <SimpleTable
               headings={["Group Name", "Number of Members"]}

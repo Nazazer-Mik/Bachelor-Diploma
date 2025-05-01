@@ -32,4 +32,17 @@ export default class UserWeightsModel {
     );
     return res.rows;
   }
+
+  static async updateUserWeight(
+    projectId: number,
+    voterId: number,
+    userId: number,
+    weight: number
+  ) {
+    await pool.query(
+      `UPDATE users_weights SET weight_from_voter = $1 \ 
+      WHERE project_id_fk = $2 AND voter_id_fk = $3 AND user_id_fk = $4;`,
+      [weight, projectId, voterId, userId]
+    );
+  }
 }
