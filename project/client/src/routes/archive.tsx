@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import useProjectsStore from "../store/projectsStore";
 import { GiCheckMark } from "react-icons/gi";
 import PagePanel from "../components/PagePanel";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/archive")({
   component: RouteComponent,
@@ -16,6 +17,7 @@ function RouteComponent() {
   const projects = useProjectsStore((state) => state.projects);
 
   const settings = useProjectsStore((state) => state.resultSettings);
+  const searchDebounced = useDebounce(settings.searchCriteria, 300);
   const setSearch = useProjectsStore((state) => state.setSearchCriteria);
   const setSort = useProjectsStore((state) => state.setSort);
   const setPageSize = useProjectsStore((state) => state.setPageSize);
@@ -31,12 +33,7 @@ function RouteComponent() {
 
   useEffect(() => {
     fetchProjects(true);
-  }, [
-    settings.pageNumber,
-    settings.pageSize,
-    settings.searchCriteria,
-    settings.sort,
-  ]);
+  }, [settings.pageNumber, settings.pageSize, searchDebounced, settings.sort]);
 
   console.log(settings);
 

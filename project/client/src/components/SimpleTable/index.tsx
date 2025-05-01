@@ -12,6 +12,7 @@ import {
 import useAuthStore from "../../store/authStore";
 import { AES, format, enc } from "crypto-js";
 import URLEncryption from "../../services/url-encryption-service";
+import FlowerIcon from "../SVG/FlowerIcon";
 
 interface SimpleTableProps {
   headings: string[];
@@ -66,7 +67,6 @@ export default function SimpleTable({
         </tr>
       );
     });
-
   return (
     <table className="simple-table">
       <thead>

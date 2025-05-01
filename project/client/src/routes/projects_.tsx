@@ -13,6 +13,7 @@ import AddProjectWindow, {
   ProjectFormInputs,
 } from "../components/ProjectComponents/AddProjectWindow";
 import useAuthStore from "../store/authStore";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/")({
   component: ProjectsComponent,
@@ -25,6 +26,7 @@ function ProjectsComponent() {
   const search = useProjectsStore(
     (state) => state.resultSettings.searchCriteria
   );
+  const searchDebounced = useDebounce(search, 300);
   const setSearch = useProjectsStore((state) => state.setSearchCriteria);
 
   const fetchProjects = useProjectsStore((state) => state.fetchProjects);
@@ -78,7 +80,7 @@ function ProjectsComponent() {
 
   useEffect(() => {
     fetchProjects();
-  }, [search, selfEmail]);
+  }, [searchDebounced, selfEmail]);
 
   return (
     <div className="projects">
