@@ -7,7 +7,7 @@ import useUsersStore from "../store/usersStore";
 import SortBox from "../components/SortBox";
 import PagePanel from "../components/PagePanel";
 import { useDebounce } from "@uidotdev/usehooks";
-import FlowerIcon from "../components/SVG/FlowerIcon";
+import PlaceholderWrapper from "../components/PlaceholderWrapper";
 
 export const Route = createFileRoute("/users")({
   component: RouteComponent,
@@ -59,19 +59,14 @@ function RouteComponent() {
             />
           </div>
           <div className="user-container">
-            {users?.length ? (
+            <PlaceholderWrapper contentArray={users}>
               <SimpleTable
                 headings={["Full Name", "Email address", "Role"]}
                 data={users}
                 useInitials={false}
                 idPresent={true}
               />
-            ) : (
-              <div className="no-members-global">
-                <div>No users found here...</div>
-                <FlowerIcon />
-              </div>
-            )}
+            </PlaceholderWrapper>
 
             <PagePanel
               currentPage={pageSettings.pageNumber}

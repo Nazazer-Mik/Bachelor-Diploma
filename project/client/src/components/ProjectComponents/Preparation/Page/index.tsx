@@ -20,6 +20,7 @@ import FlowerIcon from "../../../SVG/FlowerIcon";
 import PreparationProjectControls from "../PreparationProjectControls";
 import PreparationRemoveMemberWindow from "../PreparationRemoveMemberWindow";
 import PreparationRemoveProjectWindow from "../PreparationRemoveProjectWindow";
+import PlaceholderWrapper from "../../../PlaceholderWrapper";
 
 interface TableConfigType {
   page: number;
@@ -170,7 +171,7 @@ export default function PreparationProjectPage({ project }: Props) {
         />
         <div className="members-page" ref={membersComponent}>
           {members ? (
-            members.length ? (
+            <PlaceholderWrapper contentArray={members}>
               <>
                 <PreparationTable
                   projectId={project.id}
@@ -185,12 +186,7 @@ export default function PreparationProjectPage({ project }: Props) {
                   }
                 />
               </>
-            ) : (
-              <div className="no-members">
-                <div>No members here so far...</div>
-                <FlowerIcon />
-              </div>
-            )
+            </PlaceholderWrapper>
           ) : (
             <p>Loading...</p>
           )}

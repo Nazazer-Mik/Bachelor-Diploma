@@ -17,6 +17,7 @@ import CommonTextarea from "../components/CommonTextarea";
 import { useForm } from "react-hook-form";
 import { useDebounce } from "@uidotdev/usehooks";
 import FlowerIcon from "../components/SVG/FlowerIcon";
+import PlaceholderWrapper from "../components/PlaceholderWrapper";
 
 export const Route = createFileRoute("/groups_")({
   component: RouteComponent,
@@ -112,27 +113,20 @@ function RouteComponent() {
           />
         </div>
 
-        {groups?.length ? (
-          <>
-            {groupsView === "list" ? (
-              <SimpleTable
-                headings={["Group Name", "Number of Members"]}
-                data={groups}
-                useInitials={true}
-                idPresent={true}
-              />
-            ) : (
-              groups?.map((row) => (
-                <GroupPreview id={row[0]} name={row[1]} members={row[2]} />
-              ))
-            )}
-          </>
-        ) : (
-          <div className="no-members-global">
-            <div>No groups found here...</div>
-            <FlowerIcon />
-          </div>
-        )}
+        <PlaceholderWrapper contentArray={groups}>
+          {groupsView === "list" ? (
+            <SimpleTable
+              headings={["Group Name", "Number of Members"]}
+              data={groups}
+              useInitials={true}
+              idPresent={true}
+            />
+          ) : (
+            groups?.map((row) => (
+              <GroupPreview id={row[0]} name={row[1]} members={row[2]} />
+            ))
+          )}
+        </PlaceholderWrapper>
       </div>
       <ModalWindow
         type="form"

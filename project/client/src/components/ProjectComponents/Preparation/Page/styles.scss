@@ -17,26 +17,9 @@
     flex-grow: 1;
     overflow-y: hidden;
 
-    .no-members {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: end;
-      gap: 25px;
-      padding: 10vh 0;
-
-      div {
-        color: var(--text-light);
-        font-family: "Inter", sans-serif;
-        font-size: 1.5em;
-        text-align: center;
-      }
-
-      svg {
-        display: block;
-        max-width: 75px;
-        max-height: 75px;
-      }
+    .no-members-global svg {
+      max-width: 80px;
+      max-height: 80px;
     }
   }
 }
