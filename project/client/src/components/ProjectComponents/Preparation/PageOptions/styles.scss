@@ -9,4 +9,9 @@
   align-items: start;
   justify-content: start;
   gap: 25px;
+
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding-bottom: 10vh;
 }

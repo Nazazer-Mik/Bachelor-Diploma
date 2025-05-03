@@ -362,4 +362,22 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async deleteOption(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserOwner(projectId, userId);
+      const id = req.query.id;
+
+      await ProjectModel.deleteOption(projectId, Number(id));
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }

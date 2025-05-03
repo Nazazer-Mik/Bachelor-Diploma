@@ -156,6 +156,12 @@ export default function PreparationProjectPage({ project }: Props) {
         return;
       }
 
+      const options = (await $api.get(`/projects/${project.id}/options`)).data;
+      if (options.length < 2) {
+        showPopup("Please create at least 2 project options.", "error", "dark");
+        return;
+      }
+
       await $api.post(`/projects/${project.id}/publish`);
       showPopup("Project published successfully!", "success");
       navigate({ to: "/projects" });

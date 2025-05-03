@@ -236,4 +236,11 @@ export default class ProjectModel {
 
     return res.rows;
   }
+
+  static async deleteOption(projectId: number, optionId: number) {
+    await pool.query(
+      `DELETE FROM project_options WHERE project_id_fk = $1 and id = $2;`,
+      [projectId, optionId]
+    );
+  }
 }

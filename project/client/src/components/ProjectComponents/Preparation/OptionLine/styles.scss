@@ -15,13 +15,15 @@
   box-shadow: 0 0 15px var(--light-shade);
 
   p {
-    font-family: "Inter", sans-serif;
+    font-family: "Public Sans", sans-serif;
     font-size: 1.1em;
+    max-width: 90%;
   }
 
   p:first-child {
-    font-family: "Poppins", sans-serif;
-    font-weight: 500;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 1.05em;
   }
 
   p:nth-child(2) {

@@ -7,6 +7,7 @@ import CommonTextarea from "../../../CommonTextarea";
 import { useForm } from "react-hook-form";
 import $api from "../../../../http/axios-client";
 import OptionLine from "../OptionLine";
+import PlaceholderWrapper from "../../../PlaceholderWrapper";
 
 interface Props {
   project: ProjectFullId;
@@ -56,17 +57,28 @@ export default function PageOptions({ project, open, setOpen }: Props) {
     await fetchOptions();
   };
 
+  // OPTION REMOVAL
+  const removeOption = async (id: number) => {
+    await $api.delete(`/projects/${project.id}/options`, {
+      params: { id },
+    });
+
+    await fetchOptions();
+  };
+
   return (
     <>
       <div className="project-option-page">
-        {options.map((o) => (
-          <OptionLine
-            key={o.id}
-            title={o.title}
-            description={o.description}
-            onDelete={() => {}}
-          />
-        ))}
+        <PlaceholderWrapper itemName="options" contentArray={options}>
+          {options.map((o) => (
+            <OptionLine
+              key={o.id}
+              title={o.title}
+              description={o.description}
+              onDelete={() => removeOption(o.id)}
+            />
+          ))}
+        </PlaceholderWrapper>
       </div>
       <ModalWindow
         type="form"

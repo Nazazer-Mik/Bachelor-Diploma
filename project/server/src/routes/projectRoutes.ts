@@ -20,5 +20,6 @@ router.post("/:id/submit-weights", ProjectController.submitUsersWeights);
 
 router.get("/:id/options", ProjectController.getAllOptions);
 router.post("/:id/options", ProjectController.createOption);
+router.delete("/:id/options", ProjectController.deleteOption);
 
 export default router;
