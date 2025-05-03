@@ -16,11 +16,12 @@ import PreparationMovableWindow from "../PreparationMovableWindow";
 import PreparationControlPanel from "../PreparationControlPanel";
 import PreparationTable from "../PreparationTable";
 import PagePanel from "../../../PagePanel";
-import FlowerIcon from "../../../SVG/FlowerIcon";
 import PreparationProjectControls from "../PreparationProjectControls";
 import PreparationRemoveMemberWindow from "../PreparationRemoveMemberWindow";
 import PreparationRemoveProjectWindow from "../PreparationRemoveProjectWindow";
 import PlaceholderWrapper from "../../../PlaceholderWrapper";
+import PageManager from "../PageManager";
+import PageOptions from "../PageOptions";
 
 interface TableConfigType {
   page: number;
@@ -34,6 +35,8 @@ interface Props {
 }
 
 export default function PreparationProjectPage({ project }: Props) {
+  const [pageNumber, setPageNumber] = useState(0);
+
   const navigate = useNavigate({ from: "/projects/incomplete/$id" });
   const [members, setMembers] = useState<ProjectMember[]>();
 
@@ -84,9 +87,13 @@ export default function PreparationProjectPage({ project }: Props) {
   // TABLE - Page settings
   const countMembersByPage = () => {
     const tableComponent = membersComponent.current;
-    const pageHeight = tableComponent!.getBoundingClientRect().height;
-    const lineHeight = 80; // 40px SVG + 2*20px padding
-    return Math.floor(pageHeight / lineHeight - 3); // first line is heading, last line is page panel
+    if (tableComponent) {
+      const pageHeight = tableComponent.getBoundingClientRect().height;
+      const lineHeight = 80; // 40px SVG + 2*20px padding
+      return Math.floor(pageHeight / lineHeight - 3); // first line is heading, last line is page panel
+    } else {
+      return 1;
+    }
   };
 
   const [tableConfig, setTableConfig] = useState<TableConfigType>({
@@ -100,9 +107,10 @@ export default function PreparationProjectPage({ project }: Props) {
   useEffect(() => {
     if (membersComponent.current) {
       const membersByPage = countMembersByPage();
+
       setTableConfig((state) => ({ ...state, membersByPage }));
     }
-  }, [membersComponent.current?.getBoundingClientRect().height]);
+  }, [membersComponent.current?.getBoundingClientRect().height, pageNumber]);
 
   useEffect(() => {
     if (tableConfig.membersByPage !== null) fetchMembers(tableConfig);
@@ -157,6 +165,31 @@ export default function PreparationProjectPage({ project }: Props) {
     }
   };
 
+  const membersTable = (
+    <>
+      {members ? (
+        <PlaceholderWrapper itemName="members" contentArray={members}>
+          <>
+            <PreparationTable
+              projectId={project.id}
+              members={members}
+              select={select}
+            />
+            <PagePanel
+              currentPage={tableConfig.page}
+              totalPages={tableConfig.totalPages}
+              setPage={(page) =>
+                setTableConfig((state) => ({ ...state, page }))
+              }
+            />
+          </>
+        </PlaceholderWrapper>
+      ) : (
+        <p>Loading...</p>
+      )}
+    </>
+  );
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={project} />
@@ -169,31 +202,19 @@ export default function PreparationProjectPage({ project }: Props) {
             setTableConfig((state) => ({ ...state, search }))
           }
         />
+
         <div className="members-page" ref={membersComponent}>
-          {members ? (
-            <PlaceholderWrapper itemName="members" contentArray={members}>
-              <>
-                <PreparationTable
-                  projectId={project.id}
-                  members={members}
-                  select={select}
-                />
-                <PagePanel
-                  currentPage={tableConfig.page}
-                  totalPages={tableConfig.totalPages}
-                  setPage={(page) =>
-                    setTableConfig((state) => ({ ...state, page }))
-                  }
-                />
-              </>
-            </PlaceholderWrapper>
-          ) : (
-            <p>Loading...</p>
-          )}
+          <PageManager
+            pageNumber={pageNumber}
+            pages={[membersTable, <PageOptions project={project} />]}
+          />
         </div>
+
         <PreparationProjectControls
           onPublish={publishProject}
           onDelete={() => setRmProjectWindowOpen(true)}
+          pageNumber={pageNumber}
+          setPageNumber={setPageNumber}
         />
       </div>
       <PreparationRemoveMemberWindow

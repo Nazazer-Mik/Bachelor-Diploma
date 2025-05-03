@@ -1,18 +1,40 @@
-import React from "react";
+import React, { Dispatch, SetStateAction } from "react";
 import TableButton from "../../../TableButton";
 import { IoClose } from "react-icons/io5";
 import { FaCloudUploadAlt } from "react-icons/fa";
 import "./styles.scss";
+import { GrFormNextLink, GrLinkNext, GrLinkPrevious } from "react-icons/gr";
 
 interface Props {
   onPublish: () => void;
   onDelete: () => void;
+  pageNumber: number;
+  setPageNumber: Dispatch<SetStateAction<number>>;
 }
 
 export default function PreparationProjectControls({
   onPublish,
   onDelete,
+  pageNumber,
+  setPageNumber,
 }: Props) {
+  const nextPageBtn = (
+    <TableButton
+      innerText="Next page"
+      innerIcon={<GrLinkNext />}
+      onClick={() => setPageNumber((p) => p + 1)}
+    />
+  );
+
+  const prevPageBtn = (
+    <TableButton
+      innerText="Previous page"
+      innerIcon={<GrLinkPrevious />}
+      onClick={() => setPageNumber((p) => p - 1)}
+      color="#c08830"
+    />
+  );
+
   return (
     <div className="project-controls">
       <TableButton
@@ -21,11 +43,18 @@ export default function PreparationProjectControls({
         onClick={onDelete}
         color="#D1495B"
       />
-      <TableButton
-        innerText="Publish Project"
-        innerIcon={<FaCloudUploadAlt />}
-        onClick={onPublish}
-      />
+
+      {pageNumber > 0 && prevPageBtn}
+
+      {pageNumber === 1 ? (
+        <TableButton
+          innerText="Publish Project"
+          innerIcon={<FaCloudUploadAlt />}
+          onClick={onPublish}
+        />
+      ) : (
+        nextPageBtn
+      )}
     </div>
   );
 }

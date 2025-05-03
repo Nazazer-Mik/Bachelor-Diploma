@@ -8,6 +8,8 @@ import PreparationProjectPage from "../components/ProjectComponents/Preparation/
 import DateExtended from "../ModifiedClasses/DateExtended";
 import AssessmentProjectPage from "../components/ProjectComponents/Assessment/Page";
 import UpcomingProjectPage from "../components/ProjectComponents/Upcoming/Page";
+import PageManager from "../components/ProjectComponents/Preparation/PageManager";
+import PageOptions from "../components/ProjectComponents/Preparation/PageOptions";
 
 export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,

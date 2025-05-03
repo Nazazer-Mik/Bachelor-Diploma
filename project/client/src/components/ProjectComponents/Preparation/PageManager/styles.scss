@@ -1,0 +1,10 @@
+.page-manager-contaier {
+  width: 100%;
+  position: relative;
+  // overflow-x: hidden;
+
+  & > * {
+    position: absolute;
+    width: 100%;
+  }
+}
