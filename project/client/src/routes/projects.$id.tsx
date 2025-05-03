@@ -7,6 +7,7 @@ import { ProjectFullId } from "../models/project";
 import PreparationProjectPage from "../components/ProjectComponents/Preparation/Page";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import AssessmentProjectPage from "../components/ProjectComponents/Assessment/Page";
+import UpcomingProjectPage from "../components/ProjectComponents/Upcoming/Page";
 
 export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,
@@ -36,6 +37,8 @@ function RouteComponent() {
   switch (projectData?.status) {
     case "preparation":
       return <PreparationProjectPage project={projectData} />;
+    case "upcoming":
+      return <UpcomingProjectPage project={projectData} />;
     case "assessment":
       return <AssessmentProjectPage project={projectData} />;
     case "reviewed":
