@@ -40,6 +40,13 @@ export interface MemberData {
   weight: string;
 }
 
+export interface ProjectOption {
+  id: number;
+  title: string;
+  description: string;
+  project_id_fk?: number;
+}
+
 export default class ProjectModel {
   static async getAllCurrent(
     search: string,
@@ -208,5 +215,25 @@ export default class ProjectModel {
       "UPDATE projects SET status='assessment', creation_date = NOW() WHERE id = $1;",
       [projectId]
     );
+  }
+
+  static async createOption(
+    projectId: number,
+    title: string,
+    description: string
+  ) {
+    await pool.query(
+      `INSERT INTO project_options(project_id_fk, title, description) VALUES($1, $2, $3);`,
+      [projectId, title, description]
+    );
+  }
+
+  static async getAllOptions(projectId: number): Promise<ProjectOption[]> {
+    const res = await pool.query(
+      `SELECT id, title, description FROM project_options WHERE project_id_fk = $1;`,
+      [projectId]
+    );
+
+    return res.rows;
   }
 }

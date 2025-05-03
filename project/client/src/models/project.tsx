@@ -39,6 +39,13 @@ export interface IProject {
   status: ProjectStatus;
 }
 
+export interface ProjectOption {
+  id: number;
+  title: string;
+  description: string;
+  project_id_fk?: number;
+}
+
 export class Project {
   id: number;
   name: string;

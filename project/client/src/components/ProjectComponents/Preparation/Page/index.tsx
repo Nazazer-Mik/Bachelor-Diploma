@@ -190,6 +190,9 @@ export default function PreparationProjectPage({ project }: Props) {
     </>
   );
 
+  // OPTION PAGE CONFIG
+  const [optionWindowOpen, setOptionWindowOpen] = useState(false);
+
   return (
     <div className="project-incomplete-container">
       <PreparationMovableWindow projectData={project} />
@@ -202,13 +205,20 @@ export default function PreparationProjectPage({ project }: Props) {
             setTableConfig((state) => ({ ...state, search }))
           }
           pageNumber={pageNumber}
-          onOptionCreate={() => {}}
+          onOptionCreate={() => setOptionWindowOpen(true)}
         />
 
         <div className="members-page" ref={membersComponent}>
           <PageManager
             pageNumber={pageNumber}
-            pages={[membersTable, <PageOptions project={project} />]}
+            pages={[
+              membersTable,
+              <PageOptions
+                project={project}
+                open={optionWindowOpen}
+                setOpen={setOptionWindowOpen}
+              />,
+            ]}
           />
         </div>
 

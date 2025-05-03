@@ -324,4 +324,42 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async createOption(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserOwner(projectId, userId);
+      const optionData = req.body as { title: string; description: string };
+
+      await ProjectModel.createOption(
+        projectId,
+        optionData.title,
+        optionData.description
+      );
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async getAllOptions(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+
+      const options = await ProjectModel.getAllOptions(projectId);
+
+      res.status(200).json(options);
+    } catch (e) {
+      next(e);
+    }
+  }
 }
