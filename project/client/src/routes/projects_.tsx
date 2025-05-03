@@ -94,7 +94,7 @@ function ProjectsComponent() {
           />
         </div>
 
-        {projects.filter((p) => p.status === "preparation") && (
+        {projects.filter((p) => p.status === "preparation").length > 0 && (
           <div className="new-projects">
             <Folder name="Finish creation of the project">
               {Project.getProjectsByStatus(
