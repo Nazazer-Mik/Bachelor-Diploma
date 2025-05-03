@@ -201,6 +201,8 @@ export default function PreparationProjectPage({ project }: Props) {
           searchOnChange={(search) =>
             setTableConfig((state) => ({ ...state, search }))
           }
+          pageNumber={pageNumber}
+          onOptionCreate={() => {}}
         />
 
         <div className="members-page" ref={membersComponent}>

@@ -9,6 +9,8 @@ interface Props {
   onRemoveParticipants: () => void;
   searchValue: string;
   searchOnChange: (val: string) => void;
+  pageNumber: number;
+  onOptionCreate: () => void;
 }
 
 export default function PreparationControlPanel({
@@ -16,9 +18,11 @@ export default function PreparationControlPanel({
   onRemoveParticipants,
   searchValue,
   searchOnChange,
+  pageNumber,
+  onOptionCreate,
 }: Props) {
-  return (
-    <div className="control-panel">
+  const tableElelments = (
+    <>
       <TableButton
         innerText="Add Participants"
         innerIcon={<FaPlus />}
@@ -36,6 +40,20 @@ export default function PreparationControlPanel({
         value={searchValue}
         onChange={searchOnChange}
       />
+    </>
+  );
+
+  const optionsElements = (
+    <TableButton
+      innerText="Add Project Option"
+      innerIcon={<FaPlus />}
+      onClick={onOptionCreate}
+    />
+  );
+
+  return (
+    <div className="control-panel">
+      {pageNumber === 0 ? tableElelments : optionsElements}
     </div>
   );
 }

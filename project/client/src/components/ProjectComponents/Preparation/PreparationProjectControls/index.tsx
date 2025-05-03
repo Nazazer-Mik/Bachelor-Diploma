@@ -23,6 +23,7 @@ export default function PreparationProjectControls({
       innerText="Next page"
       innerIcon={<GrLinkNext />}
       onClick={() => setPageNumber((p) => p + 1)}
+      svgPosition="right"
     />
   );
 

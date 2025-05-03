@@ -8,6 +8,7 @@ interface ButtonProps {
   color?: string;
   onClick: () => void;
   disabled?: boolean;
+  svgPosition?: "right" | "left";
 }
 
 export default function TableButton({
@@ -16,6 +17,7 @@ export default function TableButton({
   color,
   onClick,
   disabled = false,
+  svgPosition = "left",
 }: ButtonProps) {
   return (
     <motion.button
@@ -26,8 +28,9 @@ export default function TableButton({
       key={innerText.replaceAll(" ", "-")}
       disabled={disabled}
     >
-      {innerIcon}
+      {svgPosition === "left" && innerIcon}
       <div>{innerText}</div>
+      {svgPosition === "right" && innerIcon}
     </motion.button>
   );
 }
