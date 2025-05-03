@@ -13,6 +13,7 @@ interface Props {
   name: string;
   defaultWeight: number;
   projectId: number;
+  disabled: boolean;
 }
 
 const marks = [
@@ -44,6 +45,7 @@ export default function AssessmentUserCard({
   avatar,
   defaultWeight,
   projectId,
+  disabled,
 }: Props) {
   const MIN = 10,
     MAX = 100;
@@ -135,6 +137,7 @@ export default function AssessmentUserCard({
               type: "number",
             }}
             disableUnderline={true}
+            disabled={disabled}
           />
         </div>
 
@@ -148,6 +151,7 @@ export default function AssessmentUserCard({
             max={MAX}
             valueLabelDisplay="auto"
             onChangeCommitted={updateWeight}
+            disabled={disabled}
           />
         </div>
       </div>

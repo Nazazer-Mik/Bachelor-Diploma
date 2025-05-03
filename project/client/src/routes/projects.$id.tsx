@@ -38,6 +38,8 @@ function RouteComponent() {
       return <PreparationProjectPage project={projectData} />;
     case "assessment":
       return <AssessmentProjectPage project={projectData} />;
+    case "reviewed":
+      return <AssessmentProjectPage project={projectData} disabled={true} />;
     default:
       return <p>Loading...</p>;
   }

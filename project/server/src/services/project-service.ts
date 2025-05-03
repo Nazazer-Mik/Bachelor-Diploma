@@ -16,13 +16,23 @@ import DateUtils from "../utils/date";
 
 class ProjectService {
   // Converting DB status format to the frontend format
-  static transformStatus(currentStatus: ProjectStatusDB, startDate: Date) {
+  static async transformStatus(
+    userId: number,
+    projectId: number,
+    currentStatus: ProjectStatusDB,
+    startDate: Date
+  ) {
     switch (currentStatus) {
       case "assessment":
         if (Date.now() <= startDate.getTime()) {
           return "upcoming";
         } else {
-          return currentStatus;
+          const submitted = await UserWeightsModel.checkSubmittedWeights(
+            projectId,
+            userId
+          );
+
+          return submitted ? "reviewed" : currentStatus;
         }
       default:
         return currentStatus;
@@ -32,10 +42,17 @@ class ProjectService {
   static async getAllCurrentProjects(userId: number, search: string) {
     const projects = await ProjectModel.getAllCurrent(String(search), userId);
 
-    const reformedProjects = projects.map((p) => ({
-      ...p,
-      status: ProjectService.transformStatus(p.status, p.start_date),
-    }));
+    const reformedProjects = await Promise.all(
+      projects.map(async (p) => ({
+        ...p,
+        status: await ProjectService.transformStatus(
+          userId,
+          Number(p.id),
+          p.status,
+          p.start_date
+        ),
+      }))
+    );
 
     return reformedProjects;
   }

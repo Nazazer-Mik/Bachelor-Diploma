@@ -16,6 +16,7 @@ import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   project: ProjectFullId;
+  disabled?: boolean;
 }
 
 const theme = createTheme({
@@ -49,7 +50,10 @@ const theme = createTheme({
   },
 });
 
-export default function AssessmentProjectPage({ project }: Props) {
+export default function AssessmentProjectPage({
+  project,
+  disabled = false,
+}: Props) {
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 300);
   const [members, setMembers] = useState<UserWeight[]>([]);
@@ -102,10 +106,11 @@ export default function AssessmentProjectPage({ project }: Props) {
               fullWidth={true}
               value={search}
               onChange={(e) => setSearch(e.currentTarget.value)}
+              disabled={disabled}
             />
           </div>
         </ThemeProvider>
-        <div className="card-container">
+        <div className={`card-container ${disabled ? "inactive" : ""}`}>
           {members.map((u) => (
             <AssessmentUserCard
               key={u.id}
@@ -114,6 +119,7 @@ export default function AssessmentProjectPage({ project }: Props) {
               avatar={<UserIcon />}
               defaultWeight={u.weight}
               projectId={Number(project.id)}
+              disabled={disabled}
             />
           ))}
         </div>
@@ -148,12 +154,18 @@ export default function AssessmentProjectPage({ project }: Props) {
         <div className="submit-section">
           <motion.button
             type="button"
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: disabled ? 1 : 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={submitWeights}
+            disabled={disabled}
           >
             Submit Weights
           </motion.button>
+          {disabled && (
+            <div className="submitted-sign">
+              You have already submitted this form.
+            </div>
+          )}
         </div>
       </div>
     </div>

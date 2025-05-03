@@ -53,4 +53,16 @@ export default class UserWeightsModel {
       [projectId, userId]
     );
   }
+
+  static async checkSubmittedWeights(
+    projectId: number,
+    userId: number
+  ): Promise<boolean> {
+    const res = await pool.query(
+      `SELECT weights_submitted AS submitted FROM project_participants \
+      WHERE project_id_fk = $1 AND user_id_fk = $2;`,
+      [projectId, userId]
+    );
+    return res.rows[0].submitted;
+  }
 }

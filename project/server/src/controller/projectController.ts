@@ -87,7 +87,9 @@ export default class ProjectController {
         userId
       );
 
-      const status = ProjectService.transformStatus(
+      const status = await ProjectService.transformStatus(
+        userId,
+        projectId,
         project.status,
         project.start_date
       );

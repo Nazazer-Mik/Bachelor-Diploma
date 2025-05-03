@@ -32,6 +32,14 @@
       justify-content: start;
       gap: 2vw;
       margin-top: 5vh;
+
+      &.inactive {
+        & > * {
+          user-select: none;
+          filter: grayscale(100%);
+          background-color: var(--light-cool);
+        }
+      }
     }
   }
 
@@ -111,6 +119,9 @@
 
       display: flex;
       justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 15px;
 
       button {
         background-color: var(--secondary);
@@ -123,6 +134,11 @@
         font-weight: 700;
         font-size: 1.25em;
         cursor: pointer;
+
+        &:disabled {
+          filter: grayscale(100%);
+          cursor: not-allowed;
+        }
       }
     }
 
@@ -142,5 +158,12 @@
     justify-content: start;
     align-items: center;
     gap: 10px;
+  }
+
+  .submitted-sign {
+    color: var(--text-cloudy);
+    font-family: "Public Sans", sans-serif;
+    font-family: 600;
+    font-size: 1.1em;
   }
 }
