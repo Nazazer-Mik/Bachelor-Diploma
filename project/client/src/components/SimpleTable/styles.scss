@@ -6,9 +6,20 @@
   font-size: 1.3rem;
   box-shadow: 0 0px 10px rgba(0, 0, 0, 0.1);
 
-  .logo svg {
-    width: 1.5em;
-    height: 1.5em;
+  .logo {
+    display: flex;
+    justify-content: center;
+  }
+
+  .logo > svg {
+    width: 2em !important;
+    height: 2em !important;
+  }
+
+  .logo .initials {
+    font-size: 0.3rem;
+    width: 45px;
+    height: 45px;
   }
 
   thead {
