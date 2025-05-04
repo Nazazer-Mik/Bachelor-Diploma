@@ -37,6 +37,8 @@ import DeleteGroupIcon from "../components/GroupComponents/DeleteGroupIcon";
 import RemoveGroupWindow from "../components/GroupComponents/RemoveGroupWindow";
 import useAuthStore from "../store/authStore";
 import URLEncryption from "../services/url-encryption-service";
+import { Checkbox, createTheme, ThemeProvider } from "@mui/material";
+import useSettingsStore from "../store/settingsStore";
 
 export const Route = createFileRoute("/groups/$id")({
   component: RouteComponent,
@@ -126,6 +128,17 @@ function RouteComponent() {
   // REMOVE GROUP TOOLS
   const [removeGroupWindowOpen, setRemoveGroupWindowOpen] = useState(false);
 
+  // Checkbox Styles
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
+  const checkBoxTheme = createTheme({
+    palette: {
+      mode: darkMode ? "dark" : "light",
+      primary: {
+        main: "#30638e",
+      },
+    },
+  });
+
   return (
     <div className="group">
       <DeleteGroupIcon onClick={() => setRemoveGroupWindowOpen(true)} />
@@ -163,33 +176,54 @@ function RouteComponent() {
         {members ? (
           members.length ? (
             <>
-              <Table data={{ nodes: members }} select={select} theme={theme}>
-                {(tableList: GroupMember[]) => (
-                  <>
-                    <Header>
-                      <HeaderRow>
-                        <HeaderCellSelect />
-                        <HeaderCell />
-                        <HeaderCell>Full Name</HeaderCell>
-                        <HeaderCell>Role</HeaderCell>
-                        <HeaderCell>Membership</HeaderCell>
-                      </HeaderRow>
-                    </Header>
+              <ThemeProvider theme={checkBoxTheme}>
+                <Table data={{ nodes: members }} select={select} theme={theme}>
+                  {(tableList: GroupMember[]) => (
+                    <>
+                      <Header>
+                        <HeaderRow>
+                          <HeaderCell stiff>
+                            <Checkbox
+                              size="small"
+                              checked={select.state.all}
+                              indeterminate={
+                                !select.state.all && !select.state.none
+                              }
+                              onChange={select.fns.onToggleAll}
+                            />
+                          </HeaderCell>
+                          {/* <HeaderCellSelect /> */}
+                          <HeaderCell />
+                          <HeaderCell>Full Name</HeaderCell>
+                          <HeaderCell>Role</HeaderCell>
+                          <HeaderCell>Membership</HeaderCell>
+                        </HeaderRow>
+                      </Header>
 
-                    <Body>
-                      {tableList?.map((item) => (
-                        <Row key={item.id} item={item}>
-                          <CellSelect item={item} />
-                          <Cell>{item.icon}</Cell>
-                          <Cell>{item.name}</Cell>
-                          <Cell>{item.role}</Cell>
-                          <Cell>{item.owner ? "Owner" : "Member"}</Cell>
-                        </Row>
-                      ))}
-                    </Body>
-                  </>
-                )}
-              </Table>
+                      <Body>
+                        {tableList?.map((item) => (
+                          <Row key={item.id} item={item}>
+                            <Cell stiff>
+                              <Checkbox
+                                size="small"
+                                checked={select.state.ids.includes(item.id)}
+                                onChange={() =>
+                                  select.fns.onToggleById(item.id)
+                                }
+                              />
+                            </Cell>
+                            {/* <CellSelect item={item} /> */}
+                            <Cell>{item.icon}</Cell>
+                            <Cell>{item.name}</Cell>
+                            <Cell>{item.role}</Cell>
+                            <Cell>{item.owner ? "Owner" : "Member"}</Cell>
+                          </Row>
+                        ))}
+                      </Body>
+                    </>
+                  )}
+                </Table>
+              </ThemeProvider>
               <PagePanel
                 currentPage={pageOptions.currentPage}
                 totalPages={pageOptions.totalPages}

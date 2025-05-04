@@ -56,7 +56,7 @@ export default class ProjectModel {
       `SELECT id, name, description, start_date, deadline_date, status 
       FROM projects pr
       WHERE name ILIKE '%' || $1 || '%' AND status NOT IN ('ended', 'cancelled') 
-      AND (owner_fk = 44 OR EXISTS (
+      AND (owner_fk = $2 OR EXISTS (
         SELECT 1
         FROM project_participants pp
         INNER JOIN projects p ON pp.project_id_fk = p.id
@@ -216,6 +216,13 @@ export default class ProjectModel {
       "UPDATE projects SET status='assessment', creation_date = NOW() WHERE id = $1;",
       [projectId]
     );
+  }
+
+  static async updateProjectStatus(projectId: number, status: string) {
+    await pool.query("UPDATE projects SET status=$2 WHERE id = $1;", [
+      projectId,
+      status,
+    ]);
   }
 
   static async createOption(

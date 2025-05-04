@@ -317,11 +317,13 @@ export default class ProjectController {
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
 
-      // await UserWeightsModel.submitWeights(projectId, userId);
+      await UserWeightsModel.submitWeights(projectId, userId);
       const ready_for_voting = await UserWeightsModel.checkEveryoneSubmitted(
         projectId
       );
-      console.log(ready_for_voting);
+      if (ready_for_voting) {
+        await ProjectModel.updateProjectStatus(projectId, "voting");
+      }
 
       res.send("OK");
     } catch (e) {

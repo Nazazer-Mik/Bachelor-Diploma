@@ -21,6 +21,8 @@ import {
 import CommonInput from "../../../CommonInput";
 import "./styles.scss";
 import $api from "../../../../http/axios-client";
+import { Checkbox, createTheme, ThemeProvider } from "@mui/material";
+import useSettingsStore from "../../../../store/settingsStore";
 
 interface Props {
   members: ProjectMember[];
@@ -57,42 +59,68 @@ export default function PreparationTable({
     }
   };
 
-  return (
-    <Table data={{ nodes: members }} select={select} theme={theme}>
-      {(tableList: ProjectMember[]) => (
-        <>
-          <Header>
-            <HeaderRow>
-              <HeaderCellSelect />
-              <HeaderCell />
-              <HeaderCell>Full Name</HeaderCell>
-              <HeaderCell>Power (1 - 100)</HeaderCell>
-            </HeaderRow>
-          </Header>
+  // Checkbox Styles
+  const darkMode = useSettingsStore((state) => state.darkModeEnabled);
+  const checkBoxTheme = createTheme({
+    palette: {
+      mode: darkMode ? "dark" : "light",
+      primary: {
+        main: "#30638e",
+      },
+    },
+  });
 
-          <Body>
-            {tableList?.map((item) => (
-              <Row key={item.id} item={item}>
-                <CellSelect item={item} />
-                <Cell>{item.icon}</Cell>
-                <Cell>{item.name}</Cell>
-                <Cell>
-                  <CommonInput
-                    type="number"
-                    defaultValue={String(item.weight)}
-                    onChange={() => {}}
-                    onBlur={(e) =>
-                      updateWeight(String(item.id), e.target.value)
-                    }
-                    min={1}
-                    max={100}
+  return (
+    <ThemeProvider theme={checkBoxTheme}>
+      <Table data={{ nodes: members }} select={select} theme={theme}>
+        {(tableList: ProjectMember[]) => (
+          <>
+            <Header>
+              <HeaderRow>
+                <HeaderCell stiff>
+                  <Checkbox
+                    size="small"
+                    checked={select.state.all}
+                    indeterminate={!select.state.all && !select.state.none}
+                    onChange={select.fns.onToggleAll}
                   />
-                </Cell>
-              </Row>
-            ))}
-          </Body>
-        </>
-      )}
-    </Table>
+                </HeaderCell>
+                <HeaderCell />
+                <HeaderCell>Full Name</HeaderCell>
+                <HeaderCell>Power (1 - 100)</HeaderCell>
+              </HeaderRow>
+            </Header>
+
+            <Body>
+              {tableList?.map((item) => (
+                <Row key={item.id} item={item}>
+                  <Cell stiff>
+                    <Checkbox
+                      size="small"
+                      checked={select.state.ids.includes(item.id)}
+                      onChange={() => select.fns.onToggleById(item.id)}
+                    />
+                  </Cell>
+                  <Cell>{item.icon}</Cell>
+                  <Cell>{item.name}</Cell>
+                  <Cell>
+                    <CommonInput
+                      type="number"
+                      defaultValue={String(item.weight)}
+                      onChange={() => {}}
+                      onBlur={(e) =>
+                        updateWeight(String(item.id), e.target.value)
+                      }
+                      min={1}
+                      max={100}
+                    />
+                  </Cell>
+                </Row>
+              ))}
+            </Body>
+          </>
+        )}
+      </Table>
+    </ThemeProvider>
   );
 }

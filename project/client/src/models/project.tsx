@@ -68,12 +68,12 @@ export class Project {
       Date.now() + 1000 * 60 * 60 * 24
     ).buildStringDate();
     const targetDate = date.buildStringDate();
-    const targetTime = date.buildStringTime;
+    const targetTime = date.buildStringTime();
 
     if (targetDate === today) {
-      return `Today ${targetTime}`;
+      return `Today`; // `Today ${targetTime}`
     } else if (targetDate === tomorrow) {
-      return `Tomorrow ${targetDate}`;
+      return `Tomorrow`;
     } else {
       return targetDate;
     }
