@@ -57,6 +57,9 @@ function RouteComponent() {
     <div
       className="user-page-container"
       onClick={() => navigate({ to: "/users" })}
+      style={{
+        top: document.getElementsByClassName("main-part-wrapper")[0].scrollTop,
+      }}
     >
       <div className="user-window" onClick={(e) => e.stopPropagation()}>
         <div className="user-header">

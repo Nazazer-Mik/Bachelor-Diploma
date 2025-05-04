@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 import "../styles/users.scss";
 import TopBar from "../components/TopBar";
 import SimpleTable from "../components/SimpleTable";
@@ -39,7 +39,7 @@ function RouteComponent() {
 
   return (
     <>
-      <div className="users">
+      <div className={`users`}>
         <TopBar color="secondary" search={search} setSearch={setSearch} />
         <Outlet />
 

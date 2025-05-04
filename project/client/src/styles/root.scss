@@ -11,5 +11,9 @@
     height: inherit;
     overflow-x: hidden;
     overflow-y: auto;
+
+    &:has(.user-page-container) {
+      overflow-y: hidden;
+    }
   }
 }
