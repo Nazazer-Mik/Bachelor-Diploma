@@ -65,4 +65,13 @@ export default class UserWeightsModel {
     );
     return res.rows[0].submitted;
   }
+
+  static async checkEveryoneSubmitted(projectId: number) {
+    const res = await pool.query(
+      `SELECT BOOL_AND(weights_submitted) AS everyone_submitted FROM project_participants WHERE project_id_fk = $1;`,
+      [projectId]
+    );
+
+    return res.rows[0].everyone_submitted;
+  }
 }

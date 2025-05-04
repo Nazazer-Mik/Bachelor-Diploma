@@ -49,8 +49,8 @@ export default function AddProjectWindow({
     // Check if start date is empty yet
     if (!inputs.startDate.getDate()) return;
 
-    if (date.getTime() < inputs.startDate.getTime()) {
-      return "End Date can't be before start date!";
+    if (date.getTime() <= inputs.startDate.getTime()) {
+      return "End Date must be at least 1 day after start date!";
     }
   };
 

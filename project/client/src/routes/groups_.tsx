@@ -9,14 +9,12 @@ import $api from "../http/axios-client";
 import { Group } from "../models/group";
 import useSettingsStore from "../store/settingsStore";
 import TableButton from "../components/TableButton";
-import { FaPlus } from "react-icons/fa";
 import { FiPlus } from "react-icons/fi";
 import { ModalWindow, ModalWindowRow } from "../components/ModalWindow";
 import CommonInput from "../components/CommonInput";
 import CommonTextarea from "../components/CommonTextarea";
 import { useForm } from "react-hook-form";
 import { useDebounce } from "@uidotdev/usehooks";
-import FlowerIcon from "../components/SVG/FlowerIcon";
 import PlaceholderWrapper from "../components/PlaceholderWrapper";
 
 export const Route = createFileRoute("/groups_")({
