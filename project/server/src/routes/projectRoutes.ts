@@ -22,4 +22,6 @@ router.get("/:id/options", ProjectController.getAllOptions);
 router.post("/:id/options", ProjectController.createOption);
 router.delete("/:id/options", ProjectController.deleteOption);
 
+router.get("/:id/votes", ProjectController.getAllVotes);
+
 export default router;

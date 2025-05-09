@@ -386,4 +386,20 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getAllVotes(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+
+      const votes = await ProjectModel.getAllVotes(projectId, userId);
+
+      res.status(200).json(votes);
+    } catch (e) {
+      next(e);
+    }
+  }
 }

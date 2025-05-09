@@ -46,6 +46,13 @@ export interface ProjectOption {
   project_id_fk?: number;
 }
 
+export interface ProjectVote {
+  id: number;
+  title: string;
+  description: string;
+  score: number;
+}
+
 export class Project {
   id: number;
   name: string;
