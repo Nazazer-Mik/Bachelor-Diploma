@@ -13,6 +13,7 @@ import ProjectModel, {
 import UserModel from "../model/userModel";
 import UserWeightsModel from "../model/userWeightsModel";
 import DateUtils from "../utils/date";
+import VoteService from "./vote-service";
 
 class ProjectService {
   // Converting DB status format to the frontend format
@@ -155,7 +156,7 @@ class ProjectService {
 
     await ProjectModel.publishProject(projectId);
 
-    // Filling user_weights table with primary values,
+    // Filling user_weights and votes tables with primary values,
     // which users can change later
     const members = await ProjectModel.getAllMembers(projectId);
     const memberIds = members.map((m) => m.id);
@@ -173,6 +174,8 @@ class ProjectService {
         );
       }
     }
+
+    await VoteService.createVotes(projectId, memberIds);
   }
 
   static async getUsersWeights(

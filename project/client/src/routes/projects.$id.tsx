@@ -10,6 +10,7 @@ import AssessmentProjectPage from "../components/ProjectComponents/Assessment/Pa
 import UpcomingProjectPage from "../components/ProjectComponents/Upcoming/Page";
 import PageManager from "../components/ProjectComponents/Preparation/PageManager";
 import PageOptions from "../components/ProjectComponents/Preparation/PageOptions";
+import VotingProjectPage from "../components/ProjectComponents/Voting/Page";
 
 export const Route = createFileRoute("/projects/$id")({
   component: RouteComponent,
@@ -45,6 +46,8 @@ function RouteComponent() {
       return <AssessmentProjectPage project={projectData} />;
     case "reviewed":
       return <AssessmentProjectPage project={projectData} disabled={true} />;
+    case "voting":
+      return <VotingProjectPage project={projectData} />;
     default:
       return <p>Loading...</p>;
   }
