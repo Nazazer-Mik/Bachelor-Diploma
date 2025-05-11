@@ -3,9 +3,10 @@ import "./styles.scss";
 import { ChangeEvent, useRef, useState } from "react";
 import Slider from "@mui/material/Slider";
 import Input from "@mui/material/Input";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
+import { createTheme, ThemeProvider, Theme } from "@mui/material/styles";
 import useSettingsStore from "../../../../store/settingsStore";
 import $api from "../../../../http/axios-client";
+import { MuiInputTheme, MuiSliderTheme } from "../../muiComponentsThemes";
 
 interface Props {
   id: number;
@@ -81,51 +82,28 @@ export default function AssessmentUserCard({
     await updateWeight();
   };
 
-  // Styles for MUI components
-  const theme = createTheme({
-    palette: {
-      mode: darkMode ? "dark" : "light",
-      primary: {
-        main: "#49c6e5",
-      },
-    },
-    components: {
-      MuiInput: {
-        styleOverrides: {
-          input: {
-            textAlign: "left",
-            border: "solid 2px #bfc0c0",
-            borderRadius: "10px",
-            paddingLeft: "10px",
-            fontFamily: "Inter, sans-serif",
-            fontWeight: 500,
-            transition: "all 0.15s ease",
-
-            ":focus": {
-              borderColor: "#565f64",
-            },
-          },
+  // MUI Styles
+  const correctThemePalette = (theme: Theme) =>
+    createTheme({
+      ...theme,
+      palette: {
+        ...theme.palette,
+        mode: darkMode ? "dark" : "light",
+        primary: {
+          main: "#49c6e5",
         },
       },
-      MuiSlider: {
-        styleOverrides: {
-          root: {
-            height: 7,
-          },
-        },
-      },
-    },
-  });
+    });
 
   return (
-    <ThemeProvider theme={theme}>
-      <div className="assessment-user-card">
-        <div className="card-header">
-          <div>{avatar}</div>
-          <p>{name}</p>
-        </div>
-        <div className="input-line">
-          <p>Voting Power</p>
+    <div className="assessment-user-card">
+      <div className="card-header">
+        <div>{avatar}</div>
+        <p>{name}</p>
+      </div>
+      <div className="input-line">
+        <p>Voting Power</p>
+        <ThemeProvider theme={() => correctThemePalette(MuiInputTheme)}>
           <Input
             value={value}
             onChange={handleInputChange}
@@ -139,9 +117,11 @@ export default function AssessmentUserCard({
             disableUnderline={true}
             disabled={disabled}
           />
-        </div>
+        </ThemeProvider>
+      </div>
 
-        <div className="slider-container">
+      <div className="slider-container">
+        <ThemeProvider theme={() => correctThemePalette(MuiSliderTheme)}>
           <Slider
             value={value}
             onChange={handleInputChange as any}
@@ -153,8 +133,8 @@ export default function AssessmentUserCard({
             onChangeCommitted={updateWeight}
             disabled={disabled}
           />
-        </div>
+        </ThemeProvider>
       </div>
-    </ThemeProvider>
+    </div>
   );
 }

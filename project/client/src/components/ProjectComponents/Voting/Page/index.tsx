@@ -5,16 +5,20 @@ import "./styles.scss";
 import VotePage from "../../../SVG/VotePage";
 import { FaCalendarCheck } from "react-icons/fa";
 import VotingBlock from "../VotingBlock";
-import { pieArcLabelClasses, PieChart } from "@mui/x-charts/PieChart";
 import { createTheme, ThemeProvider } from "@mui/material";
 import useSettingsStore from "../../../../store/settingsStore";
-import { legendClasses } from "@mui/x-charts";
+import VotesPieChart from "../VotesPieChart";
+import { motion } from "motion/react";
 
 interface Props {
   project: ProjectFullId;
+  disabled?: boolean;
 }
 
-export default function VotingProjectPage({ project }: Props) {
+export default function VotingProjectPage({
+  project,
+  disabled = false,
+}: Props) {
   const [votes, setVotes] = useState<ProjectVote[]>();
 
   const fetchVotes = async () => {
@@ -28,7 +32,6 @@ export default function VotingProjectPage({ project }: Props) {
       mode: darkMode ? "dark" : "light",
     },
   });
-  const valueFormatter = (item: { value: number }) => `${item.value}%`;
 
   useEffect(() => {
     fetchVotes();
@@ -67,61 +70,28 @@ export default function VotingProjectPage({ project }: Props) {
       <ThemeProvider theme={theme}>
         <div className="content-container">
           <div className="voting-container">
-            {votes?.map((v) => <VotingBlock data={v} key={v.id} />)}
+            <h3>Please vote for each option below on a scale from 0 to 100:</h3>
+            {votes?.map((v) => (
+              <VotingBlock data={v} key={v.id} disabled={disabled} />
+            ))}
           </div>
           <div className="chart-container">
-            <PieChart
-              series={[
-                {
-                  data:
-                    votes?.map((v) => ({
-                      id: v.id,
-                      value: v.score,
-                      label: v.title,
-                    })) || [],
-                  innerRadius: 25,
-                  outerRadius: 150,
-                  cornerRadius: 6,
-                  paddingAngle: 3,
-                  arcLabel: valueFormatter,
-                  arcLabelMinAngle: 30,
-                  valueFormatter,
-                  highlighted: { outerRadius: 165, innerRadius: 40 },
-                  highlightScope: { highlight: "item" },
-                },
-              ]}
-              sx={{
-                [`& .${pieArcLabelClasses.root}`]: {
-                  fill: "#fffbfa",
-                  fontWeight: "bold",
-                  fontFamily: "Cal Sans, sans-serif",
-                  fontSize: "1.1em",
-                  letterSpacing: "1px",
-                  textShadow: "0 0 5px rgba(0, 0, 0, 0.5)",
-                },
-                "& path": {
-                  stroke: "transparent",
-                  strokeWidth: 0,
-                  filter: "drop-shadow(0px 0px 5px rgba(0, 0, 0, 0.3))",
-                },
-                [`& .${legendClasses.root}`]: {
-                  fontFamily: "Inter, sans-serif",
-                  color: "#fffbfa",
-                  fontSize: "1.1em",
-                  fontWeight: 600,
-                  textShadow: "0 0 5px rgba(0, 0, 0, 0.25)",
-                },
-                [`& .${legendClasses.mark}`]: {
-                  width: 20,
-                  height: 20,
-                  borderRadius: "50%",
-                  marginRight: "10px",
-                },
-              }}
-            />
+            <VotesPieChart votes={votes} />
           </div>
         </div>
       </ThemeProvider>
+
+      <div className="submit-footer">
+        <motion.button
+          type="button"
+          whileHover={{ scale: disabled ? 1 : 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          //   onClick={submitWeights}
+          disabled={disabled}
+        >
+          Submit Votes
+        </motion.button>
+      </div>
     </div>
   );
 }

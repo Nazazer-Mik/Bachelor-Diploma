@@ -2,6 +2,7 @@
   background-color: var(--light-fresh);
   border-radius: 25px;
   padding: 15px 25px;
+  padding-top: 20px;
   box-shadow: 0 0 5px var(--medium-shade);
 
   h3 {
@@ -16,5 +17,10 @@
     font-family: "Poppins", sans-serif;
     font-size: 1.15rem;
     color: var(--text-light);
+  }
+
+  &.disabled {
+    filter: grayscale(100%);
+    background: var(--light-cool);
   }
 }

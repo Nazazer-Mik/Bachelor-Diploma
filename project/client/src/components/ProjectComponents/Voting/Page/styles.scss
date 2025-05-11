@@ -5,7 +5,8 @@
   background: linear-gradient(to right, var(--cta-subtle), var(--secondary));
 
   .project-description {
-    background-color: var(--text-shallow);
+    background-color: transparent;
+    // background-color: var(--text-shallow);
     width: inherit;
     padding-top: 35px;
 
@@ -34,12 +35,16 @@
 
     .details {
       width: 100%;
-      padding: 25px 10%;
+      padding: 25px 5vw;
+      //   padding-left: 5%;
+      box-shadow: 0 0 5px var(--light-shadow);
 
       & > div {
         background-color: var(--light-cool);
-        padding: 25px 35px;
-        padding-right: 10%;
+        padding: 25px 25px;
+        padding-right: 20%;
+
+        border-left: solid 50px var(--text-light);
       }
 
       p {
@@ -69,7 +74,9 @@
 
         svg {
           font-size: 1.3rem;
-          color: var(--text-misterious);
+          //   color: var(--text-misterious);
+          color: var(--secondary);
+          filter: brightness(90%);
         }
       }
     }
@@ -89,12 +96,50 @@
 
     padding: 5%;
     padding-right: 7%;
+
+    & > h3 {
+      color: var(--light-fresh);
+      font-family: "Poppins", sans-serif;
+      align-self: flex-start;
+      margin-left: 25px;
+      font-weight: 600;
+      font-size: 1.3em;
+      text-shadow: 0 0 10px var(--light-shadow);
+    }
   }
 
   .chart-container {
+    padding: 5% 0;
+
     & > * {
-      height: 90%;
       flex-direction: column-reverse;
+    }
+  }
+
+  .submit-footer {
+    background-color: var(--text-light-persist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+
+    padding: 35px;
+
+    button {
+      background-color: var(--secondary);
+      padding: 15px 7%;
+      border-radius: 3px;
+
+      color: var(--light-fresh);
+      font-family: "Quicksand";
+      font-weight: 700;
+      font-size: 1.25em;
+      cursor: pointer;
+
+      &:disabled {
+        filter: grayscale(100%);
+        cursor: not-allowed;
+      }
     }
   }
 }
