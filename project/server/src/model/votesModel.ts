@@ -15,4 +15,11 @@ export default class VotesModel {
       [memberId, optionId, DEFAULT_SCORE]
     );
   }
+
+  static async updateVote(userId: number, optionId: number, score: number) {
+    await pool.query(
+      `UPDATE votes SET score = $3 WHERE user_id_fk = $1 AND option_id_fk = $2;`,
+      [userId, optionId, score]
+    );
+  }
 }

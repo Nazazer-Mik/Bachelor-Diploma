@@ -9,6 +9,7 @@ import { createTheme, ThemeProvider } from "@mui/material";
 import useSettingsStore from "../../../../store/settingsStore";
 import VotesPieChart from "../VotesPieChart";
 import { motion } from "motion/react";
+import { ModalWindow } from "../../../ModalWindow";
 
 interface Props {
   project: ProjectFullId;
@@ -32,6 +33,8 @@ export default function VotingProjectPage({
       mode: darkMode ? "dark" : "light",
     },
   });
+
+  const [confirmWindowOpen, setConfirmWindowOpen] = useState(false);
 
   useEffect(() => {
     fetchVotes();
@@ -72,7 +75,13 @@ export default function VotingProjectPage({
           <div className="voting-container">
             <h3>Please vote for each option below on a scale from 0 to 100:</h3>
             {votes?.map((v) => (
-              <VotingBlock data={v} key={v.id} disabled={disabled} />
+              <VotingBlock
+                projectId={project.id}
+                data={v}
+                key={v.id}
+                onUpdate={fetchVotes}
+                disabled={disabled}
+              />
             ))}
           </div>
           <div className="chart-container">
@@ -86,12 +95,20 @@ export default function VotingProjectPage({
           type="button"
           whileHover={{ scale: disabled ? 1 : 1.05 }}
           whileTap={{ scale: 0.95 }}
-          //   onClick={submitWeights}
+          onClick={() => setConfirmWindowOpen(true)}
           disabled={disabled}
         >
           Submit Votes
         </motion.button>
       </div>
+
+      <ModalWindow
+        title="Are you sure you want to submit your vote?"
+        type="confirm"
+        open={confirmWindowOpen}
+        onClose={() => setConfirmWindowOpen(false)}
+        onSubmit={() => setConfirmWindowOpen(false)}
+      />
     </div>
   );
 }

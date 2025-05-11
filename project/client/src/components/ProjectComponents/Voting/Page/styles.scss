@@ -113,6 +113,8 @@
 
     & > * {
       flex-direction: column-reverse;
+      position: sticky;
+      top: 0;
     }
   }
 

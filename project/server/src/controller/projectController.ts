@@ -13,6 +13,7 @@ import PermissionsError from "../exceptions/permissions-error";
 import PageDTO from "../dtos/pageDTO";
 import ProjectService from "../services/project-service";
 import UserWeightsModel from "../model/userWeightsModel";
+import VotesModel from "../model/votesModel";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -51,6 +52,12 @@ export default class ProjectController {
     }
 
     return project;
+  }
+
+  static async #checkUserParticipant(projectId: number, userId: number) {
+    if (!ProjectModel.checkParticipant(projectId, userId)) {
+      throw PermissionsError.ContentPermissions();
+    }
   }
 
   static async getAllCurrentProjects(
@@ -394,10 +401,31 @@ export default class ProjectController {
   ) {
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserParticipant(projectId, userId);
 
       const votes = await ProjectModel.getAllVotes(projectId, userId);
 
       res.status(200).json(votes);
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async updateVote(req: AuthRequest, res: Response, next: NextFunction) {
+    type VoteUpdate = {
+      id: number;
+      score: number;
+    };
+
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserParticipant(projectId, userId);
+
+      const data = req.body.data as VoteUpdate;
+
+      await VotesModel.updateVote(userId, data.id, data.score);
+
+      res.send("OK");
     } catch (e) {
       next(e);
     }

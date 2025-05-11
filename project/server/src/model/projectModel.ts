@@ -264,4 +264,13 @@ export default class ProjectModel {
 
     return res.rows;
   }
+
+  static async checkParticipant(projectId: number, userId: number) {
+    const res = await pool.query(`SELECT 1
+    FROM project_participants
+    WHERE user_id_fk = 18 AND project_id_fk = 28
+    LIMIT 1;`);
+
+    return res.rows.length > 0;
+  }
 }

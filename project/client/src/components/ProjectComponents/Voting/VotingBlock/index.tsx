@@ -11,10 +11,13 @@ import { ChangeEvent, useState } from "react";
 import useSettingsStore from "../../../../store/settingsStore";
 import { MuiInputTheme, MuiSliderTheme } from "../../muiComponentsThemes";
 import { Theme } from "@mui/material/styles";
+import $api from "../../../../http/axios-client";
 
 interface Props {
+  projectId: string;
   data: ProjectVote;
   disabled: boolean;
+  onUpdate: () => void;
 }
 
 const [MIN, MAX] = [0, 100];
@@ -42,7 +45,12 @@ const marks = [
   },
 ];
 
-export default function VotingBlock({ data, disabled }: Props) {
+export default function VotingBlock({
+  projectId,
+  data,
+  onUpdate,
+  disabled,
+}: Props) {
   const [value, setValue] = useState(data.score);
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
 
@@ -60,6 +68,20 @@ export default function VotingBlock({ data, disabled }: Props) {
     },
   });
 
+  const updateVote = async () => {
+    try {
+      await $api.put(`/projects/${projectId}/votes`, {
+        data: {
+          id: data.id,
+          score: value,
+        },
+      });
+      onUpdate();
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   const handleBlur = async () => {
     if (value < MIN) {
       setValue(MIN);
@@ -67,7 +89,7 @@ export default function VotingBlock({ data, disabled }: Props) {
       setValue(MAX);
     }
 
-    // await updateWeight(); // UPDATE WEIGHT HERE THROUGH API
+    await updateVote();
   };
 
   const correctThemePalette = (theme: Theme) =>
@@ -97,7 +119,7 @@ export default function VotingBlock({ data, disabled }: Props) {
               min={MIN}
               max={MAX}
               valueLabelDisplay="auto"
-              //   onChangeCommitted={updateWeight}
+              onChangeCommitted={updateVote}
               disabled={disabled}
             />
           </ThemeProvider>
