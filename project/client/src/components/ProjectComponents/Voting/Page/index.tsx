@@ -21,6 +21,7 @@ export default function VotingProjectPage({
   disabled = false,
 }: Props) {
   const [votes, setVotes] = useState<ProjectVote[]>();
+  const [confirmWindowOpen, setConfirmWindowOpen] = useState(false);
 
   const fetchVotes = async () => {
     const votes = await $api.get(`/projects/${project.id}/votes`);
@@ -34,7 +35,9 @@ export default function VotingProjectPage({
     },
   });
 
-  const [confirmWindowOpen, setConfirmWindowOpen] = useState(false);
+  const submitVotes = async () => {
+    setConfirmWindowOpen(false);
+  };
 
   useEffect(() => {
     fetchVotes();
@@ -107,7 +110,7 @@ export default function VotingProjectPage({
         type="confirm"
         open={confirmWindowOpen}
         onClose={() => setConfirmWindowOpen(false)}
-        onSubmit={() => setConfirmWindowOpen(false)}
+        onSubmit={submitVotes}
       />
     </div>
   );

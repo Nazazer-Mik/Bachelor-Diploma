@@ -83,17 +83,18 @@ export default function AssessmentUserCard({
   };
 
   // MUI Styles
-  const correctThemePalette = (theme: Theme) =>
-    createTheme({
-      ...theme,
-      palette: {
-        ...theme.palette,
-        mode: darkMode ? "dark" : "light",
-        primary: {
-          main: "#49c6e5",
-        },
+  const theme = createTheme({
+    palette: {
+      mode: darkMode ? "dark" : "light",
+      primary: {
+        main: "#49c6e5",
       },
-    });
+    },
+    components: {
+      ...MuiSliderTheme.components,
+      ...MuiInputTheme.components,
+    },
+  });
 
   return (
     <div className="assessment-user-card">
@@ -101,9 +102,9 @@ export default function AssessmentUserCard({
         <div>{avatar}</div>
         <p>{name}</p>
       </div>
-      <div className="input-line">
-        <p>Voting Power</p>
-        <ThemeProvider theme={() => correctThemePalette(MuiInputTheme)}>
+      <ThemeProvider theme={theme}>
+        <div className="input-line">
+          <p>Voting Power</p>
           <Input
             value={value}
             onChange={handleInputChange}
@@ -117,11 +118,9 @@ export default function AssessmentUserCard({
             disableUnderline={true}
             disabled={disabled}
           />
-        </ThemeProvider>
-      </div>
+        </div>
 
-      <div className="slider-container">
-        <ThemeProvider theme={() => correctThemePalette(MuiSliderTheme)}>
+        <div className="slider-container">
           <Slider
             value={value}
             onChange={handleInputChange as any}
@@ -133,8 +132,8 @@ export default function AssessmentUserCard({
             onChangeCommitted={updateWeight}
             disabled={disabled}
           />
-        </ThemeProvider>
-      </div>
+        </div>
+      </ThemeProvider>
     </div>
   );
 }

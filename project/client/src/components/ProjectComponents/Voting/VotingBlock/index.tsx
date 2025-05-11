@@ -1,5 +1,6 @@
 import {
   createTheme,
+  Divider,
   Input,
   Slider,
   Stack,
@@ -66,6 +67,10 @@ export default function VotingBlock({
         main: "#49c6e5",
       },
     },
+    components: {
+      ...MuiSliderTheme.components,
+      ...MuiInputTheme.components,
+    },
   });
 
   const updateVote = async () => {
@@ -92,25 +97,18 @@ export default function VotingBlock({
     await updateVote();
   };
 
-  const correctThemePalette = (theme: Theme) =>
-    createTheme({
-      ...theme,
-      palette: {
-        ...theme.palette,
-        mode: darkMode ? "dark" : "light",
-        primary: {
-          main: "#49c6e5",
-        },
-      },
-    });
-
   return (
     <div className={`voting-card ${disabled && "disabled"}`}>
       <h3>{data.title}</h3>
       <p>{data.description}</p>
       <div className="handles-container">
-        <Stack direction="row" spacing={5} sx={{ padding: "25px" }}>
-          <ThemeProvider theme={() => correctThemePalette(MuiSliderTheme)}>
+        <Stack
+          direction="row"
+          spacing={5}
+          sx={{ padding: "25px" }}
+          divider={<Divider orientation="vertical" flexItem />}
+        >
+          <ThemeProvider theme={theme}>
             <Slider
               value={value}
               onChange={handleInputChange as any}
@@ -122,8 +120,6 @@ export default function VotingBlock({
               onChangeCommitted={updateVote}
               disabled={disabled}
             />
-          </ThemeProvider>
-          <ThemeProvider theme={() => correctThemePalette(MuiInputTheme)}>
             <Input
               value={value}
               onChange={handleInputChange}
