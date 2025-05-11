@@ -7,7 +7,7 @@
   .project-description {
     background-color: var(--text-shallow);
     width: inherit;
-    padding-top: 25px;
+    padding-top: 35px;
 
     .title {
       display: flex;
@@ -72,6 +72,29 @@
           color: var(--text-misterious);
         }
       }
+    }
+  }
+
+  .content-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .voting-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+
+    padding: 5%;
+    padding-right: 7%;
+  }
+
+  .chart-container {
+    & > * {
+      height: 90%;
+      flex-direction: column-reverse;
     }
   }
 }
