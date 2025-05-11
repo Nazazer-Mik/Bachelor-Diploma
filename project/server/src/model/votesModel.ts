@@ -22,4 +22,15 @@ export default class VotesModel {
       [userId, optionId, score]
     );
   }
+
+  static async checkVoted(userId: number, optionId: number): Promise<boolean> {
+    const res = await pool.query(
+      `SELECT votes_submitted AS voted
+      FROM project_participants
+      WHERE user_id_fk = $1 AND project_id_fk = $2;`,
+      [userId, optionId]
+    );
+
+    return res.rows[0].voted;
+  }
 }

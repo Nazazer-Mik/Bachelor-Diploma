@@ -48,6 +48,8 @@ function RouteComponent() {
       return <AssessmentProjectPage project={projectData} disabled={true} />;
     case "voting":
       return <VotingProjectPage project={projectData} />;
+    case "voted":
+      return <VotingProjectPage project={projectData} disabled={true} />;
     default:
       return <p>Loading...</p>;
   }

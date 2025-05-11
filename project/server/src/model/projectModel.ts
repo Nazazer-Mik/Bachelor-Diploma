@@ -273,4 +273,12 @@ export default class ProjectModel {
 
     return res.rows.length > 0;
   }
+
+  static async submitVote(projectId: number, userId: number) {
+    await pool.query(
+      `UPDATE project_participants SET votes_submitted = TRUE \
+      WHERE project_id_fk = $1 AND user_id_fk = $2;`,
+      [projectId, userId]
+    );
+  }
 }

@@ -430,4 +430,17 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async submitVote(req: AuthRequest, res: Response, next: NextFunction) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserParticipant(projectId, userId);
+
+      await ProjectModel.submitVote(projectId, userId);
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }

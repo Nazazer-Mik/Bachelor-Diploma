@@ -51,6 +51,12 @@ export default function VotesPieChart({
           fontWeight: 600,
           textShadow: "0 0 5px rgba(0, 0, 0, 0.25)",
           letterSpacing: "2px",
+          maxWidth: "90%",
+
+          "& li": {
+            marginBottom: "10px",
+            lineHeight: 1.5,
+          },
         },
         [`& .${legendClasses.mark}`]: {
           width: 20,

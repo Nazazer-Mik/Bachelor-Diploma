@@ -12,6 +12,7 @@ import ProjectModel, {
 } from "../model/projectModel";
 import UserModel from "../model/userModel";
 import UserWeightsModel from "../model/userWeightsModel";
+import VotesModel from "../model/votesModel";
 import DateUtils from "../utils/date";
 import VoteService from "./vote-service";
 
@@ -35,6 +36,9 @@ class ProjectService {
 
           return submitted ? "reviewed" : currentStatus;
         }
+      case "voting":
+        const voted = await VotesModel.checkVoted(userId, projectId);
+        return voted ? "voted" : "voting";
       default:
         return currentStatus;
     }

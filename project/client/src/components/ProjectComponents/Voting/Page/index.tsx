@@ -10,6 +10,8 @@ import useSettingsStore from "../../../../store/settingsStore";
 import VotesPieChart from "../VotesPieChart";
 import { motion } from "motion/react";
 import { ModalWindow } from "../../../ModalWindow";
+import { usePopup } from "../../../../CustomHooks/ModalPopup";
+import { useNavigate } from "@tanstack/react-router";
 
 interface Props {
   project: ProjectFullId;
@@ -22,6 +24,8 @@ export default function VotingProjectPage({
 }: Props) {
   const [votes, setVotes] = useState<ProjectVote[]>();
   const [confirmWindowOpen, setConfirmWindowOpen] = useState(false);
+  const { showPopup } = usePopup();
+  const navigate = useNavigate({ from: "/projects/$id" });
 
   const fetchVotes = async () => {
     const votes = await $api.get(`/projects/${project.id}/votes`);
@@ -36,7 +40,16 @@ export default function VotingProjectPage({
   });
 
   const submitVotes = async () => {
-    setConfirmWindowOpen(false);
+    try {
+      await $api.post(`/projects/${project.id}/votes`);
+
+      setConfirmWindowOpen(false);
+      navigate({ to: "/projects" });
+      showPopup("Votes submitted successfully!", "success", "dark");
+    } catch (e) {
+      console.log(e);
+      showPopup("Unexpected server error!", "error", "dark");
+    }
   };
 
   useEffect(() => {
@@ -103,6 +116,11 @@ export default function VotingProjectPage({
         >
           Submit Votes
         </motion.button>
+        {disabled && (
+          <div className="submitted-sign">
+            You have already submitted this form.
+          </div>
+        )}
       </div>
 
       <ModalWindow

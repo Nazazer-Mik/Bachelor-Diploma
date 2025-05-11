@@ -24,5 +24,6 @@ router.delete("/:id/options", ProjectController.deleteOption);
 
 router.get("/:id/votes", ProjectController.getAllVotes);
 router.put("/:id/votes", ProjectController.updateVote);
+router.post("/:id/votes", ProjectController.submitVote);
 
 export default router;
