@@ -71,11 +71,13 @@ export default function VotingProjectPage({
 
         <div className="details">
           <div>
-            <StyledTooltip title="Cancel project">
-              <button onClick={onCancel} className="cancel-button">
-                <TbCancel />
-              </button>
-            </StyledTooltip>
+            {project.owner && (
+              <StyledTooltip title="Cancel project">
+                <button onClick={onCancel} className="cancel-button">
+                  <TbCancel />
+                </button>
+              </StyledTooltip>
+            )}
             <p>
               <b>Name: </b>
               {project.name}

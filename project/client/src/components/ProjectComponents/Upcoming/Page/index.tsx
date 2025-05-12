@@ -17,6 +17,8 @@ export default function UpcomingProjectPage({ project }: Props) {
 
   const { onCancel, cancelWindow } = useCancelProject(project.id);
 
+  console.log(project.owner);
+
   return (
     <div className="project-upcoming-container">
       <div className="description-container">
@@ -25,11 +27,13 @@ export default function UpcomingProjectPage({ project }: Props) {
             <FaChevronLeft />
           </Link>
           <h3>Project Description</h3>
-          <StyledTooltip title="Cancel project">
-            <button onClick={onCancel}>
-              <TbCancel />
-            </button>
-          </StyledTooltip>
+          {project.owner && (
+            <StyledTooltip title="Cancel project">
+              <button onClick={onCancel}>
+                <TbCancel />
+              </button>
+            </StyledTooltip>
+          )}
         </div>
         <div className="middle">
           <p>

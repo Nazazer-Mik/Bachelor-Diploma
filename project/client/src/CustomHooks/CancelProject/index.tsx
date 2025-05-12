@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ModalWindow } from "../../components/ModalWindow";
 import $api from "../../http/axios-client";
 import { usePopup } from "../ModalPopup";

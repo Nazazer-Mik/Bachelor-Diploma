@@ -112,6 +112,7 @@ export default class ProjectController {
         startDate: project.start_date,
         endDate: project.deadline_date,
         status,
+        owner: Number(project.owner_fk) == userId,
       });
     } catch (e) {
       next(e);

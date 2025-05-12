@@ -130,11 +130,13 @@ export default function AssessmentProjectPage({
         </div>
       </div>
       <div className="project-details">
-        <StyledTooltip title="Cancel project">
-          <button onClick={onCancel} className="cancel-button">
-            <TbCancel />
-          </button>
-        </StyledTooltip>
+        {project.owner && (
+          <StyledTooltip title="Cancel project">
+            <button onClick={onCancel} className="cancel-button">
+              <TbCancel />
+            </button>
+          </StyledTooltip>
+        )}
 
         <h3>Project details</h3>
         <p>

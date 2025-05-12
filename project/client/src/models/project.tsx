@@ -21,6 +21,7 @@ export interface ProjectFull {
   startDate: DateExtended;
   endDate: DateExtended;
   status?: ProjectStatus;
+  owner?: boolean;
 }
 
 export type ProjectFullId = ProjectFull & { id: string };
