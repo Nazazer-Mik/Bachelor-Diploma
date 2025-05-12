@@ -31,6 +31,8 @@ function RouteComponent() {
     </div>
   );
 
+  console.log(projects);
+
   useEffect(() => {
     fetchProjects(true);
   }, [settings.pageNumber, settings.pageSize, searchDebounced, settings.sort]);
@@ -74,9 +76,7 @@ function RouteComponent() {
                   <span className="decision">
                     <hr />
                     <strong>Final decision: </strong>
-                    {
-                      "Final decision - option to be fetched or None if cancelled."
-                    }
+                    {p.status === "cancelled" ? "None" : "Final decision ???"}
                   </span>
                 </ProjectTile>
               ))

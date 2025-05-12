@@ -3,6 +3,9 @@ import { ProjectFullId } from "../../../../models/project";
 import "./styles.scss";
 import { Link } from "@tanstack/react-router";
 import { FcClock } from "react-icons/fc";
+import { TbCancel } from "react-icons/tb";
+import StyledTooltip from "../../../StyledTooltip";
+import useCancelProject from "../../../../CustomHooks/CancelProject";
 
 interface Props {
   project: ProjectFullId;
@@ -13,6 +16,8 @@ export default function UpcomingProjectPage({ project }: Props) {
     (project.startDate.getTime() - Date.now()) / 1000 / 60 / 60 / 24
   );
 
+  const { onCancel, cancelWindow } = useCancelProject(project.id, "/projects");
+
   return (
     <div className="project-upcoming-container">
       <div className="description-container">
@@ -21,6 +26,11 @@ export default function UpcomingProjectPage({ project }: Props) {
             <FaChevronLeft />
           </Link>
           <h3>Project Description</h3>
+          <StyledTooltip title="Cancel project">
+            <button onClick={onCancel}>
+              <TbCancel />
+            </button>
+          </StyledTooltip>
         </div>
         <div className="middle">
           <p>
@@ -53,6 +63,7 @@ export default function UpcomingProjectPage({ project }: Props) {
           <p>This project starts in {daysLeft} days.</p> <FcClock />
         </div>
       </div>
+      {cancelWindow}
     </div>
   );
 }

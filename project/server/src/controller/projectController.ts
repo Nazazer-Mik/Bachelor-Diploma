@@ -450,4 +450,21 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async cancelProject(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+      await ProjectController.#checkUserOwner(projectId, userId);
+
+      await ProjectModel.updateProjectStatus(projectId, "cancelled");
+
+      res.send("OK");
+    } catch (e) {
+      next(e);
+    }
+  }
 }

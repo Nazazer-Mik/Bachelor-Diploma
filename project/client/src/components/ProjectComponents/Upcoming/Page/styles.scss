@@ -55,6 +55,17 @@
       font-family: "Montserrat", sans-serif;
       font-weight: 600;
     }
+
+    button {
+      position: absolute;
+      right: 25px;
+      font-size: 1.3em;
+      cursor: pointer;
+
+      svg {
+        color: var(--error);
+      }
+    }
   }
 
   .middle {
