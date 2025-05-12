@@ -69,7 +69,7 @@ export default function UpcomingProjectPage({ project }: Props) {
               able to see voting results in {countDaysLeft(project.endDate)}{" "}
               days in{" "}
               <Link to="/archive">
-                <b>Archive</b>
+                <u>Archive</u>
               </Link>{" "}
               section.
             </p>

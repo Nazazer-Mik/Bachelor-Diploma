@@ -122,6 +122,16 @@
       font-size: 1.2em;
       font-weight: 500;
       color: var(--light-fresh-persist);
+
+      u {
+        text-decoration: underline 2px var(--cta-bleak);
+        text-underline-offset: 2px;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: var(--cta-bleak);
+        }
+      }
     }
 
     svg {
