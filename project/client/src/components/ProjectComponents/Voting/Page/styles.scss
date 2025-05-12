@@ -45,6 +45,19 @@
         padding-right: 20%;
 
         border-left: solid 50px var(--text-light-persist);
+        position: relative;
+
+        .cancel-button {
+          position: absolute;
+          right: 15px;
+          top: 15px;
+          font-size: 1.75em;
+          cursor: pointer;
+
+          svg {
+            color: var(--error);
+          }
+        }
       }
 
       p {
@@ -91,7 +104,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     gap: 25px;
 
     padding: 5%;

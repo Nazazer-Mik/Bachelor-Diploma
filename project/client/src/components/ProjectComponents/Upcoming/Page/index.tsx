@@ -15,7 +15,7 @@ export default function UpcomingProjectPage({ project }: Props) {
   const countDaysLeft = (date: Date) =>
     Math.ceil((date.getTime() - Date.now()) / 1000 / 60 / 60 / 24);
 
-  const { onCancel, cancelWindow } = useCancelProject(project.id, "/projects");
+  const { onCancel, cancelWindow } = useCancelProject(project.id);
 
   return (
     <div className="project-upcoming-container">

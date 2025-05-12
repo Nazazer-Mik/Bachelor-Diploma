@@ -102,13 +102,13 @@ export default function VotingBlock({
       <h3>{data.title}</h3>
       <p>{data.description}</p>
       <div className="handles-container">
-        <Stack
-          direction="row"
-          spacing={5}
-          sx={{ padding: "25px" }}
-          divider={<Divider orientation="vertical" flexItem />}
-        >
-          <ThemeProvider theme={theme}>
+        <ThemeProvider theme={theme}>
+          <Stack
+            direction="row"
+            spacing={5}
+            sx={{ padding: "25px" }}
+            divider={<Divider orientation="vertical" flexItem />}
+          >
             <Slider
               value={value}
               onChange={handleInputChange as any}
@@ -133,8 +133,8 @@ export default function VotingBlock({
               disableUnderline={true}
               disabled={disabled}
             />
-          </ThemeProvider>
-        </Stack>
+          </Stack>
+        </ThemeProvider>
       </div>
     </div>
   );

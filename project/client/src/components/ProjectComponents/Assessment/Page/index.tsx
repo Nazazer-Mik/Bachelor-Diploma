@@ -13,6 +13,9 @@ import { UserWeight } from "../../../../models/user";
 import { useDebounce } from "@uidotdev/usehooks";
 import { usePopup } from "../../../../CustomHooks/ModalPopup";
 import { useNavigate } from "@tanstack/react-router";
+import useCancelProject from "../../../../CustomHooks/CancelProject";
+import StyledTooltip from "../../../StyledTooltip";
+import { TbCancel } from "react-icons/tb";
 
 interface Props {
   project: ProjectFullId;
@@ -83,6 +86,8 @@ export default function AssessmentProjectPage({
     }
   };
 
+  const { onCancel, cancelWindow } = useCancelProject(project.id);
+
   useEffect(() => {
     fetchMembersWeights();
   }, [debouncedSearch]);
@@ -125,6 +130,12 @@ export default function AssessmentProjectPage({
         </div>
       </div>
       <div className="project-details">
+        <StyledTooltip title="Cancel project">
+          <button onClick={onCancel} className="cancel-button">
+            <TbCancel />
+          </button>
+        </StyledTooltip>
+
         <h3>Project details</h3>
         <p>
           <b>Name: </b>
@@ -168,6 +179,7 @@ export default function AssessmentProjectPage({
           )}
         </div>
       </div>
+      {cancelWindow}
     </div>
   );
 }

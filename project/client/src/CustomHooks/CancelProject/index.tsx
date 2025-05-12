@@ -4,7 +4,7 @@ import $api from "../../http/axios-client";
 import { usePopup } from "../ModalPopup";
 import { useNavigate } from "@tanstack/react-router";
 
-const useCancelProject = (projectId: string | number, redirectTo: string) => {
+const useCancelProject = (projectId: string | number) => {
   const [open, setOpen] = useState(false);
   const onCancel = () => setOpen(true);
   const { showPopup } = usePopup();
@@ -17,7 +17,7 @@ const useCancelProject = (projectId: string | number, redirectTo: string) => {
 
       setOpen(false);
       showPopup("Project has been cancelled!", "success", "dark");
-      navigate({ to: redirectTo });
+      navigate({ to: "/projects" });
     } catch (e) {
       console.log(e);
     }

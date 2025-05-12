@@ -12,6 +12,9 @@ import { motion } from "motion/react";
 import { ModalWindow } from "../../../ModalWindow";
 import { usePopup } from "../../../../CustomHooks/ModalPopup";
 import { useNavigate } from "@tanstack/react-router";
+import useCancelProject from "../../../../CustomHooks/CancelProject";
+import StyledTooltip from "../../../StyledTooltip";
+import { TbCancel } from "react-icons/tb";
 
 interface Props {
   project: ProjectFullId;
@@ -52,6 +55,8 @@ export default function VotingProjectPage({
     }
   };
 
+  const { onCancel, cancelWindow } = useCancelProject(project.id);
+
   useEffect(() => {
     fetchVotes();
   }, []);
@@ -66,6 +71,11 @@ export default function VotingProjectPage({
 
         <div className="details">
           <div>
+            <StyledTooltip title="Cancel project">
+              <button onClick={onCancel} className="cancel-button">
+                <TbCancel />
+              </button>
+            </StyledTooltip>
             <p>
               <b>Name: </b>
               {project.name}
@@ -130,6 +140,7 @@ export default function VotingProjectPage({
         onClose={() => setConfirmWindowOpen(false)}
         onSubmit={submitVotes}
       />
+      {cancelWindow}
     </div>
   );
 }
