@@ -63,6 +63,7 @@ export default class UserWeightsModel {
       WHERE project_id_fk = $1 AND user_id_fk = $2;`,
       [projectId, userId]
     );
+
     return res.rows[0].submitted;
   }
 

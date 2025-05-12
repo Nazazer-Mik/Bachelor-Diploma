@@ -12,7 +12,8 @@ export type ProjectStatus =
   | "voting"
   | "voted"
   | "ended"
-  | "cancelled";
+  | "cancelled"
+  | "ongoing";
 
 export interface ProjectFull {
   name: string;

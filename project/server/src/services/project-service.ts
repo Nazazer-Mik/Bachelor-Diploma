@@ -22,8 +22,11 @@ class ProjectService {
     userId: number,
     projectId: number,
     currentStatus: ProjectStatusDB,
-    startDate: Date
+    startDate: Date,
+    ownerNotParticipant: boolean = false
   ) {
+    if (ownerNotParticipant) return "ongoing";
+
     switch (currentStatus) {
       case "assessment":
         if (Date.now() <= startDate.getTime()) {
@@ -54,7 +57,8 @@ class ProjectService {
           userId,
           Number(p.id),
           p.status,
-          p.start_date
+          p.start_date,
+          p.owner_not_participant
         ),
       }))
     );

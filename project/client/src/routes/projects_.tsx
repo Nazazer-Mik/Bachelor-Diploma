@@ -45,6 +45,7 @@ function ProjectsComponent() {
   >;
 
   const statuses: Record<ProjectStatusPartial, string> = {
+    ongoing: "Your projects, not participating",
     upcoming: "Starting soon",
     assessment: "Mutual evaluation",
     reviewed: "Evaluation done, waiting for others",
@@ -60,7 +61,10 @@ function ProjectsComponent() {
     return (
       (checkCondition("reviewed") ||
         checkCondition("voted") ||
-        (status !== "reviewed" && status !== "voted")) && (
+        checkCondition("ongoing") ||
+        (status !== "reviewed" &&
+          status !== "voted" &&
+          status !== "ongoing")) && (
         <Folder name={title} key={title}>
           {Project.getProjectsByStatus(projects, status, selfEmail) ?? notFound}
         </Folder>

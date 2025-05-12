@@ -28,6 +28,7 @@ export interface ProjectDB {
   status: ProjectStatusDB;
   anonymous?: boolean;
   owner_fk?: string;
+  owner_not_participant?: boolean;
 }
 
 export interface SimpleEntity {
@@ -53,7 +54,15 @@ export default class ProjectModel {
     userId: number
   ): Promise<ProjectDB[]> {
     const result = await pool.query(
-      `SELECT id, name, description, start_date, deadline_date, status 
+      `SELECT id, name, description, start_date, deadline_date, status,
+          (
+        pr.owner_fk = $2 AND NOT EXISTS (
+          SELECT 1
+          FROM project_participants pp
+          WHERE pp.user_id_fk = $2 
+            AND pp.project_id_fk = pr.id
+        )
+      ) AS owner_not_participant
       FROM projects pr
       WHERE name ILIKE '%' || $1 || '%' AND status NOT IN ('ended', 'cancelled') 
       AND (owner_fk = $2 OR EXISTS (
@@ -68,10 +77,26 @@ export default class ProjectModel {
   }
 
   static async getOne(id: number): Promise<ProjectDB> {
-    const result = await pool.query("SELECT * FROM projects WHERE id=$1;", [
+    const result = await pool.query(`SELECT * FROM projects WHERE id=$1;`, [
       id,
     ]);
     return result.rows[0];
+  }
+
+  static async checkOwnerNotParticipant(projectId: number, userId: number) {
+    const res = await pool.query(
+      `SELECT (
+        pr.owner_fk = $2 AND NOT EXISTS (
+          SELECT 1
+          FROM project_participants pp
+          WHERE pp.user_id_fk = $2 
+            AND pp.project_id_fk = pr.id
+        )
+      ) AS owner_not_participant FROM projects pr WHERE id=$1;`,
+      [projectId, userId]
+    );
+
+    return res.rows[0].owner_not_participant;
   }
 
   static async getArchived(

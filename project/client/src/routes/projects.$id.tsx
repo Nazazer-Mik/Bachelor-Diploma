@@ -40,6 +40,8 @@ function RouteComponent() {
   switch (projectData?.status) {
     case "preparation":
       return <PreparationProjectPage project={projectData} />;
+    case "ongoing":
+      return <UpcomingProjectPage project={projectData} />;
     case "upcoming":
       return <UpcomingProjectPage project={projectData} />;
     case "assessment":

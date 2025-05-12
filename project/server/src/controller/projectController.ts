@@ -87,9 +87,13 @@ export default class ProjectController {
   ) {
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
-      await ProjectController.#checkUserOwner(projectId, userId);
 
       const project = await ProjectController.#checkUserOwner(
+        projectId,
+        userId
+      );
+
+      const owner_not_participant = await ProjectModel.checkOwnerNotParticipant(
         projectId,
         userId
       );
@@ -98,7 +102,8 @@ export default class ProjectController {
         userId,
         projectId,
         project.status,
-        project.start_date
+        project.start_date,
+        owner_not_participant
       );
 
       res.status(200).json({
