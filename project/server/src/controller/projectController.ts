@@ -437,6 +437,13 @@ export default class ProjectController {
       await ProjectController.#checkUserParticipant(projectId, userId);
 
       await ProjectModel.submitVote(projectId, userId);
+      const everyone_submitted = await ProjectModel.checkEveryoneVoted(
+        projectId
+      );
+
+      if (everyone_submitted) {
+        await ProjectModel.updateProjectStatus(projectId, "ended");
+      }
 
       res.send("OK");
     } catch (e) {

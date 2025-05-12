@@ -63,6 +63,7 @@ export default function VotesPieChart({
           height: 20,
           borderRadius: "50%",
           marginRight: "10px",
+          filter: "drop-shadow(0 0 5px rgba(0, 0, 0, 0.1))",
         },
       }}
     />

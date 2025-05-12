@@ -281,4 +281,13 @@ export default class ProjectModel {
       [projectId, userId]
     );
   }
+
+  static async checkEveryoneVoted(projectId: number): Promise<boolean> {
+    const res = await pool.query(
+      `SELECT BOOL_AND(votes_submitted) AS everyone_submitted FROM project_participants WHERE project_id_fk = $1;`,
+      [projectId]
+    );
+
+    return res.rows[0].everyone_submitted;
+  }
 }

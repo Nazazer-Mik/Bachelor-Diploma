@@ -163,7 +163,7 @@ export default function PreparationProjectPage({ project }: Props) {
       }
 
       await $api.post(`/projects/${project.id}/publish`);
-      showPopup("Project published successfully!", "success");
+      showPopup("Project published successfully!", "success", "dark");
       navigate({ to: "/projects" });
     } catch (e) {
       console.log(e);
