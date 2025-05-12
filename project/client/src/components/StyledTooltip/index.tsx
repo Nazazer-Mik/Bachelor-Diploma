@@ -22,6 +22,7 @@ export default function StyledTooltip({ title, children }: Props) {
             color: "#fffbfa",
             fontSize: "0.875rem",
             padding: "8px 12px",
+            boxShadow: "0 0 5px rgba(0, 0, 0, 0.3)",
           },
           arrow: {
             color: "#253339",

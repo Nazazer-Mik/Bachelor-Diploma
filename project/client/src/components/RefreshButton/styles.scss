@@ -1,0 +1,17 @@
+.refresh-button {
+  margin-left: auto;
+  color: var(--secondary);
+  font-size: 1.6em;
+  border-bottom: solid 3px var(--secondary-subtle);
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  svg {
+    stroke-width: 2.5px;
+  }
+
+  &:hover {
+    border-bottom: solid 3px var(--secondary);
+  }
+}

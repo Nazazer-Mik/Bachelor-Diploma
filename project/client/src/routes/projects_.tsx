@@ -14,6 +14,7 @@ import AddProjectWindow, {
 } from "../components/ProjectComponents/AddProjectWindow";
 import useAuthStore from "../store/authStore";
 import { useDebounce } from "@uidotdev/usehooks";
+import RefreshButton from "../components/RefreshButton";
 
 export const Route = createFileRoute("/")({
   component: ProjectsComponent,
@@ -92,6 +93,7 @@ function ProjectsComponent() {
             innerText="New Project"
             onClick={() => setOpen(true)}
           />
+          <RefreshButton onRefresh={() => fetchProjects()} />
         </div>
 
         {projects.filter((p) => p.status === "preparation").length > 0 && (
