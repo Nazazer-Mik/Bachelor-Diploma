@@ -12,9 +12,8 @@ interface Props {
 }
 
 export default function UpcomingProjectPage({ project }: Props) {
-  const daysLeft = Math.ceil(
-    (project.startDate.getTime() - Date.now()) / 1000 / 60 / 60 / 24
-  );
+  const countDaysLeft = (date: Date) =>
+    Math.ceil((date.getTime() - Date.now()) / 1000 / 60 / 60 / 24);
 
   const { onCancel, cancelWindow } = useCancelProject(project.id, "/projects");
 
@@ -60,7 +59,24 @@ export default function UpcomingProjectPage({ project }: Props) {
           </div>
         </div>
         <div className="bottom">
-          <p>This project starts in {daysLeft} days.</p> <FcClock />
+          {project.status === "ongoing" ? (
+            <p>
+              You are owning this project, but not participating. You will be
+              able to see voting results in {countDaysLeft(project.endDate)}{" "}
+              days in{" "}
+              <Link to="/archive">
+                <b>Archive</b>
+              </Link>{" "}
+              section.
+            </p>
+          ) : (
+            <>
+              <p>
+                This project starts in {countDaysLeft(project.startDate)} days.
+              </p>
+              <FcClock />
+            </>
+          )}
         </div>
       </div>
       {cancelWindow}
