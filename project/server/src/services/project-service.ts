@@ -1,3 +1,4 @@
+import { CronJobs } from "..";
 import PageDTO from "../dtos/pageDTO";
 import { SafeUser } from "../dtos/userDTO";
 import DBError from "../exceptions/db-error";
@@ -14,6 +15,7 @@ import UserModel from "../model/userModel";
 import UserWeightsModel from "../model/userWeightsModel";
 import VotesModel from "../model/votesModel";
 import DateUtils from "../utils/date";
+import ScheduleService from "./schedule-service";
 import VoteService from "./vote-service";
 
 class ProjectService {
@@ -25,7 +27,7 @@ class ProjectService {
     startDate: Date,
     ownerNotParticipant: boolean = false
   ) {
-    if (ownerNotParticipant) return "ongoing";
+    if (ownerNotParticipant && currentStatus != "preparation") return "ongoing";
 
     switch (currentStatus) {
       case "assessment":
@@ -184,6 +186,20 @@ class ProjectService {
     }
 
     await VoteService.createVotes(projectId, memberIds);
+
+    // Scheduling cron jobs to update statuses when reaching deadline
+    const project = await ProjectModel.getOne(projectId);
+
+    const assessmentJob = await ScheduleService.scheduleCronJobs(
+      [project],
+      "voting"
+    );
+    const votingJob = await ScheduleService.scheduleCronJobs(
+      [project],
+      "ended"
+    );
+
+    (await CronJobs).jobs.push(...assessmentJob, ...votingJob);
   }
 
   static async getUsersWeights(

@@ -55,7 +55,9 @@ class ScheduleService {
         // Example: project was cancelled.
         if (p.status === projectFresh.status) {
           await ScheduleService.changeStatus(Number(p.id), newStatus);
-          console.log(`Status of project ${p.id} changed by cron!`);
+          console.log(
+            `Status of project ${p.id} changed by cron to be ${newStatus}!`
+          );
         }
       };
 

@@ -321,4 +321,39 @@ export default class ProjectModel {
       await pool.query(`SELECT * FROM projects WHERE status = $1;`, [status])
     ).rows;
   }
+
+  static async removeProject(projectId: number) {
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+
+      await client.query("DELETE FROM users_weights WHERE project_id_fk = $1", [
+        56,
+      ]);
+      await client.query(
+        "DELETE FROM project_participants WHERE project_id_fk = $1",
+        [56]
+      );
+      await client.query(
+        `
+    DELETE FROM votes
+    WHERE option_id_fk IN (
+      SELECT id FROM project_options WHERE project_id_fk = $1
+    )`,
+        [56]
+      );
+      await client.query(
+        "DELETE FROM project_options WHERE project_id_fk = $1",
+        [56]
+      );
+      await client.query("DELETE FROM projects WHERE id = $1", [56]);
+
+      await client.query("COMMIT");
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
 }
