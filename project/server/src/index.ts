@@ -12,6 +12,9 @@ import groupRoutes from "./routes/groupRoutes";
 
 import AuthMiddleware from "./middlewares/auth-middleware";
 import SupportController from "./controller/supportController";
+import ScheduleService from "./services/schedule-service";
+
+export const CronJobs = ScheduleService.build();
 
 const app: Express = express();
 const port = process.env.PORT || 3000;

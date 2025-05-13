@@ -315,4 +315,10 @@ export default class ProjectModel {
 
     return res.rows[0].everyone_submitted;
   }
+
+  static async getByStatus(status: ProjectStatusDB): Promise<ProjectDB[]> {
+    return (
+      await pool.query(`SELECT * FROM projects WHERE status = $1;`, [status])
+    ).rows;
+  }
 }
