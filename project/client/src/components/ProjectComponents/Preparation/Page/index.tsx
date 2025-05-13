@@ -37,7 +37,7 @@ interface Props {
 export default function PreparationProjectPage({ project }: Props) {
   const [pageNumber, setPageNumber] = useState(0);
 
-  const navigate = useNavigate({ from: "/projects/incomplete/$id" });
+  const navigate = useNavigate({ from: "/projects/$id" });
   const [members, setMembers] = useState<ProjectMember[]>();
 
   const membersComponent = useRef<HTMLDivElement>(null);

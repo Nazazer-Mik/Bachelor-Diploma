@@ -18,15 +18,15 @@ import { Route as ProjectsImport } from "./routes/projects_";
 import { Route as ProfileImport } from "./routes/profile";
 import { Route as PasswordResetImport } from "./routes/password-reset";
 import { Route as GroupsImport } from "./routes/groups_";
-import { Route as ArchiveImport } from "./routes/archive";
+import { Route as ArchiveImport } from "./routes/archive_";
 import { Route as AuthenticationImport } from "./routes/_authentication";
 import { Route as IndexImport } from "./routes/index";
 import { Route as UsersIdImport } from "./routes/users.$id";
 import { Route as ProjectsIdImport } from "./routes/projects.$id";
 import { Route as GroupsIdImport } from "./routes/groups.$id";
+import { Route as ArchiveIdImport } from "./routes/archive.$id";
 import { Route as AuthenticationRegistrationImport } from "./routes/_authentication.registration";
 import { Route as AuthenticationLoginImport } from "./routes/_authentication.login";
-import { Route as ProjectsIncompleteIdImport } from "./routes/projects.incomplete.$id";
 
 // Create/Update Routes
 
@@ -73,7 +73,7 @@ const GroupsRoute = GroupsImport.update({
 } as any);
 
 const ArchiveRoute = ArchiveImport.update({
-  id: "/archive",
+  id: "/archive_",
   path: "/archive",
   getParentRoute: () => rootRoute,
 } as any);
@@ -107,6 +107,12 @@ const GroupsIdRoute = GroupsIdImport.update({
   getParentRoute: () => rootRoute,
 } as any);
 
+const ArchiveIdRoute = ArchiveIdImport.update({
+  id: "/archive/$id",
+  path: "/archive/$id",
+  getParentRoute: () => rootRoute,
+} as any);
+
 const AuthenticationRegistrationRoute = AuthenticationRegistrationImport.update(
   {
     id: "/registration",
@@ -119,12 +125,6 @@ const AuthenticationLoginRoute = AuthenticationLoginImport.update({
   id: "/login",
   path: "/login",
   getParentRoute: () => AuthenticationRoute,
-} as any);
-
-const ProjectsIncompleteIdRoute = ProjectsIncompleteIdImport.update({
-  id: "/projects/incomplete/$id",
-  path: "/projects/incomplete/$id",
-  getParentRoute: () => rootRoute,
 } as any);
 
 // Populate the FileRoutesByPath interface
@@ -145,8 +145,8 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AuthenticationImport;
       parentRoute: typeof rootRoute;
     };
-    "/archive": {
-      id: "/archive";
+    "/archive_": {
+      id: "/archive_";
       path: "/archive";
       fullPath: "/archive";
       preLoaderRoute: typeof ArchiveImport;
@@ -215,6 +215,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof AuthenticationRegistrationImport;
       parentRoute: typeof AuthenticationImport;
     };
+    "/archive/$id": {
+      id: "/archive/$id";
+      path: "/archive/$id";
+      fullPath: "/archive/$id";
+      preLoaderRoute: typeof ArchiveIdImport;
+      parentRoute: typeof rootRoute;
+    };
     "/groups/$id": {
       id: "/groups/$id";
       path: "/groups/$id";
@@ -235,13 +242,6 @@ declare module "@tanstack/react-router" {
       fullPath: "/users/$id";
       preLoaderRoute: typeof UsersIdImport;
       parentRoute: typeof UsersImport;
-    };
-    "/projects/incomplete/$id": {
-      id: "/projects/incomplete/$id";
-      path: "/projects/incomplete/$id";
-      fullPath: "/projects/incomplete/$id";
-      preLoaderRoute: typeof ProjectsIncompleteIdImport;
-      parentRoute: typeof rootRoute;
     };
   }
 }
@@ -285,10 +285,10 @@ export interface FileRoutesByFullPath {
   "/users": typeof UsersRouteWithChildren;
   "/login": typeof AuthenticationLoginRoute;
   "/registration": typeof AuthenticationRegistrationRoute;
+  "/archive/$id": typeof ArchiveIdRoute;
   "/groups/$id": typeof GroupsIdRoute;
   "/projects/$id": typeof ProjectsIdRoute;
   "/users/$id": typeof UsersIdRoute;
-  "/projects/incomplete/$id": typeof ProjectsIncompleteIdRoute;
 }
 
 export interface FileRoutesByTo {
@@ -304,17 +304,17 @@ export interface FileRoutesByTo {
   "/users": typeof UsersRouteWithChildren;
   "/login": typeof AuthenticationLoginRoute;
   "/registration": typeof AuthenticationRegistrationRoute;
+  "/archive/$id": typeof ArchiveIdRoute;
   "/groups/$id": typeof GroupsIdRoute;
   "/projects/$id": typeof ProjectsIdRoute;
   "/users/$id": typeof UsersIdRoute;
-  "/projects/incomplete/$id": typeof ProjectsIncompleteIdRoute;
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute;
   "/": typeof IndexRoute;
   "/_authentication": typeof AuthenticationRouteWithChildren;
-  "/archive": typeof ArchiveRoute;
+  "/archive_": typeof ArchiveRoute;
   "/groups_": typeof GroupsRoute;
   "/password-reset": typeof PasswordResetRoute;
   "/profile": typeof ProfileRoute;
@@ -324,10 +324,10 @@ export interface FileRoutesById {
   "/users": typeof UsersRouteWithChildren;
   "/_authentication/login": typeof AuthenticationLoginRoute;
   "/_authentication/registration": typeof AuthenticationRegistrationRoute;
+  "/archive/$id": typeof ArchiveIdRoute;
   "/groups/$id": typeof GroupsIdRoute;
   "/projects/$id": typeof ProjectsIdRoute;
   "/users/$id": typeof UsersIdRoute;
-  "/projects/incomplete/$id": typeof ProjectsIncompleteIdRoute;
 }
 
 export interface FileRouteTypes {
@@ -345,10 +345,10 @@ export interface FileRouteTypes {
     | "/users"
     | "/login"
     | "/registration"
+    | "/archive/$id"
     | "/groups/$id"
     | "/projects/$id"
-    | "/users/$id"
-    | "/projects/incomplete/$id";
+    | "/users/$id";
   fileRoutesByTo: FileRoutesByTo;
   to:
     | "/"
@@ -363,15 +363,15 @@ export interface FileRouteTypes {
     | "/users"
     | "/login"
     | "/registration"
+    | "/archive/$id"
     | "/groups/$id"
     | "/projects/$id"
-    | "/users/$id"
-    | "/projects/incomplete/$id";
+    | "/users/$id";
   id:
     | "__root__"
     | "/"
     | "/_authentication"
-    | "/archive"
+    | "/archive_"
     | "/groups_"
     | "/password-reset"
     | "/profile"
@@ -381,10 +381,10 @@ export interface FileRouteTypes {
     | "/users"
     | "/_authentication/login"
     | "/_authentication/registration"
+    | "/archive/$id"
     | "/groups/$id"
     | "/projects/$id"
-    | "/users/$id"
-    | "/projects/incomplete/$id";
+    | "/users/$id";
   fileRoutesById: FileRoutesById;
 }
 
@@ -399,9 +399,9 @@ export interface RootRouteChildren {
   ReportingRoute: typeof ReportingRoute;
   SupportRoute: typeof SupportRoute;
   UsersRoute: typeof UsersRouteWithChildren;
+  ArchiveIdRoute: typeof ArchiveIdRoute;
   GroupsIdRoute: typeof GroupsIdRoute;
   ProjectsIdRoute: typeof ProjectsIdRoute;
-  ProjectsIncompleteIdRoute: typeof ProjectsIncompleteIdRoute;
 }
 
 const rootRouteChildren: RootRouteChildren = {
@@ -415,9 +415,9 @@ const rootRouteChildren: RootRouteChildren = {
   ReportingRoute: ReportingRoute,
   SupportRoute: SupportRoute,
   UsersRoute: UsersRouteWithChildren,
+  ArchiveIdRoute: ArchiveIdRoute,
   GroupsIdRoute: GroupsIdRoute,
   ProjectsIdRoute: ProjectsIdRoute,
-  ProjectsIncompleteIdRoute: ProjectsIncompleteIdRoute,
 };
 
 export const routeTree = rootRoute
@@ -432,7 +432,7 @@ export const routeTree = rootRoute
       "children": [
         "/",
         "/_authentication",
-        "/archive",
+        "/archive_",
         "/groups_",
         "/password-reset",
         "/profile",
@@ -440,9 +440,9 @@ export const routeTree = rootRoute
         "/reporting",
         "/support",
         "/users",
+        "/archive/$id",
         "/groups/$id",
-        "/projects/$id",
-        "/projects/incomplete/$id"
+        "/projects/$id"
       ]
     },
     "/": {
@@ -455,8 +455,8 @@ export const routeTree = rootRoute
         "/_authentication/registration"
       ]
     },
-    "/archive": {
-      "filePath": "archive.tsx"
+    "/archive_": {
+      "filePath": "archive_.tsx"
     },
     "/groups_": {
       "filePath": "groups_.tsx"
@@ -490,6 +490,9 @@ export const routeTree = rootRoute
       "filePath": "_authentication.registration.tsx",
       "parent": "/_authentication"
     },
+    "/archive/$id": {
+      "filePath": "archive.$id.tsx"
+    },
     "/groups/$id": {
       "filePath": "groups.$id.tsx"
     },
@@ -499,9 +502,6 @@ export const routeTree = rootRoute
     "/users/$id": {
       "filePath": "users.$id.tsx",
       "parent": "/users"
-    },
-    "/projects/incomplete/$id": {
-      "filePath": "projects.incomplete.$id.tsx"
     }
   }
 }

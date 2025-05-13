@@ -1,0 +1,112 @@
+.archive-project-container {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding: 3vw 5vw;
+  padding-right: 2vw;
+
+  background: linear-gradient(to right, var(--cta-subtle), var(--secondary));
+
+  h1,
+  h2 {
+    color: var(--light-fresh-persist);
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  h2 {
+    font-weight: 600;
+    font-size: 1.6em;
+    margin-top: 10px;
+    letter-spacing: 1.3px;
+  }
+
+  .blocks-container {
+    margin-top: 5vh;
+    padding: 0 5vw;
+  }
+
+  .description {
+    padding: 25px 35px !important;
+
+    h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--text-light);
+      max-width: 95%;
+      font-size: 1.2em;
+    }
+  }
+
+  .info-line {
+    margin: 5vh 0;
+    text-align: center;
+
+    h3 {
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1.4em;
+      margin-top: 15px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .small-info {
+      padding: 5vh 35px;
+      flex: 1;
+
+      div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-direction: row;
+        margin-top: 15px;
+
+        p {
+          margin: 0;
+        }
+
+        svg {
+          font-size: 1.3em;
+          color: var(--text-light);
+        }
+      }
+    }
+  }
+
+  .sep-block {
+    background-color: var(--light-fresh);
+    border-radius: 25px;
+    box-shadow: 0 0 15px var(--light-shade);
+    padding: 15px 25px;
+
+    h3 {
+      font-family: "Poppins", sans-serif;
+      color: var(--text-misterious);
+      font-weight: 600;
+    }
+
+    p {
+      font-family: "Inter", sans-serif;
+    }
+  }
+
+  .poll-title {
+    text-align: left;
+    margin-left: 25px;
+    margin-bottom: 5vh;
+  }
+}

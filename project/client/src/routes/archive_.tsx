@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import TopBar from "../components/TopBar";
 import "../styles/archive.scss";
 import ProjectTile from "../components/ProjectTile";
@@ -8,13 +8,16 @@ import useProjectsStore from "../store/projectsStore";
 import { GiCheckMark } from "react-icons/gi";
 import PagePanel from "../components/PagePanel";
 import { useDebounce } from "@uidotdev/usehooks";
+import URLEncryption from "../services/url-encryption-service";
+import useAuthStore from "../store/authStore";
 
-export const Route = createFileRoute("/archive")({
+export const Route = createFileRoute("/archive_")({
   component: RouteComponent,
 });
 
 function RouteComponent() {
   const projects = useProjectsStore((state) => state.projects);
+  const selfEmail = useAuthStore((state) => state.user?.email) || "";
 
   const settings = useProjectsStore((state) => state.resultSettings);
   const searchDebounced = useDebounce(settings.searchCriteria, 300);
@@ -31,13 +34,9 @@ function RouteComponent() {
     </div>
   );
 
-  console.log(projects);
-
   useEffect(() => {
     fetchProjects(true);
   }, [settings.pageNumber, settings.pageSize, searchDebounced, settings.sort]);
-
-  console.log(settings);
 
   return (
     <div className="archive">
@@ -65,20 +64,27 @@ function RouteComponent() {
         <div>
           {projects.length
             ? projects.map((p) => (
-                <ProjectTile
-                  id={p.id}
-                  title={p.name}
-                  description={p.description}
-                  dueDate={p.getConciseDate()}
-                  color="dead"
-                  key={p.id}
+                <Link
+                  to={
+                    `/archive/` +
+                    URLEncryption.encryptPart(String(p.id), selfEmail)
+                  }
                 >
-                  <span className="decision">
-                    <hr />
-                    <strong>Final decision: </strong>
-                    {p.status === "cancelled" ? "None" : "Final decision ???"}
-                  </span>
-                </ProjectTile>
+                  <ProjectTile
+                    id={p.id}
+                    title={p.name}
+                    description={p.description}
+                    dueDate={p.getConciseDate()}
+                    color="dead"
+                    key={p.id}
+                  >
+                    <span className="decision">
+                      <hr />
+                      <strong>Final decision: </strong>
+                      {p.status === "cancelled" ? "None" : "Final decision ???"}
+                    </span>
+                  </ProjectTile>
+                </Link>
               ))
             : notFound}
           <PagePanel
