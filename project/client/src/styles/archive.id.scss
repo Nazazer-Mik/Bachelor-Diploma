@@ -109,4 +109,51 @@
     margin-left: 25px;
     margin-bottom: 5vh;
   }
+
+  .divider {
+    width: 3px;
+    height: 100%;
+    background-color: var(--bg-weird);
+    border-radius: 50px;
+    padding: 25px 0;
+  }
+
+  .items-container {
+    padding: 25px;
+    padding-left: 0;
+  }
+
+  .other-stats-container {
+    background-color: var(--light-fresh);
+    padding: 25px 35px;
+    margin-top: 5vh;
+    border-radius: 25px;
+
+    h2.poll-title {
+      color: var(--text-heavy);
+      margin-top: 0;
+      text-align: center;
+      margin-left: 0;
+    }
+
+    .other-stats {
+      display: grid;
+      grid-template-columns: 1fr 0.1fr 1fr;
+      column-gap: 15px;
+
+      .you-voted {
+      }
+
+      .top-voters {
+      }
+
+      h4 {
+        color: var(--text-light);
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+        font-size: 1.3em;
+        margin-left: 15px;
+      }
+    }
+  }
 }

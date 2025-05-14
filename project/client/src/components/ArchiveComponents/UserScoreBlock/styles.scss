@@ -1,0 +1,18 @@
+.user-score-block {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 25px 15px;
+
+  svg {
+    max-width: 40px;
+    max-height: 40px;
+  }
+
+  p {
+    color: var(--text-heavy);
+    font-family: "Inter", sans-serif;
+    font-size: 1.1em;
+    font-weight: 500;
+  }
+}

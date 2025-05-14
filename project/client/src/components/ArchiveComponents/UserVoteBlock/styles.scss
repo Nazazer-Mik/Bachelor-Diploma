@@ -1,0 +1,45 @@
+.user-vote-block {
+  background: linear-gradient(to right, var(--cta-subtle), var(--secondary));
+  border-radius: 125px;
+  padding: 15px 25px;
+  margin-bottom: 15px;
+  width: 100%;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+
+  p:first-child {
+    font-family: "Inter", sans-serif;
+    color: var(--light-fresh);
+    font-weight: 600;
+    font-size: 1.2em;
+    z-index: 10;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 20vw;
+  }
+
+  p:last-child {
+    font-family: "Poppins", sans-serif;
+    color: var(--light-fresh);
+    font-weight: 700;
+    font-size: 1.1em;
+    z-index: 10;
+  }
+
+  .bg-filler {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    background-color: rgba(0, 0, 0, 0.3);
+  }
+}

@@ -2,10 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/archive.id.scss";
 import useAuthStore from "../store/authStore";
 import URLEncryption from "../services/url-encryption-service";
-import { Stack } from "@mui/material";
+import { Divider, Stack } from "@mui/material";
 import StyledTooltip from "../components/StyledTooltip";
 import { FiInfo } from "react-icons/fi";
 import ResultBlock from "../components/ArchiveComponents/ResultBlock";
+import UserVoteBlock from "../components/ArchiveComponents/UserVoteBlock";
+import UserIcon from "../components/SVG/UserIcon";
+import UserScoreBlock from "../components/ArchiveComponents/UserScoreBlock";
 
 export const Route = createFileRoute("/archive/$id")({
   component: RouteComponent,
@@ -16,16 +19,43 @@ function RouteComponent() {
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
 
   const options = [
-    { title: "Option 1", description: "Description of option 1...", score: 65 },
-    { title: "Option 2", description: "Description of option 2...", score: 22 },
     {
-      title: "Option 3",
+      title: "Option 1",
+      description: "Description of option 1...",
+      score: 65,
+      vote: 33,
+    },
+    {
+      title: "Option 2",
+      description: "Description of option 2...",
+      score: 22,
+      vote: 40,
+    },
+    {
+      title: "Option 3 very long title of project",
       description:
         "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using",
       score: 5,
+      vote: 82,
     },
-    { title: "Option 4", description: "Description of option 4...", score: 4 },
-    { title: "Option 5", description: "Description of option 5...", score: 4 },
+    {
+      title: "Option 4",
+      description: "Description of option 4...",
+      score: 4,
+      vote: 12,
+    },
+    {
+      title: "Option 5",
+      description: "Description of option 5...",
+      score: 4,
+      vote: 10,
+    },
+  ];
+
+  const top3 = [
+    { icon: <UserIcon />, name: "John Smith", score: 85 },
+    { icon: <UserIcon />, name: "Florence White", score: 72 },
+    { icon: <UserIcon />, name: "Jacob Green", score: 67 },
   ];
 
   return (
@@ -82,6 +112,36 @@ function RouteComponent() {
               key={o.title}
             />
           ))}
+        <div className="other-stats-container">
+          <h2 className="poll-title">Supplementary Data</h2>
+          <div className="other-stats">
+            <div className="you-voted">
+              <h4>Your Take on the Poll:</h4>
+              <div className="items-container">
+                {options
+                  .sort((a, b) => b.score - a.score)
+                  .map((o) => (
+                    <UserVoteBlock title={o.title} vote={o.vote} />
+                  ))}
+              </div>
+            </div>
+            <div className="divider" />
+            <div className="top-voters">
+              <h4>Most Influential Voters:</h4>
+              <div className="items-container">
+                {top3
+                  .sort((a, b) => b.score - a.score)
+                  .map((u) => (
+                    <UserScoreBlock
+                      icon={u.icon}
+                      name={u.name}
+                      score={u.score}
+                    />
+                  ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

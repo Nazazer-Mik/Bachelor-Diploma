@@ -47,6 +47,7 @@ export default function ResultBlock({
             height: "1.7em",
             borderRadius: "1000px",
             textShadow: "0 0 5px rgba(0, 0, 0, 0.1)",
+            userSelect: "none",
           },
         },
       },
