@@ -3,6 +3,15 @@ class DateExtended extends Date {
     super(props);
   }
 
+  buildFullDate() {
+    const strDate = this.toDateString().substring(4);
+    const month = strDate.substring(0, 3);
+    const day = this.getDate();
+    const year = this.getFullYear();
+
+    return `${day} ${month}, ${year}`;
+  }
+
   buildStringDate() {
     return `${this.getDate().toString().padStart(2, "0")}.${this.getMonth().toString().padStart(2, "0")}.${this.getFullYear()}`;
   }

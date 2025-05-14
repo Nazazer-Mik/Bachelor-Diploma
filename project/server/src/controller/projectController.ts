@@ -488,13 +488,15 @@ export default class ProjectController {
       res.status(200).json({
         details: {
           name: projectDetails.name,
-          desccription: projectDetails.description,
-          start: projectDetails.start_date,
-          end: projectDetails.deadline_date,
+          description: projectDetails.description,
+          startDate: projectDetails.start_date,
+          endDate: projectDetails.deadline_date,
           status: projectDetails.status,
         },
-        totalParticipants: participants.total,
-        votedParticipants: participants.voted,
+        participantsNumber: {
+          voted: participants.voted,
+          total: participants.total,
+        },
       });
     } catch (e) {
       next(e);
