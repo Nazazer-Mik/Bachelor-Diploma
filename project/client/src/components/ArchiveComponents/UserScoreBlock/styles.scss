@@ -1,8 +1,30 @@
+.user-score-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 15px;
+
+  h3 {
+    color: var(--text-misterious);
+    display: block;
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    font-size: 1.5em;
+  }
+
+  & > *:last-child {
+    flex: 1;
+  }
+}
+
 .user-score-block {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding: 25px 15px;
+  gap: 35px;
+  padding: 15px;
+  width: 100%;
 
   svg {
     max-width: 40px;
@@ -12,7 +34,7 @@
   p {
     color: var(--text-heavy);
     font-family: "Inter", sans-serif;
-    font-size: 1.1em;
+    font-size: 1.3em;
     font-weight: 500;
   }
 }

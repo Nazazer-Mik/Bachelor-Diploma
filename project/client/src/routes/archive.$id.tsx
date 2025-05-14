@@ -131,8 +131,9 @@ function RouteComponent() {
               <div className="items-container">
                 {top3
                   .sort((a, b) => b.score - a.score)
-                  .map((u) => (
+                  .map((u, i) => (
                     <UserScoreBlock
+                      number={i + 1}
                       icon={u.icon}
                       name={u.name}
                       score={u.score}
