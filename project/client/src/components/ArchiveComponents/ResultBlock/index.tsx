@@ -1,5 +1,10 @@
 import "./styles.scss";
-import { createTheme, LinearProgress, ThemeProvider } from "@mui/material";
+import {
+  Badge,
+  createTheme,
+  LinearProgress,
+  ThemeProvider,
+} from "@mui/material";
 
 interface Props {
   title: string;
@@ -19,6 +24,9 @@ export default function ResultBlock({
       primary: {
         main: "#49c6e5",
       },
+      secondary: {
+        main: "#fffbfa",
+      },
     },
     components: {
       MuiLinearProgress: {
@@ -31,28 +39,53 @@ export default function ResultBlock({
           },
         },
       },
+      MuiBadge: {
+        styleOverrides: {
+          badge: {
+            fontSize: "1.5em",
+            width: "1.7em",
+            height: "1.7em",
+            borderRadius: "1000px",
+            textShadow: "0 0 5px rgba(0, 0, 0, 0.1)",
+          },
+        },
+      },
     },
   });
 
-  return (
+  const card = (
     <div
-      className="result-block sep-block"
+      className={`result-block sep-block ${number === 1 ? "winner" : ""} ${number === 2 ? "second" : ""}`}
       style={{
-        boxShadow: `0 0 ${number <= 3 ? (4 - number) * 8 : 5}px rgba(0, 0, 0, 0.25)`,
+        boxShadow: `0 0 ${number <= 3 ? (4 - number) * 8 : 5}px rgba(0, 0, 0, 0.1)`,
       }}
     >
       <div className="text-side">
         <div className="left">{number}.</div>
         <div className="right">
           <h3>{title}</h3>
-          <ThemeProvider theme={theme}>
-            <LinearProgress value={score} variant="determinate" />
-          </ThemeProvider>
+          <LinearProgress value={score} variant="determinate" />
           <p>{description}</p>
         </div>
       </div>
 
       <div className="score">{score}%</div>
     </div>
+  );
+
+  return (
+    <ThemeProvider theme={theme}>
+      {number === 1 ? (
+        <Badge
+          badgeContent={"🥇"}
+          sx={{ width: "100%", transform: "scaleX(105%) scaleY(105%);" }}
+          color="secondary"
+        >
+          {card}
+        </Badge>
+      ) : (
+        card
+      )}
+    </ThemeProvider>
   );
 }

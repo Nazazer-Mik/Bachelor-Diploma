@@ -7,6 +7,7 @@
   overflow: hidden;
 
   margin-bottom: 25px;
+  width: 100%;
 
   .text-side {
     display: flex;
@@ -60,8 +61,8 @@
   .score {
     color: var(--text-heavy);
     font-family: "Poppins", sans-serif;
-    font-weight: 900;
-    font-size: 1.5em;
+    font-weight: 800;
+    font-size: 1.7em;
 
     background-color: var(--light-cool);
 
@@ -72,5 +73,13 @@
 
     width: 10%;
     flex-shrink: 0;
+  }
+
+  &.winner {
+    border: solid 6px var(--button-orange);
+  }
+
+  &.second {
+    transform: scaleX(102.5%) scaleY(102.5%);
   }
 }
