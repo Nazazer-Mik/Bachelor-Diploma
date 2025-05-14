@@ -19,7 +19,6 @@ export default function UserScoreBlock({ number, icon, name, score }: Props) {
     components: {
       MuiBadge: {
         styleOverrides: {
-          root: {},
           badge: {
             fontSize: "1.1em",
             width: "2.8em",
@@ -40,7 +39,6 @@ export default function UserScoreBlock({ number, icon, name, score }: Props) {
         <Badge
           badgeContent={score + "%"}
           sx={{
-            boxShadow: "0 0 5px rgba(0, 0, 0, 0.2)",
             borderRadius: "100px",
           }}
           color="primary"

@@ -28,4 +28,6 @@ router.post("/:id/votes", ProjectController.submitVote);
 
 router.put("/:id/cancel", ProjectController.cancelProject);
 
+router.get("/:id/archived", ProjectController.getFinishedProject);
+
 export default router;

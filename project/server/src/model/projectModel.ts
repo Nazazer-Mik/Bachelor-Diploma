@@ -356,4 +356,17 @@ export default class ProjectModel {
       client.release();
     }
   }
+
+  static async getParticipantsNumber(projectId: number) {
+    const res = await pool.query(
+      `SELECT COUNT(*) FILTER (WHERE votes_submitted = true) AS voted, COUNT(*) AS total 
+      FROM project_participants WHERE project_id_fk = $1;`,
+      [projectId]
+    );
+
+    return {
+      voted: res.rows[0].voted,
+      total: res.rows[0].total,
+    };
+  }
 }

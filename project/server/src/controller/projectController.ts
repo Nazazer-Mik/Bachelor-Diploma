@@ -473,4 +473,31 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getFinishedProject(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const { projectId, userId } = await ProjectController.#getIds(req);
+
+      const projectDetails = await ProjectModel.getOne(projectId);
+      const participants = await ProjectModel.getParticipantsNumber(projectId);
+
+      res.status(200).json({
+        details: {
+          name: projectDetails.name,
+          desccription: projectDetails.description,
+          start: projectDetails.start_date,
+          end: projectDetails.deadline_date,
+          status: projectDetails.status,
+        },
+        totalParticipants: participants.total,
+        votedParticipants: participants.voted,
+      });
+    } catch (e) {
+      next(e);
+    }
+  }
 }

@@ -9,6 +9,8 @@ import ResultBlock from "../components/ArchiveComponents/ResultBlock";
 import UserVoteBlock from "../components/ArchiveComponents/UserVoteBlock";
 import UserIcon from "../components/SVG/UserIcon";
 import UserScoreBlock from "../components/ArchiveComponents/UserScoreBlock";
+import { useEffect } from "react";
+import $api from "../http/axios-client";
 
 export const Route = createFileRoute("/archive/$id")({
   component: RouteComponent,
@@ -17,6 +19,21 @@ export const Route = createFileRoute("/archive/$id")({
 function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const projectId = URLEncryption.decryptPart(Route.useParams().id, selfEmail);
+
+  const fetchArchivedProject = async () => {
+    if (!projectId) return;
+
+    try {
+      const result = await $api.get(`/projects/${projectId}/archived`);
+      console.log(result.data);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  useEffect(() => {
+    fetchArchivedProject();
+  }, [projectId]);
 
   const options = [
     {

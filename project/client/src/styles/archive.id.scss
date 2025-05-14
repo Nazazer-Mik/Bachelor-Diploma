@@ -126,7 +126,7 @@
   .other-stats-container {
     background-color: var(--light-fresh);
     padding: 25px 35px;
-    margin-top: 5vh;
+    margin-top: 10vh;
     border-radius: 25px;
 
     h2.poll-title {
@@ -140,12 +140,6 @@
       display: grid;
       grid-template-columns: 1fr 0.1fr 1fr;
       column-gap: 15px;
-
-      .you-voted {
-      }
-
-      .top-voters {
-      }
 
       h4 {
         color: var(--text-light);

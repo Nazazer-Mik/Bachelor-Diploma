@@ -15,6 +15,9 @@
 
   & > *:last-child {
     flex: 1;
+    box-shadow:
+      0 0 10px var(--light-shade),
+      0 0 15px var(--light-shade);
   }
 }
 
