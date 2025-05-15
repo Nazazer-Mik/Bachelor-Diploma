@@ -158,4 +158,9 @@ export default class GroupModel {
       )
     ).rows;
   }
+
+  static async getTotalNumber() {
+    return (await pool.query("SELECT COUNT(*) AS total FROM groups;")).rows[0]
+      .total;
+  }
 }

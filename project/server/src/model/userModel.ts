@@ -99,4 +99,13 @@ export default class UserModel {
     );
     return result.rows[0].count;
   }
+
+  static async countUnapprovedUsers() {
+    const result = await pool.query(
+      `SELECT COUNT(id) FROM users \
+      INNER JOIN credentials c ON c.email = email_fk
+      WHERE c.approved = FALSE;`
+    );
+    return result.rows[0].count;
+  }
 }

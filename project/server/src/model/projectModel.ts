@@ -134,7 +134,17 @@ export default class ProjectModel {
     const result = await pool.query(
       `SELECT COUNT(id) FROM projects \
       WHERE name ILIKE '%' || $1 || '%' \
-       AND status in ('Ended', 'Cancelled');`,
+       AND status in ('ended', 'cancelled');`,
+      [search]
+    );
+    return result.rows[0].count;
+  }
+
+  static async countTotalAmountCurrent(search: string) {
+    const result = await pool.query(
+      `SELECT COUNT(id) FROM projects \
+      WHERE name ILIKE '%' || $1 || '%' \
+       AND status NOT IN ('ended', 'cancelled');`,
       [search]
     );
     return result.rows[0].count;
@@ -413,5 +423,12 @@ export default class ProjectModel {
         [optionId]
       )
     ).rows;
+  }
+
+  static async getAvgLength() {
+    return (
+      await pool.query(`SELECT AVG(EXTRACT(EPOCH FROM (deadline_date - start_date)) / 86400) AS avg_length_days
+      FROM projects;`)
+    ).rows[0].avg_length_days;
   }
 }

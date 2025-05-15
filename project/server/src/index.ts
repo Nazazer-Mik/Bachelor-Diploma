@@ -9,6 +9,7 @@ import organizationRoutes from "./routes/organizationRoutes";
 import authenticationRoutes from "./routes/authenticationRouter";
 import userRoutes from "./routes/userRoutes";
 import groupRoutes from "./routes/groupRoutes";
+import dashboardRoutes from "./routes/dashboardRoutes";
 
 import AuthMiddleware from "./middlewares/auth-middleware";
 import SupportController from "./controller/supportController";
@@ -33,6 +34,7 @@ app.use("/organizations", organizationRoutes);
 app.use("/users", AuthMiddleware, userRoutes);
 app.use("/authentication", authenticationRoutes);
 app.use("/groups", AuthMiddleware, groupRoutes);
+app.use("/dashboard", AuthMiddleware, dashboardRoutes);
 app.use("/support", AuthMiddleware, SupportController.sendSupportEmail);
 
 app.use(ErrorMiddleware);
