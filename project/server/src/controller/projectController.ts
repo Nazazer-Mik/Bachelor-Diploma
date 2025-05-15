@@ -485,6 +485,9 @@ export default class ProjectController {
       const projectDetails = await ProjectModel.getOne(projectId);
       const participants = await ProjectModel.getParticipantsNumber(projectId);
 
+      const userCoefs = await ProjectService.getUserCoefs(projectId);
+      console.log(userCoefs);
+
       res.status(200).json({
         details: {
           name: projectDetails.name,

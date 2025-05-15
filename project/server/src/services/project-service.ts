@@ -227,6 +227,30 @@ class ProjectService {
       u.name.toLowerCase().includes(pageParams.search.toLowerCase())
     );
   }
+
+  static async getUserCoefs(projectId: number) {
+    const members = await ProjectModel.getParticipantsWeights(projectId);
+    const memberCoefs = [];
+
+    for (const m of members) {
+      const weightsFromVoters = await UserWeightsModel.getAssignedWeights(
+        projectId,
+        m.id
+      );
+
+      let sum = 0;
+      weightsFromVoters.map((vw) => {
+        const Ti = vw.weight;
+        const mi = members.filter((m) => m.id === vw.id)[0].weight;
+
+        sum += mi * Ti;
+      });
+
+      const wn = sum / weightsFromVoters.length;
+
+      memberCoefs.push({ id: m.id, wn });
+    }
+  }
 }
 
 export default ProjectService;

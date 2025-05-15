@@ -369,4 +369,17 @@ export default class ProjectModel {
       total: res.rows[0].total,
     };
   }
+
+  static async getParticipantsWeights(
+    projectId: number
+  ): Promise<{ id: number; name: string; weight: number }[]> {
+    return (
+      await pool.query(
+        `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name, weight
+      FROM project_participants
+      INNER JOIN users u ON u.id = user_id_fk WHERE project_id_fk = $1;`,
+        [projectId]
+      )
+    ).rows;
+  }
 }

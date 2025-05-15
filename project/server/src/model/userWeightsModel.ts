@@ -75,4 +75,17 @@ export default class UserWeightsModel {
 
     return res.rows[0].everyone_submitted;
   }
+
+  static async getAssignedWeights(
+    projectId: number,
+    userId: number
+  ): Promise<{ id: number; weight: number }[]> {
+    return (
+      await pool.query(
+        `SELECT voter_id_fk AS id, weight_from_voter AS weight FROM users_weights
+        WHERE user_id_fk = $1 AND project_id_fk = $2;`,
+        [userId, projectId]
+      )
+    ).rows;
+  }
 }
