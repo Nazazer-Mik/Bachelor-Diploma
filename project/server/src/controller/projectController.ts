@@ -134,7 +134,15 @@ export default class ProjectController {
         Number(pageNumber)
       );
 
-      res.status(200).json({ projects, totalPages });
+      // Adding final options (results of polls)
+      const fullProjects = await Promise.all(
+        projects.map(async (p) => ({
+          ...p,
+          finalOption: await ProjectService.getFinalOption(p.id, p.status),
+        }))
+      );
+
+      res.status(200).json({ projects: fullProjects, totalPages });
     } catch (e) {
       next(e);
     }

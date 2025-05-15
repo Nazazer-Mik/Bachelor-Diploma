@@ -299,6 +299,17 @@ class ProjectService {
       score: Math.round((Number(o.score) / total) * 100),
     }));
   }
+
+  static async getFinalOption(projectId: number, status: ProjectStatusDB) {
+    if (status === "cancelled") return "None";
+
+    // Get Wns for each participant
+    const userCoefs = await ProjectService.getUserCoefs(projectId);
+    // Using main formula to count voices
+    const options = await ProjectService.calculateOptions(projectId, userCoefs);
+
+    return options.sort((a, b) => Number(b.score) - Number(a.score))[0].title;
+  }
 }
 
 export default ProjectService;

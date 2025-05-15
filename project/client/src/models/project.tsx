@@ -39,6 +39,7 @@ export interface IProject {
   description: string;
   deadline_date: string;
   status: ProjectStatus;
+  finalOption?: string;
 }
 
 export interface ProjectOption {
@@ -61,6 +62,7 @@ export class Project {
   description: string;
   deadlineDate: string;
   status: ProjectStatus;
+  finalOption?: string;
 
   constructor(project: IProject) {
     this.id = project.id;
@@ -68,6 +70,7 @@ export class Project {
     this.description = project.description;
     this.deadlineDate = project.deadline_date;
     this.status = project.status;
+    this.finalOption = project.finalOption;
   }
 
   getConciseDate() {

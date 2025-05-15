@@ -34,6 +34,10 @@
         margin-top: 10px;
         margin-bottom: 10px;
       }
+
+      strong {
+        margin-right: 10px;
+      }
     }
   }
 
@@ -56,6 +60,29 @@
 
       max-width: 1.2em;
       max-height: 1.2em;
+    }
+  }
+
+  .status-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 5px 10px;
+
+    border: solid 2px;
+    font-family: "Alfa Slab One", serif;
+    color: var(--light-fresh);
+    letter-spacing: 1px;
+    border-bottom-left-radius: 10px;
+
+    &.ended {
+      border-color: var(--secondary);
+      background-color: var(--secondary);
+    }
+
+    &.cancelled {
+      border-color: var(--button-red);
+      background-color: var(--button-red);
     }
   }
 }

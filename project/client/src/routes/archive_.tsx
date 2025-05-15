@@ -78,10 +78,13 @@ function RouteComponent() {
                     color="dead"
                     key={p.id}
                   >
+                    <div className={`status-label ${p.status}`}>
+                      {p.status.toUpperCase()}
+                    </div>
                     <span className="decision">
                       <hr />
                       <strong>Final decision: </strong>
-                      {p.status === "cancelled" ? "None" : "Final decision ???"}
+                      {p.finalOption}
                     </span>
                   </ProjectTile>
                 </Link>
