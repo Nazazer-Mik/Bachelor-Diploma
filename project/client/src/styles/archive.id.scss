@@ -150,4 +150,28 @@
       }
     }
   }
+
+  .cancelled-line {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 25px;
+
+    margin-top: 10vh;
+
+    p {
+      color: var(--light-cool);
+      font-family: "Quicksand", sans-serif;
+      font-size: 1.4em;
+      font-weight: 600;
+
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+    }
+
+    svg {
+      max-width: 80px;
+      max-height: 80px;
+    }
+  }
 }

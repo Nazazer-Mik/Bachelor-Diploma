@@ -483,6 +483,19 @@ export default class ProjectController {
       const { projectId, userId } = await ProjectController.#getIds(req);
 
       const projectDetails = await ProjectModel.getOne(projectId);
+      const details = {
+        name: projectDetails.name,
+        description: projectDetails.description,
+        startDate: projectDetails.start_date,
+        endDate: projectDetails.deadline_date,
+        status: projectDetails.status,
+      };
+
+      if (projectDetails.status === "cancelled") {
+        res.status(200).json({ details });
+        return;
+      }
+
       const participants = await ProjectModel.getParticipantsNumber(projectId);
 
       // Get Wns for each participant
@@ -506,13 +519,7 @@ export default class ProjectController {
       }));
 
       res.status(200).json({
-        details: {
-          name: projectDetails.name,
-          description: projectDetails.description,
-          startDate: projectDetails.start_date,
-          endDate: projectDetails.deadline_date,
-          status: projectDetails.status,
-        },
+        details,
         participantsNumber: {
           voted: participants.voted,
           total: participants.total,

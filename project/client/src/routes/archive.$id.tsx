@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import "../styles/archive.id.scss";
 import useAuthStore from "../store/authStore";
 import URLEncryption from "../services/url-encryption-service";
-import { Divider, Stack } from "@mui/material";
+import { Stack } from "@mui/material";
 import StyledTooltip from "../components/StyledTooltip";
 import { FiInfo } from "react-icons/fi";
 import ResultBlock from "../components/ArchiveComponents/ResultBlock";
@@ -14,6 +14,7 @@ import $api from "../http/axios-client";
 import { ProjectFull, ProjectOption } from "../models/project";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import { UserWeight } from "../models/user";
+import WiltedFlowerIcon from "../components/SVG/WiltedFlowerIcon";
 
 export const Route = createFileRoute("/archive/$id")({
   component: RouteComponent,
@@ -61,6 +62,63 @@ function RouteComponent() {
     fetchArchivedProject();
   }, [projectId]);
 
+  const pollStats = (
+    <>
+      <h2 className="poll-title">Poll results - project options:</h2>
+      {options
+        .sort((a, b) => -a.score + b.score)
+        .map((o, i) => (
+          <ResultBlock
+            title={o.title}
+            description={o.description}
+            score={o.score}
+            number={i + 1}
+            key={o.title}
+          />
+        ))}
+      <div className="other-stats-container">
+        <h2 className="poll-title">Supplementary Data</h2>
+        <div className="other-stats">
+          <div className="you-voted">
+            <h4>Your Take on the Poll:</h4>
+            <div className="items-container">
+              {options
+                .sort((a, b) => b.score - a.score)
+                .map((o) => (
+                  <UserVoteBlock title={o.title} vote={o.vote} />
+                ))}
+            </div>
+          </div>
+          <div className="divider" />
+          <div className="top-voters">
+            <h4>Most Influential Voters:</h4>
+            <div className="items-container">
+              {topUsers.map((u, i) => (
+                <UserScoreBlock
+                  key={u.id}
+                  number={i + 1}
+                  icon={u.icon}
+                  name={u.name}
+                  score={u.weight}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+
+  const cancelSign = (
+    <div className="cancelled-line">
+      <p>
+        This project has been cancelled. Further details are not available at
+        this time...
+      </p>
+      <WiltedFlowerIcon />
+    </div>
+  );
+
   return (
     <div className="archive-project-container">
       <h1>Voting Results &nbsp;🎉</h1>
@@ -101,7 +159,9 @@ function RouteComponent() {
             <h3>Total Participants</h3>
             <div>
               <p>
-                {`${participantsNumber?.voted}/${participantsNumber?.total}`}{" "}
+                {projectData?.status === "ended"
+                  ? `${participantsNumber?.voted}/${participantsNumber?.total}`
+                  : "N/A"}{" "}
               </p>
               <StyledTooltip title="Counts only those who cast a vote, not just joined.">
                 <FiInfo />
@@ -109,48 +169,7 @@ function RouteComponent() {
             </div>
           </div>
         </Stack>
-        <h2 className="poll-title">Poll results - project options:</h2>
-        {options
-          .sort((a, b) => -a.score + b.score)
-          .map((o, i) => (
-            <ResultBlock
-              title={o.title}
-              description={o.description}
-              score={o.score}
-              number={i + 1}
-              key={o.title}
-            />
-          ))}
-        <div className="other-stats-container">
-          <h2 className="poll-title">Supplementary Data</h2>
-          <div className="other-stats">
-            <div className="you-voted">
-              <h4>Your Take on the Poll:</h4>
-              <div className="items-container">
-                {options
-                  .sort((a, b) => b.score - a.score)
-                  .map((o) => (
-                    <UserVoteBlock title={o.title} vote={o.vote} />
-                  ))}
-              </div>
-            </div>
-            <div className="divider" />
-            <div className="top-voters">
-              <h4>Most Influential Voters:</h4>
-              <div className="items-container">
-                {topUsers.map((u, i) => (
-                  <UserScoreBlock
-                    key={u.id}
-                    number={i + 1}
-                    icon={u.icon}
-                    name={u.name}
-                    score={u.weight}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        {projectData?.status === "ended" ? pollStats : cancelSign}
       </div>
     </div>
   );
