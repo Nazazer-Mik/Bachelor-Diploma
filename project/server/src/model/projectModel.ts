@@ -36,6 +36,12 @@ export interface SimpleEntity {
   name: string;
 }
 
+export interface UserWeight {
+  id: number;
+  name: string;
+  weight: number;
+}
+
 export interface MemberData {
   userId: string;
   weight: string;
@@ -46,6 +52,7 @@ export interface ProjectOption {
   title: string;
   description: string;
   project_id_fk?: number;
+  score?: number;
 }
 
 export default class ProjectModel {
@@ -379,6 +386,31 @@ export default class ProjectModel {
       FROM project_participants
       INNER JOIN users u ON u.id = user_id_fk WHERE project_id_fk = $1;`,
         [projectId]
+      )
+    ).rows;
+  }
+
+  static async getUserVotes(
+    projectId: number,
+    userId: number
+  ): Promise<{ option_id: number; title: string; score: number }[]> {
+    return (
+      await pool.query(
+        `SELECT po.id AS option_id, po.title AS title, score FROM votes
+    INNER JOIN project_options po ON po.id = option_id_fk
+    WHERE user_id_fk = $2 AND po.project_id_fk = $1;`,
+        [projectId, userId]
+      )
+    ).rows;
+  }
+
+  static async getVotesByOption(
+    optionId: number
+  ): Promise<{ user_id: number; score: number }[]> {
+    return (
+      await pool.query(
+        `SELECT user_id_fk AS user_id, score FROM votes WHERE option_id_fk = $1;`,
+        [optionId]
       )
     ).rows;
   }

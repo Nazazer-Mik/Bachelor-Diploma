@@ -8,8 +8,10 @@ import ProjectModel, {
   MemberData,
   Project,
   ProjectDB,
+  ProjectOption,
   ProjectStatusDB,
   SimpleEntity,
+  UserWeight,
 } from "../model/projectModel";
 import UserModel from "../model/userModel";
 import UserWeightsModel from "../model/userWeightsModel";
@@ -228,28 +230,74 @@ class ProjectService {
     );
   }
 
-  static async getUserCoefs(projectId: number) {
+  static async getUserCoefs(projectId: number): Promise<UserWeight[]> {
     const members = await ProjectModel.getParticipantsWeights(projectId);
     const memberCoefs = [];
 
+    // Loop to find each wn
     for (const m of members) {
+      // Weights of current user (m) from each of others
       const weightsFromVoters = await UserWeightsModel.getAssignedWeights(
         projectId,
         m.id
       );
 
       let sum = 0;
+
+      // Going through weights each user has givn to current one (m)
       weightsFromVoters.map((vw) => {
-        const Ti = vw.weight;
-        const mi = members.filter((m) => m.id === vw.id)[0].weight;
+        const Ti = vw.weight; // Weight from voter to user
+        const mi = members.filter((m) => m.id === vw.id)[0].weight; // Weight from project owner to voter
 
         sum += mi * Ti;
       });
 
-      const wn = sum / weightsFromVoters.length;
+      const wn = sum / weightsFromVoters.length / 100; // Shrinking [0; 10000] to [0; 100]
 
-      memberCoefs.push({ id: m.id, wn });
+      memberCoefs.push({ id: m.id, name: m.name, weight: wn });
     }
+
+    return memberCoefs;
+  }
+
+  static async calculateOptions(
+    projectId: number,
+    userCoefs: UserWeight[]
+  ): Promise<ProjectOption[]> {
+    const options = await ProjectModel.getAllOptions(projectId);
+
+    // Getting score of each option separately
+    const optionsWithScores = Promise.all(
+      options.map(async (o) => {
+        const votes = await ProjectModel.getVotesByOption(o.id);
+
+        let sum = 0;
+        votes.forEach((v) => {
+          const userCoef = userCoefs.filter((uc) => uc.id == v.user_id)[0]
+            .weight;
+          sum += v.score * userCoef;
+        });
+
+        return {
+          id: o.id,
+          title: o.title,
+          description: o.description,
+          score: sum,
+        };
+      })
+    );
+
+    return optionsWithScores;
+  }
+
+  static async convertOptionsToPercents(options: ProjectOption[]) {
+    const total = options
+      .map((o) => Number(o.score))
+      .reduce<number>((acc: number, val: number) => acc + val, 0);
+    return options.map((o) => ({
+      ...o,
+      score: Math.round((Number(o.score) / total) * 100),
+    }));
   }
 }
 

@@ -9,10 +9,11 @@ import ResultBlock from "../components/ArchiveComponents/ResultBlock";
 import UserVoteBlock from "../components/ArchiveComponents/UserVoteBlock";
 import UserIcon from "../components/SVG/UserIcon";
 import UserScoreBlock from "../components/ArchiveComponents/UserScoreBlock";
-import { useEffect, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import $api from "../http/axios-client";
-import { ProjectFull } from "../models/project";
+import { ProjectFull, ProjectOption } from "../models/project";
 import DateExtended from "../ModifiedClasses/DateExtended";
+import { UserWeight } from "../models/user";
 
 export const Route = createFileRoute("/archive/$id")({
   component: RouteComponent,
@@ -31,15 +32,26 @@ function RouteComponent() {
   };
   const [participantsNumber, setParticipantsNumber] =
     useState<ParticipantsNumber | null>(null);
+  const [topUsers, setTopUsers] = useState<
+    (UserWeight & { icon: ReactNode })[]
+  >([]);
+
+  type ProjectOptionFull = ProjectOption & { score: number; vote: number };
+  const [options, setOptions] = useState<ProjectOptionFull[]>([]);
 
   const fetchArchivedProject = async () => {
     if (!projectId) return;
 
     try {
-      const result = await $api.get(`/projects/${projectId}/archived`);
+      const res = (await $api.get(`/projects/${projectId}/archived`)).data;
 
-      setProjectData(result.data.details);
-      setParticipantsNumber(result.data.participantsNumber);
+      setProjectData(res.details);
+      setParticipantsNumber(res.participantsNumber);
+
+      setTopUsers(
+        res.topUsers.map((u: UserWeight) => ({ icon: <UserIcon />, ...u }))
+      );
+      setOptions(res.options);
     } catch (e) {
       console.log(e);
     }
@@ -48,46 +60,6 @@ function RouteComponent() {
   useEffect(() => {
     fetchArchivedProject();
   }, [projectId]);
-
-  const options = [
-    {
-      title: "Option 1",
-      description: "Description of option 1...",
-      score: 65,
-      vote: 33,
-    },
-    {
-      title: "Option 2",
-      description: "Description of option 2...",
-      score: 22,
-      vote: 40,
-    },
-    {
-      title: "Option 3 very long title of project",
-      description:
-        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using",
-      score: 5,
-      vote: 82,
-    },
-    {
-      title: "Option 4",
-      description: "Description of option 4...",
-      score: 4,
-      vote: 12,
-    },
-    {
-      title: "Option 5",
-      description: "Description of option 5...",
-      score: 4,
-      vote: 10,
-    },
-  ];
-
-  const top3 = [
-    { icon: <UserIcon />, name: "John Smith", score: 85 },
-    { icon: <UserIcon />, name: "Florence White", score: 72 },
-    { icon: <UserIcon />, name: "Jacob Green", score: 67 },
-  ];
 
   return (
     <div className="archive-project-container">
@@ -166,16 +138,15 @@ function RouteComponent() {
             <div className="top-voters">
               <h4>Most Influential Voters:</h4>
               <div className="items-container">
-                {top3
-                  .sort((a, b) => b.score - a.score)
-                  .map((u, i) => (
-                    <UserScoreBlock
-                      number={i + 1}
-                      icon={u.icon}
-                      name={u.name}
-                      score={u.score}
-                    />
-                  ))}
+                {topUsers.map((u, i) => (
+                  <UserScoreBlock
+                    key={u.id}
+                    number={i + 1}
+                    icon={u.icon}
+                    name={u.name}
+                    score={u.weight}
+                  />
+                ))}
               </div>
             </div>
           </div>

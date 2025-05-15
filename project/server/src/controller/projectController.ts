@@ -485,8 +485,25 @@ export default class ProjectController {
       const projectDetails = await ProjectModel.getOne(projectId);
       const participants = await ProjectModel.getParticipantsNumber(projectId);
 
+      // Get Wns for each participant
       const userCoefs = await ProjectService.getUserCoefs(projectId);
-      console.log(userCoefs);
+      // Using main formula to count voices
+      const options = await ProjectService.calculateOptions(
+        projectId,
+        userCoefs
+      );
+
+      // [0; 10000] => [0; 100]
+      const optionsPercentScore = await ProjectService.convertOptionsToPercents(
+        options
+      );
+
+      // Add how much user put on each one
+      const userTake = await ProjectModel.getUserVotes(projectId, userId);
+      const optionsFull = optionsPercentScore.map((o) => ({
+        ...o,
+        vote: userTake.filter((ut) => ut.option_id === o.id)[0].score,
+      }));
 
       res.status(200).json({
         details: {
@@ -500,6 +517,8 @@ export default class ProjectController {
           voted: participants.voted,
           total: participants.total,
         },
+        topUsers: userCoefs.sort((a, b) => b.weight - a.weight).slice(0, 3),
+        options: optionsFull,
       });
     } catch (e) {
       next(e);
