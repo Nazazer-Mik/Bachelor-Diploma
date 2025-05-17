@@ -6,6 +6,15 @@ import UserIcon from "../components/SVG/UserIcon";
 import useAuthStore from "../store/authStore";
 import UserProfilePopup from "../components/UserProfilePopup";
 import { useState } from "react";
+import {
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
+  Radar,
+  RadarChart,
+  ResponsiveContainer,
+} from "recharts";
+import { Tooltip } from "@mui/material";
 
 async function fetchDashboardData() {
   const res = await $api.get("/dashboard");
@@ -21,6 +30,7 @@ function HomeComponent() {
   const data = Route.useLoaderData();
   const headerInfo = data.general;
   const userData = useAuthStore((state) => state.user);
+  const statusesData = data.projectsStatuses;
 
   const menuState = useState<boolean>(false);
 
@@ -71,7 +81,26 @@ function HomeComponent() {
         </div>
         <div className="bottom">
           <div>
-            <h3>Number of Projects per Status</h3>
+            <h3>Number of Projects by Status</h3>
+            <ResponsiveContainer width="100%" height="100%">
+              <RadarChart
+                cx="50%"
+                cy="50%"
+                outerRadius="80%"
+                data={statusesData}
+              >
+                <PolarGrid />
+                <PolarAngleAxis dataKey="status" />
+                <PolarRadiusAxis />
+                <Radar
+                  name="Projects by status"
+                  dataKey="quantity"
+                  stroke="#8884d8"
+                  fill="#8884d8"
+                  fillOpacity={0.6}
+                />
+              </RadarChart>
+            </ResponsiveContainer>
           </div>
           <div>
             <h3>Project Creation Timeline</h3>

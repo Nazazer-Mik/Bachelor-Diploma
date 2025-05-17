@@ -5,6 +5,7 @@
 
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 
   .header {
     padding: 2.5vh 5vh;
@@ -47,7 +48,7 @@
 
       h3 {
         font-family: "Inter", sans-serif;
-        color: var(--light-cool);
+        color: var(--light-cool-persist);
         font-weight: 600;
         font-size: 1.3em;
         text-shadow: 0 0 5px var(--light-shade);
@@ -58,7 +59,7 @@
         max-width: 55px;
         max-height: 55px;
 
-        border: solid 4px var(--light-fresh);
+        border: solid 4px var(--light-fresh-persist);
         padding: 3px;
         border-radius: 100px;
 
