@@ -431,4 +431,12 @@ export default class ProjectModel {
       FROM projects;`)
     ).rows[0].avg_length_days;
   }
+
+  static async getProjectsPerDay() {
+    return (
+      await pool.query(`SELECT creation_date::date AS creation_day, COUNT(*) AS project_count FROM projects
+      WHERE status NOT IN ('cancelled', 'ended') AND creation_date + INTERVAL '31 days' > CURRENT_DATE
+      GROUP BY creation_day ORDER BY creation_day;`)
+    ).rows;
+  }
 }

@@ -15,6 +15,7 @@ import {
   Radar,
   RadarChart,
   ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
@@ -33,15 +34,54 @@ export const Route = createFileRoute("/")({
   component: HomeComponent,
 });
 
+interface ProjectTimelineI {
+  creation_day: string;
+  project_count: number;
+}
+
+function fillMissingDates(data: ProjectTimelineI[]) {
+  const parseDate = (str: string) => new Date(str);
+  const formatDate = (date: Date) => date.toISOString().split("T")[0];
+
+  const minDate = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const maxDate = new Date();
+
+  const filledData = [];
+  for (let d = new Date(minDate); d <= maxDate; d.setDate(d.getDate() + 1)) {
+    const dateStr = formatDate(d);
+    const existing = data.find(
+      (item) => formatDate(parseDate(item.creation_day)) === dateStr
+    );
+
+    filledData.push(
+      existing
+        ? {
+            ...existing,
+            creation_day: formatDate(parseDate(existing.creation_day)),
+          }
+        : { creation_day: dateStr, project_count: 0 }
+    );
+  }
+
+  return filledData;
+}
+
 function HomeComponent() {
   const data = Route.useLoaderData();
   const headerInfo = data.general;
   const userData = useAuthStore((state) => state.user);
   const statusesData = data.projectsStatuses;
+  const projectsTimeline = data.projectsTimeline as ProjectTimelineI[];
 
   const menuState = useState<boolean>(false);
 
-  console.log(data);
+  const countMaxProjectsY =
+    Math.ceil(
+      projectsTimeline
+        .map((obj: any) => obj.project_count)
+        .reduce((curr: number, obj: number) => Math.max(curr, Number(obj)), 0) /
+        10
+    ) * 10;
 
   return (
     <div className="dashboard-container">
@@ -113,8 +153,8 @@ function HomeComponent() {
                 <Radar
                   name="Projects by status"
                   dataKey="quantity"
-                  stroke="#8884d8"
-                  fill="#8884d8"
+                  stroke="#49c6e5"
+                  fill="#49c6e5"
                   fillOpacity={0.6}
                 />
               </RadarChart>
@@ -124,18 +164,37 @@ function HomeComponent() {
             <h3>Project Creation Timeline</h3>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
-                data={[]}
+                data={fillMissingDates(projectsTimeline)}
                 margin={{
                   top: 20,
                   right: 20,
-                  bottom: 20,
-                  left: 20,
+                  bottom: 60,
                 }}
               >
-                <XAxis dataKey="day" />
-                <YAxis />
-                <Area dataKey="temperature" stroke="#8884d8" fill="#8884d8" />
-                {/* <Tooltip /> */}
+                <XAxis
+                  dataKey="creation_day"
+                  label={{
+                    value: "Date",
+                    position: "insideMiddle",
+                    dy: 20,
+                  }}
+                />
+                <YAxis
+                  min={0}
+                  max={countMaxProjectsY}
+                  domain={[0, countMaxProjectsY]}
+                  type="number"
+                  label={{
+                    value: "Number of projects created",
+                    angle: -90,
+                    position: "insideMiddle",
+                  }}
+                />
+                <Area dataKey="project_count" stroke="#49c6e5" fill="#49c6e5" />
+                <Tooltip
+                  labelFormatter={(value) => `Date: ${value}`}
+                  formatter={(value, name) => [`${value}`, "Projects created"]}
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
