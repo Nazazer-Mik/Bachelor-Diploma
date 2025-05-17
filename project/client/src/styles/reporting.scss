@@ -28,16 +28,38 @@
         padding: 15px 25px;
       }
 
+      h2 {
+        color: var(--text-heavy);
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: 1.5em;
+        margin-bottom: 15px;
+      }
+
       .options-side {
-        h2 {
-          color: var(--text-heavy);
-          font-family: "Inter", sans-serif;
-          font-weight: 500;
-          font-size: 1.6em;
+        .selects-container {
+          display: flex;
+          flex-direction: row;
+          justify-content: start;
+          align-items: start;
+          gap: 25px;
+        }
+
+        .select-container {
+          label {
+            font-family: "Public Sans", sans-serif;
+            font-weight: 600;
+            color: var(--text-light);
+          }
+
+          & > * {
+            display: block;
+          }
         }
       }
 
       .chosen-side {
+        flex: 1;
       }
     }
   }
