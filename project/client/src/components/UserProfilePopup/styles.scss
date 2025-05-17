@@ -1,0 +1,47 @@
+.profile-options-dropdown {
+  position: absolute;
+  right: 0;
+  left: 0;
+
+  .menu-container {
+    background-color: var(--text-light);
+    border-radius: 15px;
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+
+    position: relative;
+    bottom: 0;
+    width: auto;
+    right: 0;
+    top: 7vh;
+    height: auto;
+
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.4);
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    div {
+      text-wrap: nowrap;
+      color: var(--light-fresh);
+      font-family: "Poppins", serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+
+      padding: 10px 25px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:hover {
+        text-shadow: 0 0 10px rgba($color: var(--light-cool), $alpha: 0.5);
+      }
+
+      svg {
+        display: inline-block;
+        height: 35px;
+        width: 35px;
+
+        padding-right: 10px;
+      }
+    }
+  }
+}

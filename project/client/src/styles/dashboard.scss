@@ -10,6 +10,7 @@
     padding: 2.5vh 5vh;
     background: linear-gradient(to right, var(--cta-subtle), var(--secondary));
     text-align: left;
+    position: relative;
 
     h1 {
       color: var(--light-fresh-persist);
@@ -29,6 +30,41 @@
         font-family: "Chakra Petch", sans-serif;
         font-weight: 600;
         font-size: 1.1em;
+      }
+    }
+
+    .profile-icon-container {
+      position: absolute;
+      right: 50px;
+      top: 50%;
+      transform: translateY(-50%);
+
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-direction: row;
+      gap: 25px;
+
+      h3 {
+        font-family: "Inter", sans-serif;
+        color: var(--light-cool);
+        font-weight: 600;
+        font-size: 1.3em;
+        text-shadow: 0 0 5px var(--light-shade);
+        display: block;
+      }
+
+      & > svg {
+        max-width: 55px;
+        max-height: 55px;
+
+        border: solid 4px var(--light-fresh);
+        padding: 3px;
+        border-radius: 100px;
+
+        box-shadow:
+          0 0 25px var(--light-shade),
+          0 0 15px var(--light-shade);
       }
     }
   }

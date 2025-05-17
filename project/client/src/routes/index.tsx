@@ -1,7 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import "../styles/dashboard.scss";
 import TextInfoBlock from "../components/DashboardComponents/TextInfoBlock";
 import $api from "../http/axios-client";
+import UserIcon from "../components/SVG/UserIcon";
+import useAuthStore from "../store/authStore";
+import UserProfilePopup from "../components/UserProfilePopup";
+import { useState } from "react";
 
 async function fetchDashboardData() {
   const res = await $api.get("/dashboard");
@@ -16,6 +20,9 @@ export const Route = createFileRoute("/")({
 function HomeComponent() {
   const data = Route.useLoaderData();
   const headerInfo = data.general;
+  const userData = useAuthStore((state) => state.user);
+
+  const menuState = useState<boolean>(false);
 
   console.log(data);
 
@@ -26,6 +33,16 @@ function HomeComponent() {
         <h2>
           Welcome to <b>Take@Vote</b> Web Portal!
         </h2>
+        <div
+          className="profile-icon-container"
+          onClick={() => menuState[1](true)}
+        >
+          <h3>{userData?.firstName + " " + userData?.lastName}</h3>
+          <UserIcon />
+          <UserProfilePopup
+            menuState={{ visible: menuState[0], setVisible: menuState[1] }}
+          />
+        </div>
       </div>
       <div className="items-container">
         <div className="top">
