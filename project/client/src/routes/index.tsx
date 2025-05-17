@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import "../styles/dashboard.scss";
 import TextInfoBlock from "../components/DashboardComponents/TextInfoBlock";
 import $api from "../http/axios-client";
@@ -7,14 +7,21 @@ import useAuthStore from "../store/authStore";
 import UserProfilePopup from "../components/UserProfilePopup";
 import { useState } from "react";
 import {
+  Area,
+  AreaChart,
   PolarAngleAxis,
   PolarGrid,
   PolarRadiusAxis,
   Radar,
   RadarChart,
   ResponsiveContainer,
+  XAxis,
+  YAxis,
 } from "recharts";
-import { Tooltip } from "@mui/material";
+import { FaUsers } from "react-icons/fa";
+import { FaUsersGear, FaUsersLine } from "react-icons/fa6";
+import { PiProjectorScreenChartFill } from "react-icons/pi";
+import { PiProjectorScreenFill } from "react-icons/pi";
 
 async function fetchDashboardData() {
   const res = await $api.get("/dashboard");
@@ -60,19 +67,30 @@ function HomeComponent() {
             <TextInfoBlock
               title="Current Projects"
               value={headerInfo.currentProjects}
+              svg={<PiProjectorScreenChartFill />}
             />
             <TextInfoBlock
               title="Total projects"
               value={headerInfo.totalProjects}
+              svg={<PiProjectorScreenFill />}
             />
-            <TextInfoBlock title="Total users" value={headerInfo.users} />
+            <TextInfoBlock
+              title="Total users"
+              value={headerInfo.users}
+              svg={<FaUsers />}
+            />
           </div>
           <div className="half">
             <TextInfoBlock
               title="Users to approve"
               value={headerInfo.unapprovedUsers}
+              svg={<FaUsersGear />}
             />
-            <TextInfoBlock title="Total groups" value={headerInfo.groups} />
+            <TextInfoBlock
+              title="Total groups"
+              value={headerInfo.groups}
+              svg={<FaUsersLine />}
+            />
             <TextInfoBlock
               title="Avg. Project Length"
               value={headerInfo.avgProjectLength + " days"}
@@ -104,6 +122,22 @@ function HomeComponent() {
           </div>
           <div>
             <h3>Project Creation Timeline</h3>
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                data={[]}
+                margin={{
+                  top: 20,
+                  right: 20,
+                  bottom: 20,
+                  left: 20,
+                }}
+              >
+                <XAxis dataKey="day" />
+                <YAxis />
+                <Area dataKey="temperature" stroke="#8884d8" fill="#8884d8" />
+                {/* <Tooltip /> */}
+              </AreaChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>

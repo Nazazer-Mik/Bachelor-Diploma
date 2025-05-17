@@ -22,14 +22,22 @@
     font-weight: 500;
   }
 
-  p {
-    color: var(--text-heavy);
-    font-family: "Poppins", sans-serif;
-    font-weight: 800;
-    font-size: 2em;
-
+  .content-wrapper {
     flex: 1;
     display: flex;
     align-items: center;
+
+    font-size: 2em;
+
+    p {
+      color: var(--text-heavy);
+      font-family: "Poppins", sans-serif;
+      font-weight: 800;
+    }
+
+    svg {
+      margin-left: 15px;
+      color: var(--text-light);
+    }
   }
 }

@@ -53,11 +53,13 @@
         font-size: 1.3em;
         text-shadow: 0 0 5px var(--light-shade);
         display: block;
+        cursor: pointer;
       }
 
       & > svg {
         max-width: 55px;
         max-height: 55px;
+        cursor: pointer;
 
         border: solid 4px var(--light-fresh-persist);
         padding: 3px;
