@@ -1,0 +1,21 @@
+.report-selected-project {
+  background-color: var(--light-cool);
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  color: var(--text-heavy);
+  font-size: 1.1em;
+
+  p {
+    text-wrap: nowrap;
+    color: var(--text-heavy) !important;
+  }
+
+  svg {
+    font-size: 1.2em;
+  }
+}

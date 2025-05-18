@@ -13,27 +13,32 @@
       font-weight: 600;
     }
 
+    h2 {
+      color: var(--text-heavy);
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 1.5em;
+      margin-bottom: 25px;
+
+      &.completed {
+        margin-top: 35px;
+        border-bottom: solid 2px var(--light-cool);
+      }
+    }
+
     .options-container {
       display: flex;
       flex-direction: row;
       justify-content: start;
-      align-items: start;
+      align-items: stretch;
       gap: 25px;
 
       margin-top: 5vh;
 
       & > div {
-        border: solid 2px var(--light-hr);
-        border-radius: 25px;
+        border: solid 2px var(--light-cool);
+        border-radius: 10px;
         padding: 15px 25px;
-      }
-
-      h2 {
-        color: var(--text-heavy);
-        font-family: "Inter", sans-serif;
-        font-weight: 500;
-        font-size: 1.5em;
-        margin-bottom: 15px;
       }
 
       .options-side {
@@ -46,21 +51,63 @@
         }
 
         .select-container {
-          label {
-            font-family: "Public Sans", sans-serif;
-            font-weight: 600;
-            color: var(--text-light);
-          }
-
           & > * {
             display: block;
+          }
+        }
+
+        label {
+          font-family: "Public Sans", sans-serif;
+          font-weight: 600;
+          color: var(--text-light);
+        }
+
+        .sections-container {
+          margin-top: 15px;
+
+          .checkbox-container {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            flex-wrap: wrap;
+
+            & > * {
+              width: 40%;
+            }
           }
         }
       }
 
       .chosen-side {
         flex: 1;
+
+        p {
+          color: var(--text-shallow);
+          font-family: "Inter", sans-serif;
+        }
+
+        p.no-projects {
+          text-align: center;
+          padding-top: 25px;
+          font-size: 1.2em;
+          padding-bottom: 15px;
+        }
+
+        p.project-counter {
+          font-size: 1.1em;
+          margin-top: 35px;
+        }
       }
+    }
+
+    .projects-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: start;
+      gap: 25px;
+
+      width: 100%;
     }
   }
 }

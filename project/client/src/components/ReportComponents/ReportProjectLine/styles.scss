@@ -1,0 +1,80 @@
+.report-project-line {
+  background-color: var(--secondary-subtle);
+  width: 100%;
+  padding: 15px 25px;
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 10px;
+  box-shadow:
+    0 0 10px var(--light-shade),
+    0 0 3px var(--light-shade);
+
+  display: flex;
+  justify-content: start;
+  align-items: center;
+
+  padding-left: 15px;
+  gap: 15px;
+
+  h3 {
+    color: var(--text-heavy);
+    font-family: "Public Sans", sans-serif;
+    font-weight: 700;
+    font-size: 1.4em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-family: "Inter", sans-serif;
+    color: var(--text-light);
+
+    max-width: 80%;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &.participants {
+      font-family: "Roboto", sans-serif;
+      color: var(--text-heavy);
+      margin-top: 10px;
+    }
+  }
+
+  .status-label {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 5px 15px;
+
+    border: solid 2px;
+    font-family: "Alfa Slab One", serif;
+    color: var(--light-fresh);
+    letter-spacing: 1px;
+    border-bottom-left-radius: 10px;
+
+    &.ended {
+      border-color: var(--secondary);
+      background-color: var(--secondary);
+    }
+
+    &.cancelled {
+      border-color: var(--button-red);
+      background-color: var(--button-red);
+    }
+  }
+
+  .date {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+
+    text-wrap: nowrap;
+    font-family: "Inter", sans-serif;
+    color: var(--text-heavy);
+  }
+}
