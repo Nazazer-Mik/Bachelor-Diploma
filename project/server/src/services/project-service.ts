@@ -23,6 +23,7 @@ import ScheduleService from "./schedule-service";
 import VoteService from "./vote-service";
 import PDFDocument from "pdfkit";
 import PDFService from "./pdf-service";
+import ReportingService from "./reporting-service";
 
 class ProjectService {
   // Converting DB status format to the frontend format
@@ -340,71 +341,26 @@ class ProjectService {
 
     // General Project Information
     if (params.overview === "true") {
-      const overview = await ProjectModel.getOne(Number(params.id));
-      PDFService.writeOverview(
-        doc,
-        overview.name,
-        overview.description,
-        overview.creation_date as Date,
-        overview.start_date,
-        overview.deadline_date
-      );
-
-      if (params.reportType === "full") {
-        const owner = (await UserModel.getById(overview.owner_fk as string))[0];
-        PDFService.addOwnerLine(doc, `${owner.first_name} ${owner.last_name}`);
-      }
-
-      PDFService.addSeparationLine(doc);
+      await ReportingService.processOverview(doc, params.id, params.reportType);
     }
 
     // List of partiicpants with weights and voting status
     if (params.participants === "true") {
-      const participantsRaw = await ProjectModel.getParticipantsReport(
-        params.id
+      await ReportingService.processParticipants(
+        doc,
+        params.id,
+        params.reportType
       );
-      const userWeights = await ProjectService.getUserCoefs(params.id);
-      const participants = participantsRaw
-        .map((p) => ({
-          ...p,
-          weight: userWeights.filter((u) => u.id === p.id)[0].weight,
-        }))
-        .sort((a, b) => b.weight - a.weight);
-
-      PDFService.addParticipants(doc, participants);
-
-      if (params.reportType === "full") {
-        const matchingProject = (await ProjectModel.getProjectsEnded("")).find(
-          (p) => p.id === params.id
-        );
-
-        const totalParticipants = matchingProject?.participants;
-        PDFService.writeTotalParticipants(doc, totalParticipants);
-      }
-
-      PDFService.addSeparationLine(doc);
     }
 
     // List of project options
     if (params.options === "true") {
-      const options = await ProjectModel.getAllOptions(params.id);
-      PDFService.writeOptions(doc, options);
-      PDFService.addSeparationLine(doc);
+      await ReportingService.processOptions(doc, params.id);
     }
 
     // List of options with titles only and % results
     if (params.results === "true") {
-      const userWeights = await ProjectService.getUserCoefs(params.id);
-      const results = await ProjectService.calculateOptions(
-        params.id,
-        userWeights
-      );
-      const resultsPercents = (
-        await ProjectService.convertOptionsToPercents(results)
-      ).sort((a, b) => b.score - a.score);
-
-      PDFService.writeResults(doc, resultsPercents);
-      PDFService.addSeparationLine(doc);
+      await ReportingService.processResults(doc, params.id);
     }
 
     doc.end();
