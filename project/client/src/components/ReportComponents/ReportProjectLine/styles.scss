@@ -17,6 +17,15 @@
   padding-left: 15px;
   gap: 15px;
 
+  user-select: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &.checked {
+    background-color: var(--secondary);
+    filter: brightness(120%);
+  }
+
   h3 {
     color: var(--text-heavy);
     font-family: "Public Sans", sans-serif;

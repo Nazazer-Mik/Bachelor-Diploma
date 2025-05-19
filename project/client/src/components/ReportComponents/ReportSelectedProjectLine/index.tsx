@@ -3,13 +3,14 @@ import "./styles.scss";
 
 interface Props {
   title: string;
+  onClick: () => void;
 }
 
-export default function ReportSelectedProjectLine({ title }: Props) {
+export default function ReportSelectedProjectLine({ title, onClick }: Props) {
   return (
     <div className="report-selected-project">
       <p>{title}</p>
-      <RxCross2 />
+      <RxCross2 onClick={onClick} />
     </div>
   );
 }

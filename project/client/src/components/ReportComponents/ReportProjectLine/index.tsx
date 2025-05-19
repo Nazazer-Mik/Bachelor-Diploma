@@ -1,4 +1,4 @@
-import { Checkbox, createTheme, ThemeProvider } from "@mui/material";
+import { Checkbox } from "@mui/material";
 import "./styles.scss";
 import DateExtended from "../../../ModifiedClasses/DateExtended";
 
@@ -7,6 +7,8 @@ interface Props {
   description: string;
   completedOn: Date;
   participants: number;
+  checked: boolean;
+  onClick: () => void;
 }
 
 export default function ReportProjectLine({
@@ -14,20 +16,21 @@ export default function ReportProjectLine({
   description,
   completedOn,
   participants,
+  checked,
+  onClick,
 }: Props) {
-  const theme = createTheme({
-    palette: {
-      primary: {
-        main: "#2d3142",
-      },
-    },
-  });
-
   return (
-    <div className="report-project-line">
-      <ThemeProvider theme={theme}>
-        <Checkbox />
-      </ThemeProvider>
+    <div
+      className={`report-project-line ${checked ? "checked" : ""}`}
+      onClick={onClick}
+    >
+      <Checkbox
+        checked={checked}
+        onChange={(e) => {
+          e.stopPropagation();
+          onClick();
+        }}
+      />
       <div className="main-info">
         <h3>{title}</h3>
         <p>{description}</p>

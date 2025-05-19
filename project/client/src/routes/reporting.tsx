@@ -36,7 +36,28 @@ function RouteComponent() {
   }
 
   const [projects, setProjects] = useState<ReportingProject[]>([]);
-  const [selectedProjects, setSelectedprojects] = useState<number[]>([]);
+  const [selectedProjects, setSelectedProjects] = useState<number[]>([]);
+
+  const toggleProjectSelection = (id: number) => {
+    if (selectedProjects.includes(id)) {
+      setSelectedProjects(selectedProjects.filter((s) => s !== id));
+    } else {
+      setSelectedProjects([...selectedProjects, id]);
+    }
+  };
+
+  const generateSelectedProjects = () => {
+    return selectedProjects.map((id) => {
+      const title = projects.filter((p) => p.id === id)[0].name;
+      return (
+        <ReportSelectedProjectLine
+          key={id}
+          title={title}
+          onClick={() => toggleProjectSelection(id)}
+        />
+      );
+    });
+  };
 
   const fetchProjects = async (searchStr: string) => {
     const projectsFetched = (
@@ -59,6 +80,14 @@ function RouteComponent() {
     palette: {
       primary: {
         main: "#49c6e5",
+      },
+    },
+  });
+
+  const checkboxProjectTheme = createTheme({
+    palette: {
+      primary: {
+        main: "#2d3142",
       },
     },
   });
@@ -127,30 +156,39 @@ function RouteComponent() {
             </div>
             <div className="chosen-side">
               <h2>Selected Projects</h2>
-              {/* <p className="no-projects">No projects selected</p> */}
-              <ReportSelectedProjectLine title="Lorem Ipsum AI Project" />
-              <ReportSelectedProjectLine title="Lorem Ipsum ABC Project" />
-              <p className="project-counter">{0} project(s) selected</p>
+              {selectedProjects.length ? (
+                generateSelectedProjects()
+              ) : (
+                <p className="no-projects">No projects selected</p>
+              )}
+              <p className="project-counter">
+                {selectedProjects.length} project(s) selected
+              </p>
             </div>
           </div>
 
           <h2 className="completed">Completed Projects</h2>
 
-          <div className="projects-container">
-            <PlaceholderWrapper
-              itemName="completed projects"
-              contentArray={projects}
-            >
-              {projects.map((p) => (
-                <ReportProjectLine
-                  title={p.name}
-                  description={p.description}
-                  completedOn={p.deadline_date}
-                  participants={p.participants}
-                />
-              ))}
-            </PlaceholderWrapper>
-          </div>
+          <ThemeProvider theme={checkboxProjectTheme}>
+            <div className="projects-container">
+              <PlaceholderWrapper
+                itemName="completed projects"
+                contentArray={projects}
+              >
+                {projects.map((p) => (
+                  <ReportProjectLine
+                    key={p.id}
+                    title={p.name}
+                    description={p.description}
+                    completedOn={p.deadline_date}
+                    participants={p.participants}
+                    checked={selectedProjects.includes(p.id)}
+                    onClick={() => toggleProjectSelection(p.id)}
+                  />
+                ))}
+              </PlaceholderWrapper>
+            </div>
+          </ThemeProvider>
         </div>
       </ThemeProvider>
     </div>
