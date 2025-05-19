@@ -3,6 +3,7 @@ import * as nodemailer from "nodemailer";
 import fs from "fs";
 import { SafeUser } from "../dtos/userDTO";
 import GenerateWelcomeEmail from "./MailServiceTemplates/welcome-email";
+import GenerateSupportEmail from "./MailServiceTemplates/support-email";
 
 export default class MailService {
   readonly #CREDENTIALS_PATH = "credentials.apps.googleusercontent.com.json";
@@ -60,21 +61,7 @@ export default class MailService {
       to: process.env.SUPPORT_ADDRESS,
       subject: `Take-A-Vote SUPPORT: ${subject}`,
       text: body,
-      html: `<div style="width: 75%; text-align: center; background-color: #C9C9CA; color: white; border-radius: 20px;">
-                <h1 style="background-color: #00BD9D; padding: 25px;font-family: Arial, sans-serif;">Take-A-Vote Support Request</h1>
-                <p style="text-align: left; margin-top: 25px; padding: 50px; font-family: Verdana, sans-serif; font-weight: semi-bold; font-size: 1.1rem; color: black;">
-                	${body}
-                  <br/>
-                  </p>
-                  <hr/>
-                  <p style="text-align: left; margin-top: 25px; padding: 50px; font-family: Verdana, sans-serif; font-weight: semi-bold; font-size: 1.1rem; color: black;">
-                  <br/>
-                  <b>User name:</b> ${userData.firstName} ${userData.lastName}<br/>
-                  <b>Email address:</b> ${userData.email}<br/>
-                  <b>Role:</b> ${userData.role}<br/>
-                  <b>Request urgent:</b> ${urgent}<br/>
-                </p>
-              </div>`,
+      html: GenerateSupportEmail(userData, subject, body, urgent),
     };
 
     await transport.sendMail(mailOptions);
