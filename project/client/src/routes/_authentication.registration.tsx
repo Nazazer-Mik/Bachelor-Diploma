@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { AxiosError } from "axios";
 import { SiTicktick } from "react-icons/si";
 import useAuthStore from "../store/authStore";
+import PasswordEye from "../components/PasswordEye";
 
 async function fetchOrganizations() {
   return (await $api.get("organizations")).data;
@@ -35,6 +36,7 @@ function RouteComponent() {
   const { register, handleSubmit } = useForm<registrationFieldInputs>();
   const [error, setError] = useState("");
   const registration = useAuthStore((state) => state.register);
+  const [showPassword, setShowPassword] = useState(false);
 
   const showOrgs = () =>
     dataLoaded.organizations.map((o) => <option key={o.id}>{o.name}</option>);
@@ -71,12 +73,15 @@ function RouteComponent() {
               maxLength={50}
               {...register("email")}
             />
-            <input
-              type="password"
-              placeholder="Password"
-              maxLength={25}
-              {...register("password")}
-            />
+            <div className="password-input-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                placeholder="Password"
+                maxLength={25}
+                {...register("password")}
+              />
+              <PasswordEye open={showPassword} setOpen={setShowPassword} />
+            </div>
           </div>
 
           <div

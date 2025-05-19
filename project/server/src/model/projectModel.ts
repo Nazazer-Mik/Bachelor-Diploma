@@ -18,6 +18,16 @@ export interface Project {
   owner?: string;
 }
 
+export interface ReportParams {
+  ids: string[];
+  reportType: "full" | "shallow";
+  reportFormat: "pdf" | "excel";
+  overview: boolean;
+  options: boolean;
+  participants: boolean;
+  results: boolean;
+}
+
 export interface ProjectDB {
   id: string;
   name: string;

@@ -27,11 +27,12 @@ function RouteComponent() {
 
   const processLogin = async (data: Inputs) => {
     const result = await login(data.email, data.password);
-    setError(result);
 
     if (result === "success") {
       await navigate({ to: "/" });
     }
+
+    setError(result);
   };
 
   return (

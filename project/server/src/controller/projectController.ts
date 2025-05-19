@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import ProjectModel, {
   MemberData,
   Project,
+  ReportParams,
   SimpleEntity,
 } from "../model/projectModel";
 import ValidationError from "../exceptions/validation-error";
@@ -14,7 +15,6 @@ import PageDTO from "../dtos/pageDTO";
 import ProjectService from "../services/project-service";
 import UserWeightsModel from "../model/userWeightsModel";
 import VotesModel from "../model/votesModel";
-import PDFDocument from "pdfkit";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -560,38 +560,9 @@ export default class ProjectController {
     res: Response,
     next: NextFunction
   ) {
-    interface ReportParams {
-      ids: string[];
-      reportType: "full" | "shallow";
-      reportFormat: "pdf" | "excel";
-      overview: boolean;
-      options: boolean;
-      participants: boolean;
-      results: boolean;
-    }
-
     try {
       const params = req.query as unknown as ReportParams;
-
-      console.log(params);
-
-      res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
-
-      // -------------------------------------------------------------
-      const doc = new PDFDocument({
-        autoFirstPage: true,
-        size: "A4",
-        layout: "portrait",
-        // font: "Open Sans",
-      });
-
-      doc.pipe(res);
-
-      doc.text("Hello world");
-
-      doc.end();
-      // -------------------------------------------------------------
+      ProjectService.generateFiles(res, params);
     } catch (e) {
       next(e);
     }

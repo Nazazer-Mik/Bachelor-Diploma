@@ -1,3 +1,4 @@
+import { Response } from "express";
 import { CronJobs } from "..";
 import PageDTO from "../dtos/pageDTO";
 import { SafeUser } from "../dtos/userDTO";
@@ -10,6 +11,7 @@ import ProjectModel, {
   ProjectDB,
   ProjectOption,
   ProjectStatusDB,
+  ReportParams,
   SimpleEntity,
   UserWeight,
 } from "../model/projectModel";
@@ -19,6 +21,7 @@ import VotesModel from "../model/votesModel";
 import DateUtils from "../utils/date";
 import ScheduleService from "./schedule-service";
 import VoteService from "./vote-service";
+import PDFDocument from "pdfkit";
 
 class ProjectService {
   // Converting DB status format to the frontend format
@@ -317,6 +320,26 @@ class ProjectService {
     // } else {
     return optionsSorted[0].title;
     // }
+  }
+
+  static async generateFiles(res: Response, params: ReportParams) {
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
+
+    for (const projectId of params.ids) {
+      const doc = new PDFDocument({
+        autoFirstPage: true,
+        size: "A4",
+        layout: "portrait",
+        // font: "Open Sans",
+      });
+
+      doc.pipe(res);
+
+      doc.text("Hello world");
+
+      doc.end();
+    }
   }
 }
 
