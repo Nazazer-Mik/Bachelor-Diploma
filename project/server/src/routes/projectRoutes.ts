@@ -7,7 +7,7 @@ router.get("/", ProjectController.getAllCurrentProjects);
 router.post("/", ProjectController.createProject);
 router.get("/archived", ProjectController.getArchivedProjects);
 router.get("/reporting", ProjectController.getProjectsForReports);
-router.get("/reporting/generate", ProjectController.generateReports);
+router.get("/reporting/generate", ProjectController.generateReport);
 router.get("/:id", ProjectController.getProjectById);
 router.delete("/:id", ProjectController.deleteProject);
 router.post("/:id/publish", ProjectController.publishProject);

@@ -87,16 +87,18 @@ function RouteComponent() {
 
   const generateReport = async (options: ReportFormOptions) => {
     if (selectedProjects.length) {
-      const res = await $api.get("/projects/reporting/generate", {
-        params: {
-          ids: selectedProjects,
-          ...options,
-        },
+      for (const id of selectedProjects) {
+        const res = await $api.get("/projects/reporting/generate", {
+          params: {
+            id: Number(id),
+            ...options,
+          },
 
-        responseType: "blob",
-      });
+          responseType: "blob",
+        });
 
-      await DownloadService.downloadFile(res.data);
+        await DownloadService.downloadFile(res.data);
+      }
     } else {
       showPopup("Please select projects first.", "error", "dark");
     }

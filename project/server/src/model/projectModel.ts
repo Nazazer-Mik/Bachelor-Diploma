@@ -19,7 +19,7 @@ export interface Project {
 }
 
 export interface ReportParams {
-  ids: string[];
+  id: number;
   reportType: "full" | "shallow";
   reportFormat: "pdf" | "excel";
   overview: boolean;
@@ -63,6 +63,14 @@ export interface ProjectOption {
   description: string;
   project_id_fk?: number;
   score?: number;
+}
+
+export interface ParticipantsReport {
+  id: number;
+  name: string;
+  role: string;
+  weights_submitted: string;
+  votes_submitted: string;
 }
 
 export default class ProjectModel {
@@ -458,6 +466,29 @@ export default class ProjectModel {
       WHERE status = 'ended' AND name ILIKE '%' || $1 || '%'
       GROUP BY id;`,
         [search]
+      )
+    ).rows;
+  }
+
+  static async getParticipantsReport(
+    projectId: number
+  ): Promise<ParticipantsReport[]> {
+    return (
+      await pool.query(
+        `SELECT user_id_fk AS id, u.first_name || ' ' || u.last_name AS name,
+      u.role AS role,
+      CASE 
+        WHEN weights_submitted THEN 'Yes' 
+        ELSE 'No' 
+      END AS weights_submitted,
+      CASE 
+        WHEN votes_submitted THEN 'Yes' 
+        ELSE 'No' 
+      END AS votes_submitted
+      FROM project_participants
+      INNER JOIN users u ON u.id = user_id_fk
+      WHERE project_id_fk = $1;`,
+        [projectId]
       )
     ).rows;
   }

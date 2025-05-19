@@ -322,24 +322,60 @@ class ProjectService {
     // }
   }
 
-  static async generateFiles(res: Response, params: ReportParams) {
+  static async generateFile(res: Response, params: ReportParams) {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
 
-    for (const projectId of params.ids) {
-      const doc = new PDFDocument({
-        autoFirstPage: true,
-        size: "A4",
-        layout: "portrait",
-        // font: "Open Sans",
-      });
+    const doc = new PDFDocument({
+      autoFirstPage: true,
+      size: "A4",
+      layout: "portrait",
+      // font: "Open Sans",
+    });
+    doc.pipe(res);
 
-      doc.pipe(res);
+    if (params.overview) {
+      const overview = await ProjectModel.getOne(Number(params.id));
 
-      doc.text("Hello world");
-
-      doc.end();
+      if (params.reportType === "full") {
+        const owner = await UserModel.getById(overview.owner_fk as string);
+      }
     }
+
+    if (params.participants) {
+      const participantsRaw = await ProjectModel.getParticipantsReport(
+        params.id
+      );
+      const userWeights = await ProjectService.getUserCoefs(params.id);
+      const participants = participantsRaw.map((p) => ({
+        ...p,
+        weight: userWeights.filter((u) => u.id === p.id)[0].weight,
+      }));
+
+      if (params.reportType === "full") {
+        const matchingProject = (await ProjectModel.getProjectsEnded("")).find(
+          (p) => p.id === params.id
+        );
+
+        const totalParticipants = matchingProject?.participants;
+      }
+    }
+
+    if (params.options) {
+      const options = await ProjectModel.getAllOptions(params.id);
+    }
+
+    if (params.results) {
+      const userWeights = await ProjectService.getUserCoefs(params.id);
+      const results = await ProjectService.calculateOptions(
+        params.id,
+        userWeights
+      );
+    }
+
+    doc.text(String(params.id));
+
+    doc.end();
   }
 }
 

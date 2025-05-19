@@ -555,14 +555,14 @@ export default class ProjectController {
     }
   }
 
-  static async generateReports(
+  static async generateReport(
     req: AuthRequest,
     res: Response,
     next: NextFunction
   ) {
     try {
       const params = req.query as unknown as ReportParams;
-      ProjectService.generateFiles(res, params);
+      ProjectService.generateFile(res, params);
     } catch (e) {
       next(e);
     }
