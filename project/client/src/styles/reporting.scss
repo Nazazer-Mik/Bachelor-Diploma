@@ -3,6 +3,25 @@
   min-height: 100vh;
   background-color: var(--light-fresh);
 
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    button {
+      box-shadow:
+        0 0 10px var(--light-shade),
+        0 0 3px var(--light-shade);
+
+      &:hover {
+        box-shadow:
+          0 0 15px var(--light-shade),
+          0 0 10px var(--light-shade),
+          0 0 5px var(--light-shade);
+      }
+    }
+  }
+
   .reporting-content {
     padding: 5vh 5vw;
 

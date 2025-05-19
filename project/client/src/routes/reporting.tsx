@@ -17,6 +17,10 @@ import $api from "../http/axios-client";
 import { IProject } from "../models/project";
 import PlaceholderWrapper from "../components/PlaceholderWrapper";
 import { useDebounce } from "@uidotdev/usehooks";
+import TableButton from "../components/TableButton";
+import { FiDownload } from "react-icons/fi";
+import { usePopup } from "../CustomHooks/ModalPopup";
+import { useForm } from "react-hook-form";
 
 export const Route = createFileRoute("/reporting")({
   component: RouteComponent,
@@ -28,6 +32,7 @@ function RouteComponent() {
   const [reportType, setReportType] = useState<string>("shallow");
   const [reportFormat, setReportFormat] = useState<string>("pdf");
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
+  const { showPopup } = usePopup();
 
   interface ReportingProject
     extends Omit<IProject, "status" | "deadline_date"> {
@@ -66,9 +71,27 @@ function RouteComponent() {
     setProjects(projectsFetched);
   };
 
+  type ReportFormOptions = {
+    reportType: "full" | "partial";
+    overview: boolean;
+    participants: boolean;
+    options: boolean;
+    results: boolean;
+  };
+
+  const { register, handleSubmit, reset } = useForm<ReportFormOptions>();
+
   useEffect(() => {
     fetchProjects(searchDebounced);
   }, [searchDebounced]);
+
+  const generateReport = (options: ReportFormOptions) => {
+    if (selectedProjects.length) {
+      console.log(options);
+    } else {
+      showPopup("Please select projects first.", "error", "dark");
+    }
+  };
 
   const theme = createTheme({
     palette: {
@@ -97,7 +120,16 @@ function RouteComponent() {
       <ThemeProvider theme={theme}>
         <TopBar search={search} setSearch={setSearch} color="main" />
         <div className="reporting-content">
-          <h1>Project Reports</h1>
+          <div className="header-container">
+            <h1>Project Reports </h1>
+            <TableButton
+              innerText="Generate Report"
+              svgPosition="left"
+              innerIcon={<FiDownload />}
+              onClick={handleSubmit(generateReport)}
+            />
+          </div>
+
           <div className="options-container">
             <div className="options-side">
               <h2>Report Configuration</h2>
@@ -120,12 +152,14 @@ function RouteComponent() {
                   <label htmlFor="select-report-format">Report Format</label>
                   <Select
                     id="select-report-format"
-                    value={reportFormat}
-                    onChange={(e) => setReportFormat(e.target.value)}
                     sx={{ width: "20vw" }}
+                    {...register("reportType")}
+                    defaultValue={"pdf"}
                   >
                     <MenuItem value={"pdf"}>PDF Document</MenuItem>
-                    <MenuItem value={"excel"}>Excel Spreadsheet</MenuItem>
+                    <MenuItem value={"excel"} disabled>
+                      Excel Spreadsheet
+                    </MenuItem>
                   </Select>
                 </div>
               </div>
@@ -135,19 +169,30 @@ function RouteComponent() {
                 <ThemeProvider theme={checkboxTheme}>
                   <div className="checkbox-container">
                     <FormControlLabel
-                      control={<Checkbox defaultChecked />}
+                      control={
+                        <Checkbox defaultChecked {...register("overview")} />
+                      }
                       label="Project Overview"
                     />
                     <FormControlLabel
-                      control={<Checkbox defaultChecked />}
+                      control={
+                        <Checkbox defaultChecked {...register("options")} />
+                      }
                       label="Project Options"
                     />
                     <FormControlLabel
-                      control={<Checkbox defaultChecked />}
+                      control={
+                        <Checkbox
+                          defaultChecked
+                          {...register("participants")}
+                        />
+                      }
                       label="Participants"
                     />
                     <FormControlLabel
-                      control={<Checkbox defaultChecked />}
+                      control={
+                        <Checkbox defaultChecked {...register("results")} />
+                      }
                       label="Results"
                     />
                   </div>
