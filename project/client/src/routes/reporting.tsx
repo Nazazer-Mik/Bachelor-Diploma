@@ -21,6 +21,7 @@ import TableButton from "../components/TableButton";
 import { FiDownload } from "react-icons/fi";
 import { usePopup } from "../CustomHooks/ModalPopup";
 import { useForm } from "react-hook-form";
+import DownloadService from "../services/download-service";
 
 export const Route = createFileRoute("/reporting")({
   component: RouteComponent,
@@ -29,8 +30,6 @@ export const Route = createFileRoute("/reporting")({
 function RouteComponent() {
   const [search, setSearch] = useState("");
   const searchDebounced = useDebounce(search, 300);
-  const [reportType, setReportType] = useState<string>("shallow");
-  const [reportFormat, setReportFormat] = useState<string>("pdf");
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
   const { showPopup } = usePopup();
 
@@ -73,6 +72,7 @@ function RouteComponent() {
 
   type ReportFormOptions = {
     reportType: "full" | "partial";
+    reportFormat: "pdf" | "excel";
     overview: boolean;
     participants: boolean;
     options: boolean;
@@ -85,9 +85,18 @@ function RouteComponent() {
     fetchProjects(searchDebounced);
   }, [searchDebounced]);
 
-  const generateReport = (options: ReportFormOptions) => {
+  const generateReport = async (options: ReportFormOptions) => {
     if (selectedProjects.length) {
-      console.log(options);
+      const res = await $api.get("/projects/reporting/generate", {
+        params: {
+          ids: selectedProjects,
+          ...options,
+        },
+
+        responseType: "blob",
+      });
+
+      await DownloadService.downloadFile(res.data);
     } else {
       showPopup("Please select projects first.", "error", "dark");
     }
@@ -139,9 +148,9 @@ function RouteComponent() {
                   <label htmlFor="select-report-type">Report Type</label>
                   <Select
                     id="select-report-type"
-                    value={reportType}
-                    onChange={(e) => setReportType(e.target.value)}
                     sx={{ width: "20vw" }}
+                    {...register("reportType")}
+                    defaultValue={"shallow"}
                   >
                     <MenuItem value={"shallow"}>Summary Report</MenuItem>
                     <MenuItem value={"full"}>Full Report</MenuItem>
@@ -153,7 +162,7 @@ function RouteComponent() {
                   <Select
                     id="select-report-format"
                     sx={{ width: "20vw" }}
-                    {...register("reportType")}
+                    {...register("reportFormat")}
                     defaultValue={"pdf"}
                   >
                     <MenuItem value={"pdf"}>PDF Document</MenuItem>

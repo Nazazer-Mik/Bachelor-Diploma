@@ -14,6 +14,7 @@ import PageDTO from "../dtos/pageDTO";
 import ProjectService from "../services/project-service";
 import UserWeightsModel from "../model/userWeightsModel";
 import VotesModel from "../model/votesModel";
+import PDFDocument from "pdfkit";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -549,6 +550,48 @@ export default class ProjectController {
       const search = req.query.search as string;
       const projects = await ProjectModel.getProjectsEnded(search);
       res.status(200).json(projects);
+    } catch (e) {
+      next(e);
+    }
+  }
+
+  static async generateReports(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    interface ReportParams {
+      ids: string[];
+      reportType: "full" | "shallow";
+      reportFormat: "pdf" | "excel";
+      overview: boolean;
+      options: boolean;
+      participants: boolean;
+      results: boolean;
+    }
+
+    try {
+      const params = req.query as unknown as ReportParams;
+
+      console.log(params);
+
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
+
+      // -------------------------------------------------------------
+      const doc = new PDFDocument({
+        autoFirstPage: true,
+        size: "A4",
+        layout: "portrait",
+        // font: "Open Sans",
+      });
+
+      doc.pipe(res);
+
+      doc.text("Hello world");
+
+      doc.end();
+      // -------------------------------------------------------------
     } catch (e) {
       next(e);
     }
