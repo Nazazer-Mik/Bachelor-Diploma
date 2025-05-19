@@ -22,6 +22,7 @@ import DateUtils from "../utils/date";
 import ScheduleService from "./schedule-service";
 import VoteService from "./vote-service";
 import PDFDocument from "pdfkit";
+import PDFService from "./pdf-service";
 
 class ProjectService {
   // Converting DB status format to the frontend format
@@ -330,27 +331,47 @@ class ProjectService {
       autoFirstPage: true,
       size: "A4",
       layout: "portrait",
+      margin: 50,
       // font: "Open Sans",
     });
     doc.pipe(res);
 
-    if (params.overview) {
+    PDFService.writeHeader(doc);
+
+    // General Project Information
+    if (params.overview === "true") {
       const overview = await ProjectModel.getOne(Number(params.id));
+      PDFService.writeOverview(
+        doc,
+        overview.name,
+        overview.description,
+        overview.creation_date as Date,
+        overview.start_date,
+        overview.deadline_date
+      );
 
       if (params.reportType === "full") {
-        const owner = await UserModel.getById(overview.owner_fk as string);
+        const owner = (await UserModel.getById(overview.owner_fk as string))[0];
+        PDFService.addOwnerLine(doc, `${owner.first_name} ${owner.last_name}`);
       }
+
+      PDFService.addSeparationLine(doc);
     }
 
-    if (params.participants) {
+    // List of partiicpants with weights and voting status
+    if (params.participants === "true") {
       const participantsRaw = await ProjectModel.getParticipantsReport(
         params.id
       );
       const userWeights = await ProjectService.getUserCoefs(params.id);
-      const participants = participantsRaw.map((p) => ({
-        ...p,
-        weight: userWeights.filter((u) => u.id === p.id)[0].weight,
-      }));
+      const participants = participantsRaw
+        .map((p) => ({
+          ...p,
+          weight: userWeights.filter((u) => u.id === p.id)[0].weight,
+        }))
+        .sort((a, b) => b.weight - a.weight);
+
+      PDFService.addParticipants(doc, participants);
 
       if (params.reportType === "full") {
         const matchingProject = (await ProjectModel.getProjectsEnded("")).find(
@@ -358,22 +379,33 @@ class ProjectService {
         );
 
         const totalParticipants = matchingProject?.participants;
+        PDFService.writeTotalParticipants(doc, totalParticipants);
       }
+
+      PDFService.addSeparationLine(doc);
     }
 
-    if (params.options) {
+    // List of project options
+    if (params.options === "true") {
       const options = await ProjectModel.getAllOptions(params.id);
+      PDFService.writeOptions(doc, options);
+      PDFService.addSeparationLine(doc);
     }
 
-    if (params.results) {
+    // List of options with titles only and % results
+    if (params.results === "true") {
       const userWeights = await ProjectService.getUserCoefs(params.id);
       const results = await ProjectService.calculateOptions(
         params.id,
         userWeights
       );
-    }
+      const resultsPercents = (
+        await ProjectService.convertOptionsToPercents(results)
+      ).sort((a, b) => b.score - a.score);
 
-    doc.text(String(params.id));
+      PDFService.writeResults(doc, resultsPercents);
+      PDFService.addSeparationLine(doc);
+    }
 
     doc.end();
   }

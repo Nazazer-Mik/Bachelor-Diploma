@@ -22,10 +22,10 @@ export interface ReportParams {
   id: number;
   reportType: "full" | "shallow";
   reportFormat: "pdf" | "excel";
-  overview: boolean;
-  options: boolean;
-  participants: boolean;
-  results: boolean;
+  overview: string;
+  options: string;
+  participants: string;
+  results: string;
 }
 
 export interface ProjectDB {
