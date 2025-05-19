@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "../styles/reporting.scss";
 import TopBar from "../components/TopBar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Checkbox,
   createTheme,
@@ -13,6 +13,8 @@ import {
 import useSettingsStore from "../store/settingsStore";
 import ReportProjectLine from "../components/ReportComponents/ReportProjectLine";
 import ReportSelectedProjectLine from "../components/ReportComponents/ReportSelectedProjectLine";
+import $api from "../http/axios-client";
+import { IProject } from "../models/project";
 
 export const Route = createFileRoute("/reporting")({
   component: RouteComponent,
@@ -23,6 +25,24 @@ function RouteComponent() {
   const [reportType, setReportType] = useState<string>("shallow");
   const [reportFormat, setReportFormat] = useState<string>("pdf");
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
+
+  interface ReportingProject
+    extends Omit<IProject, "status" | "deadline_date"> {
+    deadline_date: Date;
+    participants: number;
+  }
+
+  const [projects, setProjects] = useState<ReportingProject[]>([]);
+  const [selectedProjects, setSelectedprojects] = useState<number[]>([]);
+
+  const fetchProjects = async () => {
+    const projectsFetched = (await $api.get("/projects/reporting")).data;
+    setProjects(projectsFetched);
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
 
   const theme = createTheme({
     palette: {
@@ -112,21 +132,14 @@ function RouteComponent() {
           <h2 className="completed">Completed Projects</h2>
 
           <div className="projects-container">
-            <ReportProjectLine
-              title="Lorem Ipsum AI Project"
-              description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
-              completedOn={new Date()}
-              participants={14}
-              status="ended"
-            />
-
-            <ReportProjectLine
-              title="Lorem Ipsum AI Project"
-              description="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
-              completedOn={new Date()}
-              participants={14}
-              status="cancelled"
-            />
+            {projects.map((p) => (
+              <ReportProjectLine
+                title={p.name}
+                description={p.description}
+                completedOn={p.deadline_date}
+                participants={p.participants}
+              />
+            ))}
           </div>
         </div>
       </ThemeProvider>

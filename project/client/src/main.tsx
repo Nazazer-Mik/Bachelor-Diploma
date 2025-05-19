@@ -4,7 +4,7 @@ import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import PopupProvider from "./CustomHooks/ModalPopup";
 
-import { HeroUIProvider } from "@heroui/react";
+// import { HeroUIProvider } from "@heroui/react";
 
 // Set up a Router instance
 const router = createRouter({
@@ -24,10 +24,10 @@ const rootElement = document.getElementById("app")!;
 if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
-    <HeroUIProvider>
-      <PopupProvider>
-        <RouterProvider router={router} />
-      </PopupProvider>
-    </HeroUIProvider>
+    // <HeroUIProvider>
+    <PopupProvider>
+      <RouterProvider router={router} />
+    </PopupProvider>
+    // </HeroUIProvider>
   );
 }

@@ -7,7 +7,6 @@ interface Props {
   description: string;
   completedOn: Date;
   participants: number;
-  status: string;
 }
 
 export default function ReportProjectLine({
@@ -15,7 +14,6 @@ export default function ReportProjectLine({
   description,
   completedOn,
   participants,
-  status,
 }: Props) {
   const theme = createTheme({
     palette: {
@@ -38,7 +36,6 @@ export default function ReportProjectLine({
       <div className="date">
         Completed on: {new DateExtended(completedOn).buildStringDate()}
       </div>
-      <div className={`status-label ${status}`}>{status.toUpperCase()}</div>
     </div>
   );
 }

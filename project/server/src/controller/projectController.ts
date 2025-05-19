@@ -539,4 +539,17 @@ export default class ProjectController {
       next(e);
     }
   }
+
+  static async getProjectsForReports(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
+    try {
+      const projects = await ProjectModel.getProjectsEnded();
+      res.status(200).json(projects);
+    } catch (e) {
+      next(e);
+    }
+  }
 }

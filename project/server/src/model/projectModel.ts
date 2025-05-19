@@ -439,4 +439,13 @@ export default class ProjectModel {
       GROUP BY creation_day ORDER BY creation_day;`)
     ).rows;
   }
+
+  static async getProjectsEnded() {
+    return (
+      await pool.query(`SELECT id, name, description, deadline_date, COUNT(pp.user_id_fk) AS participants FROM projects
+      INNER JOIN project_participants pp ON pp.project_id_fk = id
+      WHERE status = 'ended'
+      GROUP BY id;`)
+    ).rows;
+  }
 }
