@@ -296,7 +296,7 @@ class ProjectService {
       .reduce<number>((acc: number, val: number) => acc + val, 0);
     return options.map((o) => ({
       ...o,
-      score: Math.round((Number(o.score) / total) * 100),
+      score: Math.round((Number(o.score) / total) * 1000) / 10,
     }));
   }
 
@@ -308,7 +308,15 @@ class ProjectService {
     // Using main formula to count voices
     const options = await ProjectService.calculateOptions(projectId, userCoefs);
 
-    return options.sort((a, b) => Number(b.score) - Number(a.score))[0].title;
+    const optionsSorted = options.sort(
+      (a, b) => Number(b.score) - Number(a.score)
+    );
+
+    // if (optionsSorted[0].score === optionsSorted[1].score) {
+    // return "Draw";
+    // } else {
+    return optionsSorted[0].title;
+    // }
   }
 }
 
