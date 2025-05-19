@@ -15,6 +15,8 @@ import ReportProjectLine from "../components/ReportComponents/ReportProjectLine"
 import ReportSelectedProjectLine from "../components/ReportComponents/ReportSelectedProjectLine";
 import $api from "../http/axios-client";
 import { IProject } from "../models/project";
+import PlaceholderWrapper from "../components/PlaceholderWrapper";
+import { useDebounce } from "@uidotdev/usehooks";
 
 export const Route = createFileRoute("/reporting")({
   component: RouteComponent,
@@ -22,6 +24,7 @@ export const Route = createFileRoute("/reporting")({
 
 function RouteComponent() {
   const [search, setSearch] = useState("");
+  const searchDebounced = useDebounce(search, 300);
   const [reportType, setReportType] = useState<string>("shallow");
   const [reportFormat, setReportFormat] = useState<string>("pdf");
   const darkMode = useSettingsStore((state) => state.darkModeEnabled);
@@ -35,14 +38,16 @@ function RouteComponent() {
   const [projects, setProjects] = useState<ReportingProject[]>([]);
   const [selectedProjects, setSelectedprojects] = useState<number[]>([]);
 
-  const fetchProjects = async () => {
-    const projectsFetched = (await $api.get("/projects/reporting")).data;
+  const fetchProjects = async (searchStr: string) => {
+    const projectsFetched = (
+      await $api.get("/projects/reporting", { params: { search: searchStr } })
+    ).data;
     setProjects(projectsFetched);
   };
 
   useEffect(() => {
-    fetchProjects();
-  }, []);
+    fetchProjects(searchDebounced);
+  }, [searchDebounced]);
 
   const theme = createTheme({
     palette: {
@@ -132,14 +137,19 @@ function RouteComponent() {
           <h2 className="completed">Completed Projects</h2>
 
           <div className="projects-container">
-            {projects.map((p) => (
-              <ReportProjectLine
-                title={p.name}
-                description={p.description}
-                completedOn={p.deadline_date}
-                participants={p.participants}
-              />
-            ))}
+            <PlaceholderWrapper
+              itemName="completed projects"
+              contentArray={projects}
+            >
+              {projects.map((p) => (
+                <ReportProjectLine
+                  title={p.name}
+                  description={p.description}
+                  completedOn={p.deadline_date}
+                  participants={p.participants}
+                />
+              ))}
+            </PlaceholderWrapper>
           </div>
         </div>
       </ThemeProvider>

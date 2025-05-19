@@ -546,7 +546,8 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
-      const projects = await ProjectModel.getProjectsEnded();
+      const search = req.query.search as string;
+      const projects = await ProjectModel.getProjectsEnded(search);
       res.status(200).json(projects);
     } catch (e) {
       next(e);

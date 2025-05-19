@@ -440,12 +440,15 @@ export default class ProjectModel {
     ).rows;
   }
 
-  static async getProjectsEnded() {
+  static async getProjectsEnded(search: string) {
     return (
-      await pool.query(`SELECT id, name, description, deadline_date, COUNT(pp.user_id_fk) AS participants FROM projects
+      await pool.query(
+        `SELECT id, name, description, deadline_date, COUNT(pp.user_id_fk) AS participants FROM projects
       INNER JOIN project_participants pp ON pp.project_id_fk = id
-      WHERE status = 'ended'
-      GROUP BY id;`)
+      WHERE status = 'ended' AND name ILIKE '%' || $1 || '%'
+      GROUP BY id;`,
+        [search]
+      )
     ).rows;
   }
 }
