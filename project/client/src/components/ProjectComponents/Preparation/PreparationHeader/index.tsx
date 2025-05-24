@@ -10,7 +10,7 @@ export default function PreparationHeader({
 }: {
   project: ProjectFull | undefined;
 }) {
-  const navigate = useNavigate({ from: "/projects/incomplete/$id" });
+  const navigate = useNavigate();
 
   return (
     <div className="preparation-header">
