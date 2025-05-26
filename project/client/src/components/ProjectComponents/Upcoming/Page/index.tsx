@@ -27,13 +27,6 @@ export default function UpcomingProjectPage({ project }: Props) {
             <FaChevronLeft />
           </Link>
           <h3>Project Description</h3>
-          {project.owner && (
-            <StyledTooltip title="Cancel project">
-              <button onClick={onCancel}>
-                <TbCancel />
-              </button>
-            </StyledTooltip>
-          )}
         </div>
         <div className="middle">
           <p>
@@ -83,6 +76,13 @@ export default function UpcomingProjectPage({ project }: Props) {
           )}
         </div>
       </div>
+      {project.owner && (
+        <StyledTooltip title="Cancel project">
+          <button onClick={onCancel} className="cancel-button">
+            <TbCancel />
+          </button>
+        </StyledTooltip>
+      )}
       {cancelWindow}
     </div>
   );
