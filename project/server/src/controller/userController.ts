@@ -7,8 +7,10 @@ import DBError from "../exceptions/db-error";
 import UserService from "../services/user-service";
 
 export default class UserController {
-  static async getAll(req: Request, res: Response, next: NextFunction) {
+  static async getAll(req: AuthRequest, res: Response, next: NextFunction) {
     try {
+      const user = req.user;
+
       const { pageSize, pageNumber, sort, search } = req.query;
 
       if (!pageNumber || !pageSize) {
@@ -19,7 +21,8 @@ export default class UserController {
         Number(pageNumber),
         Number(pageSize),
         String(sort),
-        String(search)
+        String(search),
+        user?.organizationId as number
       );
 
       res.status(200).json({

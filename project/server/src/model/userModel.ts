@@ -68,7 +68,8 @@ export default class UserModel {
     pageNumber: number,
     pageSize: number,
     sort: string,
-    search: string
+    search: string,
+    organizationId: number
   ): Promise<Omit<User, "organization_fk" | "created">[]> {
     const field = sort.toLowerCase().replace(" ", "_");
 
@@ -83,8 +84,8 @@ export default class UserModel {
       ORDER BY ${order} \
       OFFSET $1 \
       LIMIT $2;`,
-      [pageSize * (pageNumber - 1), pageSize, search]
-    );
+      [pageSize * (pageNumber - 1), pageSize, search] // , organizationId
+    ); // AND organization_fk = $4 \
 
     return result.rows;
   }

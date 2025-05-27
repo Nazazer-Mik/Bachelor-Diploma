@@ -8,14 +8,17 @@ class UserService {
     pageNumber: number,
     pageSize: number,
     sort: string,
-    search: string
+    search: string,
+    organizationId: number
   ) {
     const users = await UserModel.getPagesMainData(
       pageNumber,
       pageSize,
       sort,
-      search
+      search,
+      organizationId
     );
+
     const usersConverted = users.map((u) => ({
       id: u.id,
       fullName: u.first_name + " " + u.last_name,
