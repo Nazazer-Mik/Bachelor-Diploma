@@ -121,18 +121,20 @@ export default class ProjectController {
   }
 
   static async getArchivedProjects(
-    req: Request,
+    req: AuthRequest,
     res: Response,
     next: NextFunction
   ) {
     try {
       const { search, sort, pageSize, pageNumber } = req.query;
+      const organizationId = req.user?.organizationId as number;
 
       const { projects, totalPages } = await ProjectService.getArchivedProjects(
         String(search),
         String(sort),
         Number(pageSize),
-        Number(pageNumber)
+        Number(pageNumber),
+        organizationId
       );
 
       // Adding final options (results of polls)
@@ -211,11 +213,13 @@ export default class ProjectController {
     try {
       const { projectId, userId } = await ProjectController.#getIds(req);
       const search = req.query.search as string;
+      const organizationId = req.user?.organizationId as number;
       await ProjectController.#checkUserOwner(projectId, userId);
 
       const entities = await ProjectService.getAvailableEntities(
         projectId,
-        search
+        search,
+        organizationId
       );
 
       res.status(200).json(entities);
@@ -547,8 +551,12 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
+      const organizationId = req.user?.organizationId as number;
       const search = req.query.search as string;
-      const projects = await ProjectModel.getProjectsEnded(search);
+      const projects = await ProjectModel.getProjectsEnded(
+        search,
+        organizationId
+      );
       res.status(200).json(projects);
     } catch (e) {
       next(e);
@@ -561,8 +569,9 @@ export default class ProjectController {
     next: NextFunction
   ) {
     try {
+      const organizationId = req.user?.organizationId as number;
       const params = req.query as unknown as ReportParams;
-      ProjectService.generateFile(res, params);
+      ProjectService.generateFile(res, params, organizationId);
     } catch (e) {
       next(e);
     }

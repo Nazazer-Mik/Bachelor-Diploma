@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import GroupModel from "../model/groupModel";
 import ValidationError from "../exceptions/validation-error";
-import { AuthRequest } from "../middlewares/auth-middleware";
+import { AuthFullUser, AuthRequest } from "../middlewares/auth-middleware";
 import UserModel from "../model/userModel";
 import { SafeUser } from "../dtos/userDTO";
 import PrivilegesChecker from "../services/privileges-service";
@@ -25,11 +25,14 @@ export default class GroupController {
     return userId;
   }
 
-  static async getAll(req: Request, res: Response, next: NextFunction) {
+  static async getAll(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const { search } = req.query;
 
-      const groups = await GroupService.getAll(String(search));
+      const groups = await GroupService.getAll(
+        String(search),
+        req.user?.organizationId as number
+      );
 
       res.status(200).json({
         groups,
@@ -43,14 +46,19 @@ export default class GroupController {
   static async createOne(req: AuthRequest, res: Response, next: NextFunction) {
     try {
       const { name, description } = req.body;
-      const user = req.user as SafeUser;
+      const user = req.user as AuthFullUser;
       const userId = await GroupController.#getUserId(user);
 
       if (!name || !description) {
         throw ValidationError.InvalidReqParams();
       }
 
-      await GroupService.createOne(name, description, userId);
+      await GroupService.createOne(
+        name,
+        description,
+        userId,
+        user.organizationId
+      );
 
       res.send("OK");
     } catch (e) {
@@ -74,12 +82,21 @@ export default class GroupController {
     }
   }
 
-  static async getNotMembers(req: Request, res: Response, next: NextFunction) {
+  static async getNotMembers(
+    req: AuthRequest,
+    res: Response,
+    next: NextFunction
+  ) {
     try {
       const groupId = GroupController.#getGroupId(req);
       const search = req.query.search || "";
+      const organizationId = req.user?.organizationId as number;
 
-      const users = await GroupService.getNotMembers(groupId, String(search));
+      const users = await GroupService.getNotMembers(
+        groupId,
+        String(search),
+        organizationId
+      );
 
       res.status(200).json({
         users,

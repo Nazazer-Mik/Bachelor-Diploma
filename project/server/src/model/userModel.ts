@@ -78,34 +78,37 @@ export default class UserModel {
 
     const result = await pool.query(
       `SELECT id, first_name, last_name, role, email_fk FROM users \
-      WHERE first_name ILIKE $3 || '%' \
+      WHERE (first_name ILIKE $3 || '%' \
         OR last_name ILIKE $3 || '%' \
-        OR (first_name || ' ' || last_name) ILIKE '%' || $3 || '%' \
+        OR (first_name || ' ' || last_name) ILIKE '%' || $3 || '%') \
+        AND organization_fk = $4
       ORDER BY ${order} \
       OFFSET $1 \
       LIMIT $2;`,
-      [pageSize * (pageNumber - 1), pageSize, search] // , organizationId
-    ); // AND organization_fk = $4 \
+      [pageSize * (pageNumber - 1), pageSize, search, organizationId]
+    );
 
     return result.rows;
   }
 
-  static async countTotalAmount(search: string) {
+  static async countTotalAmount(search: string, organizationId: number) {
     const result = await pool.query(
       "SELECT COUNT(id) FROM users \
-      WHERE first_name ILIKE $1 || '%' \
+      WHERE (first_name ILIKE $1 || '%' \
        OR last_name ILIKE $1 || '%' \
-       OR (first_name || ' ' || last_name) ILIKE '%' || $1 || '%';",
-      [search]
+       OR (first_name || ' ' || last_name) ILIKE '%' || $1 || '%') \
+       AND organization_fk = $2;",
+      [search, organizationId]
     );
     return result.rows[0].count;
   }
 
-  static async countUnapprovedUsers() {
+  static async countUnapprovedUsers(organizationId: number) {
     const result = await pool.query(
       `SELECT COUNT(id) FROM users \
       INNER JOIN credentials c ON c.email = email_fk
-      WHERE c.approved = FALSE;`
+      WHERE c.approved = FALSE AND organization_fk = $1;`,
+      [organizationId]
     );
     return result.rows[0].count;
   }

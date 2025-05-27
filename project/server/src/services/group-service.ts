@@ -3,8 +3,8 @@ import PrivilegesChecker from "./privileges-service";
 import CredentialsValidatorService from "./validation-service";
 
 class GroupService {
-  static async getAll(search: string) {
-    const groups = await GroupModel.getAll(String(search));
+  static async getAll(search: string, organizationId: number) {
+    const groups = await GroupModel.getAll(String(search), organizationId);
 
     const groupsRemapped = await Promise.all(
       groups.map(async (g) => {
@@ -15,8 +15,13 @@ class GroupService {
     return groupsRemapped;
   }
 
-  static async createOne(name: string, description: string, userId: number) {
-    const id = await GroupModel.createGroup(name, description);
+  static async createOne(
+    name: string,
+    description: string,
+    userId: number,
+    organizationId: number
+  ) {
+    const id = await GroupModel.createGroup(name, description, organizationId);
     await GroupModel.addMember(id, userId, true);
   }
 
@@ -50,10 +55,15 @@ class GroupService {
     };
   }
 
-  static async getNotMembers(groupId: number, search: string) {
+  static async getNotMembers(
+    groupId: number,
+    search: string,
+    organizationId: number
+  ) {
     const notGroupMembers = await GroupModel.getNotMembers(
       groupId,
-      search as string
+      search as string,
+      organizationId
     );
     return notGroupMembers;
   }

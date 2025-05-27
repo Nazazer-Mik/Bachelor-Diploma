@@ -20,6 +20,7 @@ CREATE TABLE "groups" (
 	"name" VARCHAR(255) NOT NULL,
 	"description" VARCHAR(255) NOT NULL,
 	"last_modified" TIMESTAMPTZ NOT NULL,
+	"organization_fk" BIGINT NOT NULL,
 );
 
 ALTER TABLE "groups"

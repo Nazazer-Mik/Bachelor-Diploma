@@ -31,7 +31,8 @@ class ReportingService {
   static async processParticipants(
     doc: typeof PDFDocument,
     projectId: number,
-    reportType: "full" | "shallow"
+    reportType: "full" | "shallow",
+    organizationId: number
   ) {
     const participantsRaw = await ProjectModel.getParticipantsReport(projectId);
     const userWeights = await ProjectService.getUserCoefs(projectId);
@@ -45,9 +46,9 @@ class ReportingService {
     PDFService.addParticipants(doc, participants);
 
     if (reportType === "full") {
-      const matchingProject = (await ProjectModel.getProjectsEnded("")).find(
-        (p) => p.id === projectId
-      );
+      const matchingProject = (
+        await ProjectModel.getProjectsEnded("", organizationId)
+      ).find((p) => p.id === projectId);
 
       const totalParticipants = matchingProject?.participants;
       PDFService.writeTotalParticipants(doc, totalParticipants);

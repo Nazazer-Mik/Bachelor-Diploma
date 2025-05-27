@@ -128,7 +128,8 @@ export default class ProjectModel {
     search: string,
     sort: string,
     pageSize: number,
-    pageNumber: number
+    pageNumber: number,
+    organizationId: number
   ) {
     let sortOption = "deadline_date DESC";
     if (sort === "oldest_date") {
@@ -138,32 +139,40 @@ export default class ProjectModel {
     }
 
     const result = await pool.query(
-      `SELECT id, name, description, deadline_date, status FROM projects \
-      WHERE (name ILIKE '%' || $1 || '%') AND status IN ('ended', 'cancelled') \
-      ORDER BY ${sortOption} \
-      OFFSET $2 \
+      `SELECT p.id, p.name, p.description, p.deadline_date, p.status FROM projects p
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE (p.name ILIKE '%' || $1 || '%') AND p.status IN ('ended', 'cancelled') AND u.organization_fk = $4
+      ORDER BY ${sortOption}
+      OFFSET $2
       LIMIT $3;`,
-      [search, pageSize * (pageNumber - 1), pageSize]
+      [search, pageSize * (pageNumber - 1), pageSize, organizationId]
     );
     return result.rows;
   }
 
-  static async countTotalAmountArchived(search: string) {
+  static async countTotalAmountArchived(
+    search: string,
+    organizationId: number
+  ) {
     const result = await pool.query(
-      `SELECT COUNT(id) FROM projects \
-      WHERE name ILIKE '%' || $1 || '%' \
-       AND status in ('ended', 'cancelled');`,
-      [search]
+      `SELECT COUNT(p.id) FROM projects p
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE p.name ILIKE '%' || $1 || '%'
+       AND p.status IN ('ended', 'cancelled')
+       AND u.organization_fk = $2;`,
+      [search, organizationId]
     );
     return result.rows[0].count;
   }
 
-  static async countTotalAmountCurrent(search: string) {
+  static async countTotalAmountCurrent(search: string, organizationId: number) {
     const result = await pool.query(
-      `SELECT COUNT(id) FROM projects \
-      WHERE name ILIKE '%' || $1 || '%' \
-       AND status NOT IN ('ended', 'cancelled');`,
-      [search]
+      `SELECT COUNT(p.id) FROM projects p
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE p.name ILIKE '%' || $1 || '%'
+       AND p.status NOT IN ('ended', 'cancelled')
+       AND u.organization_fk = $2;`,
+      [search, organizationId]
     );
     return result.rows[0].count;
   }
@@ -221,13 +230,17 @@ export default class ProjectModel {
     );
   }
 
-  static async getAvailableUsers(projectId: number, search: string) {
+  static async getAvailableUsers(
+    projectId: number,
+    search: string,
+    organizationId: number
+  ) {
     const res = await pool.query(
-      `SELECT DISTINCT u.id AS id, u.first_name || ' ' || u.last_name AS name FROM users u \
-      LEFT JOIN project_participants pp ON u.id = pp.user_id_fk AND pp.project_id_fk = $1 \
-      WHERE pp.project_id_fk IS NULL AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%' \
+      `SELECT DISTINCT u.id AS id, u.first_name || ' ' || u.last_name AS name FROM users u
+      LEFT JOIN project_participants pp ON u.id = pp.user_id_fk AND pp.project_id_fk = $1
+      WHERE pp.project_id_fk IS NULL AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%' AND u.organization_fk = $3
       LIMIT 15;`,
-      [projectId, search]
+      [projectId, search, organizationId]
     );
 
     return res.rows;
@@ -443,29 +456,39 @@ export default class ProjectModel {
     ).rows;
   }
 
-  static async getAvgLength() {
+  static async getAvgLength(organizationId: number) {
     return (
-      await pool.query(`SELECT AVG(EXTRACT(EPOCH FROM (deadline_date - start_date)) / 86400) AS avg_length_days
-      FROM projects;`)
+      await pool.query(
+        `SELECT AVG(EXTRACT(EPOCH FROM (deadline_date - start_date)) / 86400) AS avg_length_days
+      FROM projects
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE u.organization_fk = $1;`,
+        [organizationId]
+      )
     ).rows[0].avg_length_days;
   }
 
-  static async getProjectsPerDay() {
+  static async getProjectsPerDay(organizationId: number) {
     return (
-      await pool.query(`SELECT creation_date::date AS creation_day, COUNT(*) AS project_count FROM projects
-      WHERE status NOT IN ('cancelled', 'ended') AND creation_date + INTERVAL '31 days' > CURRENT_DATE
-      GROUP BY creation_day ORDER BY creation_day;`)
+      await pool.query(
+        `SELECT creation_date::date AS creation_day, COUNT(*) AS project_count FROM projects
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE status NOT IN ('cancelled', 'ended') AND creation_date + INTERVAL '31 days' > CURRENT_DATE AND u.organization_fk = $1
+      GROUP BY creation_day ORDER BY creation_day;`,
+        [organizationId]
+      )
     ).rows;
   }
 
-  static async getProjectsEnded(search: string) {
+  static async getProjectsEnded(search: string, organizationId: number) {
     return (
       await pool.query(
-        `SELECT id, name, description, deadline_date, COUNT(pp.user_id_fk) AS participants FROM projects
-      INNER JOIN project_participants pp ON pp.project_id_fk = id
-      WHERE status = 'ended' AND name ILIKE '%' || $1 || '%'
-      GROUP BY id;`,
-        [search]
+        `SELECT p.id, p.name, p.description, p.deadline_date, COUNT(pp.user_id_fk) AS participants FROM projects p
+      INNER JOIN project_participants pp ON pp.project_id_fk = p.id
+      INNER JOIN users u ON u.id = owner_fk
+      WHERE status = 'ended' AND name ILIKE '%' || $1 || '%' AND u.organization_fk = $2
+      GROUP BY p.id;`,
+        [search, organizationId]
       )
     ).rows;
   }

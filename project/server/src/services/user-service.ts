@@ -26,7 +26,10 @@ class UserService {
       role: u.role,
     }));
 
-    const totalUsers = await UserModel.countTotalAmount(String(search));
+    const totalUsers = await UserModel.countTotalAmount(
+      String(search),
+      organizationId
+    );
     const totalPages = Math.ceil(totalUsers / Number(pageSize));
 
     return { users: usersConverted, totalPages };

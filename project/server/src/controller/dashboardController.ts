@@ -1,12 +1,10 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Response } from "express";
 import UserModel from "../model/userModel";
 import GroupModel from "../model/groupModel";
 import ProjectModel from "../model/projectModel";
-import ProjectController from "./projectController";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import { SafeUser } from "../dtos/userDTO";
 import DBError from "../exceptions/db-error";
-import ProjectService from "../services/project-service";
 import DashboardService from "../services/dashboard-service";
 
 export default class DashboardController {
@@ -25,17 +23,21 @@ export default class DashboardController {
     next: NextFunction
   ) {
     try {
-      const users = await UserModel.countTotalAmount("");
-      const unapprovedUsers = await UserModel.countUnapprovedUsers();
-      const groups = await GroupModel.getTotalNumber();
+      const organizationId = req.user?.organizationId as number;
+      const users = await UserModel.countTotalAmount("", organizationId);
+      const unapprovedUsers = await UserModel.countUnapprovedUsers(
+        organizationId
+      );
+      const groups = await GroupModel.getTotalNumber(organizationId);
       const currentProjects = Number(
-        await ProjectModel.countTotalAmountCurrent("")
+        await ProjectModel.countTotalAmountCurrent("", organizationId)
       );
       const totalProjects =
-        Number(await ProjectModel.countTotalAmountArchived("")) +
-        currentProjects;
+        Number(
+          await ProjectModel.countTotalAmountArchived("", organizationId)
+        ) + currentProjects;
       const avgProjectLength =
-        Math.round((await ProjectModel.getAvgLength()) * 10) / 10;
+        Math.round((await ProjectModel.getAvgLength(organizationId)) * 10) / 10;
 
       // Preparing data for Projects By Statuses chart
       const userId = await DashboardController.#getUserId(req);
@@ -44,7 +46,9 @@ export default class DashboardController {
       );
 
       // Preparing data for Project Creation Timeline chart
-      const projectsTimeline = await ProjectModel.getProjectsPerDay();
+      const projectsTimeline = await ProjectModel.getProjectsPerDay(
+        organizationId
+      );
 
       res.status(200).json({
         general: {

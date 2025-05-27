@@ -79,17 +79,20 @@ class ProjectService {
     search: string,
     sort: string,
     pageSize: number,
-    pageNumber: number
+    pageNumber: number,
+    organizationId: number
   ) {
     const projects = await ProjectModel.getArchived(
       search,
       sort,
       pageSize,
-      pageNumber
+      pageNumber,
+      organizationId
     );
 
     const totalArchived = await ProjectModel.countTotalAmountArchived(
-      String(search)
+      String(search),
+      organizationId
     );
     const totalPages = Math.ceil(totalArchived / Number(pageSize));
 
@@ -125,9 +128,17 @@ class ProjectService {
     }
   }
 
-  static async getAvailableEntities(projectId: number, search: string) {
-    const groups = await GroupModel.getAllSimple(search);
-    const users = await ProjectModel.getAvailableUsers(projectId, search);
+  static async getAvailableEntities(
+    projectId: number,
+    search: string,
+    organizationId: number
+  ) {
+    const groups = await GroupModel.getAllSimple(search, organizationId);
+    const users = await ProjectModel.getAvailableUsers(
+      projectId,
+      search,
+      organizationId
+    );
 
     return [...users, ...groups].sort(
       (a: SimpleEntity, b: SimpleEntity) => Number(a.id) - Number(b.id)
@@ -324,7 +335,11 @@ class ProjectService {
     // }
   }
 
-  static async generateFile(res: Response, params: ReportParams) {
+  static async generateFile(
+    res: Response,
+    params: ReportParams,
+    organizationId: number
+  ) {
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", "attachment; filename=report.pdf");
 
@@ -349,7 +364,8 @@ class ProjectService {
       await ReportingService.processParticipants(
         doc,
         params.id,
-        params.reportType
+        params.reportType,
+        organizationId
       );
     }
 

@@ -10,14 +10,17 @@ export interface Group {
 }
 
 export default class GroupModel {
-  static async getAll(search: string): Promise<Group[]> {
+  static async getAll(
+    search: string,
+    organizationId: number
+  ): Promise<Group[]> {
     const result = await pool.query(
       `SELECT g.id, g.name, g.description, g.last_modified, COUNT(gm.user_id_fk) AS members_number
       FROM groups g
       INNER JOIN group_members gm ON gm.group_id_fk = id
-      WHERE name ILIKE '%' || $1 || '%'
+      WHERE name ILIKE '%' || $1 || '%' AND g.organization_fk = $2
       GROUP BY g.id, g.name, g.description, g.last_modified;`,
-      [search]
+      [search, organizationId]
     );
     return result.rows;
   }
@@ -80,14 +83,18 @@ export default class GroupModel {
     return result.rows;
   }
 
-  static async getNotMembers(id: number, search: string): Promise<Group[]> {
+  static async getNotMembers(
+    id: number,
+    search: string,
+    organizationId: number
+  ): Promise<Group[]> {
     const result = await pool.query(
       `SELECT DISTINCT u.id AS id, u.first_name || ' ' || u.last_name AS name
       FROM users u
       LEFT JOIN group_members gm on u.id = gm.user_id_fk AND gm.group_id_fk = $1
-      WHERE gm.group_id_fk IS NULL AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%'
+      WHERE gm.group_id_fk IS NULL AND u.first_name || ' ' || u.last_name ILIKE '%' || $2 || '%' AND u.organization_fk = $3
       LIMIT 15;`,
-      [id, search]
+      [id, search, organizationId]
     );
     return result.rows;
   }
@@ -141,26 +148,34 @@ export default class GroupModel {
     ]);
   }
 
-  static async createGroup(name: string, description: string) {
+  static async createGroup(
+    name: string,
+    description: string,
+    organizationId: number
+  ) {
     const res = await pool.query(
-      `INSERT INTO groups(name, description, last_modified) VALUES($1, $2, NOW()) RETURNING id;`,
-      [name, description]
+      `INSERT INTO groups(name, description, last_modified, organization_fk) VALUES($1, $2, NOW(), $3) RETURNING id;`,
+      [name, description, organizationId]
     );
 
     return res.rows[0].id;
   }
 
-  static async getAllSimple(search: string) {
+  static async getAllSimple(search: string, organizationId: number) {
     return (
       await pool.query(
-        "SELECT 'group-' || id AS id, name FROM groups WHERE name ILIKE '%' || $1 || '%' LIMIT 10;",
-        [search]
+        "SELECT 'group-' || id AS id, name FROM groups WHERE name ILIKE '%' || $1 || '%' AND organization_fk = $2 LIMIT 10;",
+        [search, organizationId]
       )
     ).rows;
   }
 
-  static async getTotalNumber() {
-    return (await pool.query("SELECT COUNT(*) AS total FROM groups;")).rows[0]
-      .total;
+  static async getTotalNumber(organizationId: number) {
+    return (
+      await pool.query(
+        "SELECT COUNT(*) AS total FROM groups WHERE organization_fk = $1;",
+        [organizationId]
+      )
+    ).rows[0].total;
   }
 }
