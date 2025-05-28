@@ -1,13 +1,13 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./styles.scss";
 import PreparationHeader from "../PreparationHeader";
-import { ProjectFull } from "../../../../models/project";
+import { ProjectFull, ProjectFullId } from "../../../../models/project";
 import { useMouse } from "@uidotdev/usehooks";
 
 export default function PreparationMovableWindow({
   projectData,
 }: {
-  projectData: ProjectFull | undefined;
+  projectData: ProjectFullId | undefined;
 }) {
   const [mouse, mouseRef] = useMouse<HTMLDivElement>();
   const pageRef = useRef<HTMLDivElement>(null); // the window itself

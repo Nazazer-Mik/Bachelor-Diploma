@@ -10,6 +10,7 @@ import { usePopup } from "../CustomHooks/ModalPopup";
 import { CgClose } from "react-icons/cg";
 import DateExtended from "../ModifiedClasses/DateExtended";
 import Check from "../components/SVG/Check";
+import useUsersStore from "../store/usersStore";
 
 export const Route = createFileRoute("/users/$id")({
   component: RouteComponent,
@@ -20,6 +21,8 @@ function RouteComponent() {
   const selfEmail = useAuthStore((state) => state.user?.email) || "";
   const decodedId = URLEncryption.decryptPart(encodedId, selfEmail);
   const navigate = useNavigate({ from: "/users/$id" });
+
+  const fetchUsers = useUsersStore((state) => state.fetchUsers);
 
   const [userData, setUserData] = useState<
     UserDataFull & { approved: boolean }
@@ -43,6 +46,7 @@ function RouteComponent() {
       await $api.post(`/users/${decodedId}/approve`);
       await loadUserData();
       showPopup("User approved! They can now sign in.", "success");
+      await fetchUsers();
     } catch (e) {
       console.log(e);
       showPopup("Unexpected error occured.", "error");

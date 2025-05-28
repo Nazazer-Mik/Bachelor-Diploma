@@ -140,7 +140,7 @@ function HomeComponent() {
         <div className="bottom">
           <div>
             <h3>Number of Projects by Status</h3>
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%">
               <RadarChart
                 cx="50%"
                 cy="50%"
@@ -162,7 +162,7 @@ function HomeComponent() {
           </div>
           <div>
             <h3>Project Creation Timeline</h3>
-            <ResponsiveContainer width="100%" height="100%">
+            <ResponsiveContainer width="100%">
               <AreaChart
                 data={fillMissingDates(projectsTimeline)}
                 margin={{

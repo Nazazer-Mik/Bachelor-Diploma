@@ -79,9 +79,10 @@
     justify-content: space-between;
     flex: 1;
 
+    gap: 25px;
+
     .top {
       width: 100%;
-      height: 15vh;
 
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -98,12 +99,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: 25px;
+      height: 100%;
+
+      flex: 1;
 
       & > div {
         background-color: var(--light-fresh);
         border-radius: 25px;
         box-shadow: 0 0 5px var(--light-shade);
-        height: 60vh;
+        max-height: 63vh;
         padding: 25px 35px;
 
         h3 {

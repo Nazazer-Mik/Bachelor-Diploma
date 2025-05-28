@@ -1,14 +1,17 @@
-import React from "react";
 import "./styles.scss";
-import { ProjectFull } from "../../../../models/project";
+import { ProjectFull, ProjectFullId } from "../../../../models/project";
 import { FaCalendarAlt, FaCalendarCheck, FaChevronLeft } from "react-icons/fa";
 import { useNavigate } from "@tanstack/react-router";
 import { GoLaw } from "react-icons/go";
+import { MdDeleteForever } from "react-icons/md";
+import StyledTooltip from "../../../StyledTooltip";
+import $api from "../../../../http/axios-client";
+import { usePopup } from "../../../../CustomHooks/ModalPopup";
 
 export default function PreparationHeader({
   project,
 }: {
-  project: ProjectFull | undefined;
+  project: ProjectFullId | undefined;
 }) {
   const navigate = useNavigate();
 

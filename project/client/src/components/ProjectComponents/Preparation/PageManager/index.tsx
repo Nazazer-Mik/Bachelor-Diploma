@@ -12,6 +12,7 @@ export default function PageManager({ pages, pageNumber }: Props) {
     <div className="page-manager-contaier">
       {pages.map((p, i) => (
         <motion.div
+          key={i}
           style={{ left: `${(i - pageNumber) * 200}%` }}
           animate={{
             left: `${(i - pageNumber) * 200}%`,
