@@ -96,9 +96,11 @@ function HomeComponent() {
         >
           <h3>{userData?.firstName + " " + userData?.lastName}</h3>
           <UserIcon />
-          <UserProfilePopup
-            menuState={{ visible: menuState[0], setVisible: menuState[1] }}
-          />
+          <div className="popup-container">
+            <UserProfilePopup
+              menuState={{ visible: menuState[0], setVisible: menuState[1] }}
+            />
+          </div>
         </div>
       </div>
       <div className="items-container">
