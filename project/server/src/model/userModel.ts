@@ -70,20 +70,23 @@ export default class UserModel {
     sort: string,
     search: string,
     organizationId: number
-  ): Promise<Omit<User, "organization_fk" | "created">[]> {
+  ): Promise<
+    (Omit<User, "organization_fk" | "created"> & { approved: boolean })[]
+  > {
     const field = sort.toLowerCase().replace(" ", "_");
 
     const orderTypes = ["first_name", "last_name", "created"];
     const order = orderTypes.includes(field) ? field : "id";
 
     const result = await pool.query(
-      `SELECT id, first_name, last_name, role, email_fk FROM users \
-      WHERE (first_name ILIKE $3 || '%' \
-        OR last_name ILIKE $3 || '%' \
-        OR (first_name || ' ' || last_name) ILIKE '%' || $3 || '%') \
+      `SELECT u.id, first_name, last_name, role, email_fk, c.approved AS approved FROM users u
+      INNER JOIN credentials c ON c.email = email_fk
+      WHERE (first_name ILIKE $3 || '%'
+        OR last_name ILIKE $3 || '%'
+        OR (first_name || ' ' || last_name) ILIKE '%' || $3 || '%')
         AND organization_fk = $4
-      ORDER BY ${order} \
-      OFFSET $1 \
+      ORDER BY ${order}
+      OFFSET $1
       LIMIT $2;`,
       [pageSize * (pageNumber - 1), pageSize, search, organizationId]
     );

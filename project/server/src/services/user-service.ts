@@ -24,6 +24,7 @@ class UserService {
       fullName: u.first_name + " " + u.last_name,
       email: u.email_fk,
       role: u.role,
+      approved: u.approved,
     }));
 
     const totalUsers = await UserModel.countTotalAmount(

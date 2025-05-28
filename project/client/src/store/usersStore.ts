@@ -53,6 +53,7 @@ const useUsersStore = create<usersStoreState & usersStoreAction>()(
             row.fullName,
             row.email,
             row.role,
+            row.approved,
           ]);
           set(() => ({ users: convertedList, totalPages: totalPagesNew || 1 }));
         },

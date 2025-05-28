@@ -12,6 +12,7 @@ export interface UserDataTable {
   fullName: string;
   email: string;
   role: string;
+  approved: string;
 }
 
 export interface UserFull extends UserDataSafe {

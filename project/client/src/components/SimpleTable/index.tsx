@@ -4,6 +4,7 @@ import UserIcon from "../SVG/UserIcon";
 import { useNavigate } from "@tanstack/react-router";
 import useAuthStore from "../../store/authStore";
 import URLEncryption from "../../services/url-encryption-service";
+import { Badge, createTheme, ThemeProvider } from "@mui/material";
 
 interface SimpleTableProps {
   headings: string[];
@@ -18,6 +19,14 @@ export default function SimpleTable({
   useInitials,
   idPresent = false,
 }: SimpleTableProps) {
+  const theme = createTheme({
+    palette: {
+      primary: {
+        main: "#00bd9d",
+      },
+    },
+  });
+
   const navigate = useNavigate();
   const wrapHeadings = () => (
     <>
@@ -44,13 +53,21 @@ export default function SimpleTable({
           }
         >
           <td className="logo">
-            {useInitials ? (
-              <div className="initials">
-                <InitAvatar name={row[Number(idPresent)]} />
-              </div>
-            ) : (
-              <UserIcon />
-            )}
+            <ThemeProvider theme={theme}>
+              <Badge
+                variant="dot"
+                color="primary"
+                invisible={Boolean(row[row.length - 1])}
+              >
+                {useInitials ? (
+                  <div className="initials">
+                    <InitAvatar name={row[Number(idPresent)]} />
+                  </div>
+                ) : (
+                  <UserIcon />
+                )}
+              </Badge>
+            </ThemeProvider>
           </td>
           {(idPresent ? row.slice(1, row.length) : row).map((content) => (
             <td key={content}>{content}</td>
