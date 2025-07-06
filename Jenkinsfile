@@ -39,7 +39,7 @@ pipeline {
                 sh "rm -rf /static-output/takeavote-client/*"
                 sh "pwd"
                 sh "ls"
-                sh "cp -r /workspace/TakeAVote-Pipeline/project/client/dist/* /static-output/takeavote-client/"
+                sh "cp -r /project/client/dist/* /static-output/takeavote-client/"
             }
         }
         stage('Deliver') {
