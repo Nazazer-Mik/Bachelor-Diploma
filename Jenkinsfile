@@ -28,15 +28,16 @@ pipeline {
                 }
             }
         }
-        stage('Move Client') {
-            steps {
-                echo "Moving static client files to the local folder..."
-                sh "ls"
-            }
-        }
         stage('Test') {
             steps {
                 echo "Testing... (No tests yet)"
+            }
+        }
+        stage('Deliver Client') {
+            steps {
+                echo "Moving static client files to the local folder..."
+                sh "rm -rf /static-output/takeavote-client/"
+                sh "cp /workspace/TakeAVote-Pipeline/dist/* /static-output/takeavote-client/"
             }
         }
         stage('Deliver') {
