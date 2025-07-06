@@ -28,6 +28,12 @@ pipeline {
                 }
             }
         }
+        stage('Move Client') {
+            steps {
+                echo "Moving static client files to the local folder..."
+                sh "ls"
+            }
+        }
         stage('Test') {
             steps {
                 echo "Testing... (No tests yet)"
