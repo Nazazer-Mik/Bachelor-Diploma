@@ -37,7 +37,9 @@ pipeline {
             steps {
                 echo "Moving static client files to the local folder..."
                 sh "rm -rf /static-output/takeavote-client/*"
-                sh "cp /workspace/TakeAVote-Pipeline/project/client/dist/* /static-output/takeavote-client/"
+                sh "pwd"
+                sh "ls"
+                sh "cp -r /workspace/TakeAVote-Pipeline/project/client/dist/* /static-output/takeavote-client/"
             }
         }
         stage('Deliver') {
