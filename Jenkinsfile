@@ -8,7 +8,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo "Installing dependencies..."
-                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: 'cb053237-58d8-4b53-8684-05c8b7882c4c') {
+                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
                     sh 'npm config ls'
                     sh '''
                     cd ./project/client
