@@ -7,24 +7,26 @@ pipeline {
     stages {
         stage('Install Dependencies') {
             steps {
+                echo "Installing dependencies..."
                 sh '''
                 cd ./project/client
                 npm install
-                npm run build
                 '''
             }
         }
         stage('Build') {
             steps {
-                echo "Building.."
+                echo "Building..."
                 sh '''
-                echo "doing build stuff.."
+                cd ./project/client
+                npm run build
+                ls
                 '''
             }
         }
         stage('Test') {
             steps {
-                echo "Testing.."
+                echo "Testing..."
                 sh '''
                 echo "doing test stuff.."
                 '''
