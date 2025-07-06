@@ -9,7 +9,6 @@ pipeline {
             steps {
                 echo "Installing dependencies..."
                 nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
-                    sh 'npm config ls'
                     sh '''
                     cd ./project/client
                     npm install
@@ -20,27 +19,23 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building..."
-                sh '''
-                cd ./project/client
-                npm run build
-                ls
-                '''
+                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: '312ea7dd-228d-409e-bb73-96a484c7256d') {
+                    sh '''
+                    cd ./project/client
+                    npm run build
+                    ls
+                    '''
+                }
             }
         }
         stage('Test') {
             steps {
-                echo "Testing..."
-                sh '''
-                echo "doing test stuff.."
-                '''
+                echo "Testing... (No tests yet)"
             }
         }
         stage('Deliver') {
             steps {
-                echo 'Deliver....'
-                sh '''
-                echo "doing delivery stuff.."
-                '''
+                echo 'Deliver... (No Deliver yet)'
             }
         }
     }
