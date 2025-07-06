@@ -5,6 +5,15 @@ pipeline {
             }
       }
     stages {
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                cd ./project/client
+                npm install
+                npm run build
+                '''
+            }
+        }
         stage('Build') {
             steps {
                 echo "Building.."
