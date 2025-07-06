@@ -39,6 +39,9 @@ pipeline {
                 sh "rm -rf /static-output/takeavote-client/*"
                 sh "pwd"
                 sh "ls"
+                sh "ls /project"
+                sh "ls /project/client"
+                sh "ls /project/client/dist"
                 sh "cp -r /project/client/dist/* /static-output/takeavote-client/"
             }
         }
