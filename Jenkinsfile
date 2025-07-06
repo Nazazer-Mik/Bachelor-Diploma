@@ -8,10 +8,13 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo "Installing dependencies..."
-                sh '''
-                cd ./project/client
-                npm install
-                '''
+                nodejs(nodeJSInstallationName: 'Default-NodeJS', configId: 'cb053237-58d8-4b53-8684-05c8b7882c4c') {
+                    sh 'npm config ls'
+                    sh '''
+                    cd ./project/client
+                    npm install
+                    '''
+                }
             }
         }
         stage('Build') {
