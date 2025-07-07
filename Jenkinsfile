@@ -39,9 +39,10 @@ pipeline {
                 sh "cp -r project/client/dist/* /static-output/takeavote-client/"
             }
         }
-        stage('Deliver') {
+        stage('Deliver Server & DB') {
             steps {
-                echo 'Deliver... (No Deliver yet)'
+                echo 'Docker Composing server, db and pgadmin...'
+                sh "docker compose up -f project/compose.prod.yml"
             }
         }
     }
