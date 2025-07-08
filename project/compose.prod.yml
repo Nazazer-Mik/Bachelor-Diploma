@@ -6,8 +6,8 @@ services:
       - "3000:3000"
     environment:
       NODE_ENV: production
-      CLIENT_ADDRESS: http://takeavote.naz-homelab.space
-      API_URL: http://api-takeavote.naz-homelab.space
+      CLIENT_ADDRESS: https://takeavote.naz-homelab.space
+      API_URL: https://api-takeavote.naz-homelab.space
     depends_on:
       - postgres
     networks:
