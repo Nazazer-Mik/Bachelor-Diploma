@@ -42,7 +42,8 @@ pipeline {
         stage('Deliver Server & DB') {
             steps {
                 echo 'Docker Composing server, db and pgadmin...'
-                sh "docker compose -f project/compose.prod.yml pull"
+                sh "docker compose -f project/compose.prod.yml down"
+                sh "docker image rm project-backend"
                 sh "docker compose -f project/compose.prod.yml up -d --build"
             }
         }
