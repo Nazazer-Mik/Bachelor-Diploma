@@ -38,12 +38,14 @@ export default class AuthenticationController {
       );
 
       // Registration Part 1 success - continue filling form
+      console.log("Registration Part 1 success - continue filling form");
       if (authData.part === 1) {
         res.send("OK");
         return;
       }
 
       // Registration part 2 - complete process
+      console.log("Registration part 2 - complete process");
       userDTO.organizationId = (
         await OrganizationModel.getByName(userDTO.organizationName)
       ).id;
@@ -52,6 +54,7 @@ export default class AuthenticationController {
       }
 
       // Check if user already exists
+      console.log("Check if user already exists");
       const users = await UserModel.getByEmail(userDTO.email);
       if (users.length > 0) {
         throw ValidationError.InvalidUserField(
@@ -60,10 +63,12 @@ export default class AuthenticationController {
       }
 
       // Prepare password and activation link
+      console.log("Prepare password and activation link");
       const hashedPassword = await bcrypt.hash(userDTO.password, 8);
       const activationLink = crypto.randomUUID();
 
       // Send activation email
+      console.log("Send activation email");
       const mailClient = new MailService();
       await mailClient.sendActivationMail(
         userDTO.email,
@@ -72,6 +77,7 @@ export default class AuthenticationController {
       );
 
       // Insert everything into DB (Transaction)
+      console.log("Insert everything into DB (Transaction)");
       const credentialsDTO = new CredentialsDTO({
         email: userDTO.email,
         hashedPassword,
