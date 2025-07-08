@@ -2,6 +2,8 @@ services:
   backend:
     build: ./server
     container_name: takeavote-server
+    CLIENT_ADDRESS: http://takeavote.naz-homelab.space
+    API_URL: http://api-takeavote.naz-homelab.space
     ports:
       - "3000:3000"
     environment:
