@@ -331,7 +331,8 @@ export default class ProjectModel {
       SELECT po.id AS id, po.title AS title, po.description AS description, v.score AS score \
       FROM votes v \
       INNER JOIN project_options po ON po.id = v.option_id_fk \
-      WHERE project_id_fk = $1 AND v.user_id_fk = $2;`,
+      WHERE project_id_fk = $1 AND v.user_id_fk = $2
+      ORDER BY po.title;`,
       [projectId, userId]
     );
 
