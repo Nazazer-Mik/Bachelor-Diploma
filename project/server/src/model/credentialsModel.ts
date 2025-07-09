@@ -23,7 +23,7 @@ export default class CredentialsModel {
   static async insertOne(c: CredentialsDTO, client: PoolClient) {
     await client.query(
       `INSERT INTO "credentials" ("email", "password", "activation_link") VALUES ($1, $2, $3);`,
-      [c.email, c.hashedPassword, c.activationLink]
+      [c.email.toLowerCase(), c.hashedPassword, c.activationLink]
     );
   }
 

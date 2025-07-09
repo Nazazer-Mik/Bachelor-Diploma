@@ -23,7 +23,7 @@ export default class UserDTO {
   constructor(model: any) {
     this.first_name = model.first_name;
     this.last_name = model.last_name;
-    this.email = model.email || model.email_fk;
+    this.email = (model.email || model.email_fk)?.toLowerCase();
     this.password = model.password;
     this.role = model.role;
     this.organizationName = model.organization;

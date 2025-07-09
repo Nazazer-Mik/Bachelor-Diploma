@@ -52,7 +52,7 @@ export default class AuthenticationController {
       }
 
       // Check if user already exists
-      const users = await UserModel.getByEmail(userDTO.email);
+      const users = await UserModel.getByEmail(userDTO.email.toLowerCase());
       if (users.length > 0) {
         throw ValidationError.InvalidUserField(
           "User with such email already exists."
@@ -73,7 +73,7 @@ export default class AuthenticationController {
 
       // Insert everything into DB (Transaction)
       const credentialsDTO = new CredentialsDTO({
-        email: userDTO.email,
+        email: userDTO.email.toLowerCase(),
         hashedPassword,
         activationLink,
       });

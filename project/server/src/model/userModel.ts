@@ -38,7 +38,7 @@ export default class UserModel {
       [
         user.first_name,
         user.last_name,
-        user.email,
+        user.email.toLowerCase(),
         user.role,
         user.organizationId,
       ]
