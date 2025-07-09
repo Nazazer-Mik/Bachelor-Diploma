@@ -241,9 +241,18 @@ class ProjectService {
       })
     );
 
-    return usersWithNames.filter((u) =>
+    const usersSearched = usersWithNames.filter((u) =>
       u.name.toLowerCase().includes(pageParams.search.toLowerCase())
     );
+
+    const usersSorted = usersSearched.sort((a, b) => {
+      const A = a.name.toUpperCase();
+      const B = b.name.toUpperCase();
+
+      return A.localeCompare(B);
+    });
+
+    return usersSorted;
   }
 
   static async getUserCoefs(projectId: number): Promise<UserWeight[]> {
