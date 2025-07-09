@@ -62,7 +62,7 @@ function RouteComponent() {
             <PlaceholderWrapper itemName="users" contentArray={users}>
               <SimpleTable
                 headings={["Full Name", "Email address", "Role"]}
-                data={users}
+                data={users?.map((u) => u.slice(0, u.length - 1)) as string[][]}
                 useInitials={false}
                 idPresent={true}
               />
