@@ -15,6 +15,7 @@ import PageDTO from "../dtos/pageDTO";
 import ProjectService from "../services/project-service";
 import UserWeightsModel from "../model/userWeightsModel";
 import VotesModel from "../model/votesModel";
+import LogsModel from "../model/logModel";
 
 export default class ProjectController {
   static async #getUserId(req: AuthRequest) {
@@ -156,14 +157,21 @@ export default class ProjectController {
     res: Response,
     next: NextFunction
   ) {
-    try {
-      const user = req.user as SafeUser;
-      const projectData = req.body as Project;
+    const user = req.user as SafeUser;
+    const projectData = req.body as Project;
 
+    try {
       await ProjectService.createProject(user, projectData);
+
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} created new project: ${projectData.name}.`
+      );
 
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at creating new project: ${projectData.name}.`
+      );
       next(e);
     }
   }
@@ -197,8 +205,16 @@ export default class ProjectController {
 
       await ProjectService.deleteMembers(projectId, userIdsToDelete);
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### removed ${userIdsToDelete.length} members from project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at removing members from project.`
+      );
       next(e);
     }
   }
@@ -236,8 +252,16 @@ export default class ProjectController {
       await ProjectController.#checkUserOwner(projectId, userId);
       await ProjectService.addMembers(projectId, entities);
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### added ${entities.length} members to project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at adding members to project.`
+      );
       next(e);
     }
   }
@@ -254,8 +278,16 @@ export default class ProjectController {
       await ProjectController.#checkUserOwner(projectId, userId);
       await ProjectService.updateMember(projectId, newData);
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### update member's (ID: ${newData.userId}) weight in project with ID ${projectId} to be ${newData.weight}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at adjusting weight of member in project.`
+      );
       next(e);
     }
   }
@@ -274,8 +306,16 @@ export default class ProjectController {
 
       await ProjectService.deleteProject(projectId, project);
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### deleted the project: ${project.name}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at deleting the project.`
+      );
       next(e);
     }
   }
@@ -291,8 +331,16 @@ export default class ProjectController {
 
       await ProjectService.publishProject(projectId);
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### published the project: ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at publishing the project.`
+      );
       next(e);
     }
   }
@@ -329,8 +377,16 @@ export default class ProjectController {
 
       await UserWeightsModel.updateUserWeight(projectId, userId, id, weight);
 
+      await LogsModel.createLog(
+        userId,
+        `User ### updated another user's (ID: ${id}) weight for the project '${projectId}.' to be ${weight}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User failed at updating user's weight for project.`
+      );
       next(e);
     }
   }
@@ -351,8 +407,16 @@ export default class ProjectController {
         await ProjectModel.updateProjectStatus(projectId, "voting");
       }
 
+      await LogsModel.createLog(
+        userId,
+        `User ### submitted weight for the project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User failed at submitting weights for project.`
+      );
       next(e);
     }
   }
@@ -373,8 +437,16 @@ export default class ProjectController {
         optionData.description
       );
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### added option to the project with ID ${projectId}: ${optionData.title}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at adding option to the project.`
+      );
       next(e);
     }
   }
@@ -407,8 +479,16 @@ export default class ProjectController {
 
       await ProjectModel.deleteOption(projectId, Number(id));
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### removed option (ID: ${id}) from the project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at deleting option from the project.`
+      );
       next(e);
     }
   }
@@ -444,8 +524,16 @@ export default class ProjectController {
 
       await VotesModel.updateVote(userId, data.id, data.score);
 
+      await LogsModel.createLog(
+        userId,
+        `User ### updated vote (ID: ${data.id}) for the project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User failed at updating the vote for the project.`
+      );
       next(e);
     }
   }
@@ -464,8 +552,16 @@ export default class ProjectController {
         await ProjectModel.updateProjectStatus(projectId, "ended");
       }
 
+      await LogsModel.createLog(
+        userId,
+        `User ### submitted votes for the project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User failed at submitting votes for the project.`
+      );
       next(e);
     }
   }
@@ -481,8 +577,16 @@ export default class ProjectController {
 
       await ProjectModel.updateProjectStatus(projectId, "cancelled");
 
+      await LogsModel.createLog(
+        userId,
+        `Owner ### cancelled the project with ID ${projectId}.`
+      );
+
       res.send("OK");
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `Owner failed at canceling the project.`
+      );
       next(e);
     }
   }
@@ -571,8 +675,15 @@ export default class ProjectController {
     try {
       const organizationId = req.user?.organizationId as number;
       const params = req.query as unknown as ReportParams;
+
+      await LogsModel.createLogAnonymous(
+        `User ${req.user?.email} is generating report for the project with ID ${params.id}.`
+      );
       ProjectService.generateFile(res, params, organizationId);
     } catch (e) {
+      await LogsModel.createLogAnonymous(
+        `User failed at generating report for the project.`
+      );
       next(e);
     }
   }

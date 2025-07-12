@@ -7,6 +7,7 @@ import { SafeUser } from "../dtos/userDTO";
 import PrivilegesChecker from "../services/privileges-service";
 import DBError from "../exceptions/db-error";
 import GroupService from "../services/group-service";
+import LogsModel from "../model/logModel";
 
 export default class GroupController {
   static #getGroupId(req: AuthRequest) {
@@ -44,9 +45,10 @@ export default class GroupController {
   }
 
   static async createOne(req: AuthRequest, res: Response, next: NextFunction) {
+    const { name, description } = req.body;
+    const user = req.user as AuthFullUser;
+
     try {
-      const { name, description } = req.body;
-      const user = req.user as AuthFullUser;
       const userId = await GroupController.#getUserId(user);
 
       if (!name || !description) {
@@ -60,9 +62,14 @@ export default class GroupController {
         user.organizationId
       );
 
+      await LogsModel.createLog(userId, `User ### created new group: ${name}.`);
+
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at creating new group: ${name}.`
+      );
       next(e);
     }
   }
@@ -108,9 +115,10 @@ export default class GroupController {
   }
 
   static async addMembers(req: AuthRequest, res: Response, next: NextFunction) {
+    const user = req.user as SafeUser;
+
     try {
       const groupId = GroupController.#getGroupId(req);
-      const user = req.user as SafeUser;
       const userId = await GroupController.#getUserId(user);
       const usersToAdd = req.body.users as string[];
       const privileges = Boolean(req.body.privileges);
@@ -127,9 +135,17 @@ export default class GroupController {
 
       await GroupService.addMembers(groupId, usersToAdd, privileges);
 
+      await LogsModel.createLog(
+        userId,
+        `User ### added ${membersNumber} new members to the group with ID ${groupId}.`
+      );
+
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at adding new member to the group.`
+      );
       next(e);
     }
   }
@@ -139,9 +155,10 @@ export default class GroupController {
     res: Response,
     next: NextFunction
   ) {
+    const user = req.user as SafeUser;
+
     try {
       const groupId = GroupController.#getGroupId(req);
-      const user = req.user as SafeUser;
       const userId = await GroupController.#getUserId(user);
 
       await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
@@ -152,44 +169,69 @@ export default class GroupController {
 
       await GroupService.deleteMembers(groupId, userIdsToDelete);
 
+      await LogsModel.createLog(
+        userId,
+        `User ### removed ${userIdsToDelete.length} members from the group with ID ${groupId}.`
+      );
+
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at removing members from group.`
+      );
       next(e);
     }
   }
 
   static async updateOne(req: AuthRequest, res: Response, next: NextFunction) {
+    const user = req.user as SafeUser;
+    const updateField = req.body.type;
+    const updateValue = req.body[updateField];
+
     try {
       const groupId = GroupController.#getGroupId(req);
-      const user = req.user as SafeUser;
       const userId = await GroupController.#getUserId(user);
 
       await PrivilegesChecker.checkGroupPrivileges(groupId, userId);
 
-      const updateField = req.body.type;
-      const updateValue = req.body[updateField];
-
       await GroupService.updateOne(groupId, updateField, updateValue);
+
+      await LogsModel.createLog(
+        userId,
+        `User ### updated field ${updateField} of the group with ID ${groupId}.`
+      );
 
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at updating field ${updateField} of the group.`
+      );
       next(e);
     }
   }
 
   static async deleteOne(req: AuthRequest, res: Response, next: NextFunction) {
+    const user = req.user as SafeUser;
+
     try {
       const groupId = GroupController.#getGroupId(req);
-      const user = req.user as SafeUser;
       const userId = await GroupController.#getUserId(user);
 
       await GroupService.deleteOne(groupId, userId);
 
+      await LogsModel.createLog(
+        userId,
+        `User ### removed group with ID ${groupId}.`
+      );
+
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLogAnonymous(
+        `User ${user.email} failed at removing the group.`
+      );
       next(e);
     }
   }
