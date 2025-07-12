@@ -11,6 +11,7 @@ import CredentialsModel, { Credentials } from "../model/credentialsModel";
 import ApiError from "../exceptions/api-error";
 import MailService from "../services/mail-service";
 import { AuthRequest } from "../middlewares/auth-middleware";
+import LogsModel from "../model/logModel";
 
 export interface UserInput {
   first_name: string;
@@ -28,8 +29,20 @@ interface RegistrerReq {
 
 export default class AuthenticationController {
   static async registerUser(req: Request, res: Response, next: NextFunction) {
+    const logReg = async (authData: RegistrerReq, success: boolean) => {
+      const userData = authData.userData;
+      await LogsModel.createLogAnonymous(
+        `Client ${userData.first_name} ${
+          userData.last_name
+        } with email address ${userData.email} ${
+          success ? "completed" : "failed"
+        } part ${authData.part} of registration.`
+      );
+    };
+
+    const authData: RegistrerReq = req.body;
+
     try {
-      const authData: RegistrerReq = req.body;
       const userDTO: UserDTO = new UserDTO(authData.userData);
 
       CredentialsValidatorService.checkUserRegistrationData(
@@ -39,6 +52,7 @@ export default class AuthenticationController {
 
       // Registration Part 1 success - continue filling form
       if (authData.part === 1) {
+        await logReg(authData, true);
         res.send("OK");
         return;
       }
@@ -79,9 +93,12 @@ export default class AuthenticationController {
       });
       await UserModel.insertFullUser(userDTO, credentialsDTO);
 
+      await logReg(authData, true);
+
       res.send("OK");
     } catch (e) {
       console.log("Registration Error: " + e);
+      await logReg(authData, false);
 
       if (e instanceof Error) {
         console.log(e.name);
@@ -93,9 +110,9 @@ export default class AuthenticationController {
   }
 
   static async loginUser(req: Request, res: Response, next: NextFunction) {
-    try {
-      const credentialsDTO = new CredentialsDTO(req.body);
+    const credentialsDTO = new CredentialsDTO(req.body);
 
+    try {
       // Validate format
       CredentialsValidatorService.checkUserLoginData(credentialsDTO);
 
@@ -141,6 +158,10 @@ export default class AuthenticationController {
       const tokens = await TokenService.generateTokens(userDTO.toSafe());
       await TokenService.saveToken(credentialsDTO.email, tokens.refreshToken);
 
+      await LogsModel.createLogAnonymous(
+        `${userDTO.first_name} ${userDTO.last_name} (${userDTO.email}) logged in to the portal.`
+      );
+
       res.cookie("refreshToken", tokens.refreshToken, {
         httpOnly: true,
         maxAge: 1000 * 3600 * 24 * 7,
@@ -151,38 +172,54 @@ export default class AuthenticationController {
         .json({ userData: userDTO.toSafe(), accessToken: tokens.accessToken });
     } catch (e) {
       console.log("Login Error: " + e);
+      await LogsModel.createLogAnonymous(
+        `User ${credentialsDTO.email} failed to log in to online portal.`
+      );
       next(e);
     }
   }
 
   static async logoutUser(req: AuthRequest, res: Response, next: NextFunction) {
-    try {
-      const email = req.user?.email;
+    const email = req.user?.email;
 
+    try {
       if (email) {
         await TokenService.removeToken(email);
       }
+      await LogsModel.createLogAnonymous(
+        `User ${email} logged out of online portal.`
+      );
 
       res.send("OK");
     } catch (e) {
       console.log("Logout Error: " + e);
+      await LogsModel.createLogAnonymous(
+        `User ${email} failed to log out of online portal.`
+      );
       next(e);
     }
   }
 
   static async activateUser(req: Request, res: Response, next: NextFunction) {
-    try {
-      const activationLink = req.params.link as string;
+    const activationLink = req.params.link as string;
 
+    try {
       if (!activationLink) {
         throw ApiError.InvalidActivationLink();
       }
 
       await CredentialsModel.activateUser(activationLink);
 
+      await LogsModel.createLogAnonymous(
+        `User activated account with link ${activationLink}.`
+      );
+
       res.redirect(process.env.CLIENT_ADDRESS + "/login");
     } catch (e) {
       console.log("Logout Error: " + e);
+      await LogsModel.createLogAnonymous(
+        `User failed to activate account with link ${activationLink}.`
+      );
       next(e);
     }
   }
@@ -231,10 +268,10 @@ export default class AuthenticationController {
     res: Response,
     next: NextFunction
   ) {
-    try {
-      const type = req.body.type;
-      const user = req.user;
+    const type = req.body.type;
+    const user = req.user;
 
+    try {
       if (!user) {
         throw ApiError.UnauthorizedError();
       }
@@ -246,11 +283,19 @@ export default class AuthenticationController {
 
           const encryptedPassword = await bcrypt.hash(newPassword, 8);
           await CredentialsModel.updatePassword(user.email, encryptedPassword);
+          await LogsModel.createLog(
+            user.id,
+            `User ### has changed their password.`
+          );
           break;
         case "role":
           const newRole = req.body.role;
           CredentialsValidatorService.checkRole(newRole);
           await CredentialsModel.updateRole(user.email, newRole);
+          await LogsModel.createLog(
+            user.id,
+            `User ### has changed their role.`
+          );
           break;
         case "email":
           const newEmail = req.body.email;
@@ -264,6 +309,11 @@ export default class AuthenticationController {
 
           const tokens = await TokenService.generateTokens(userDTO.toSafe());
           await TokenService.saveToken(newEmail, tokens.refreshToken);
+
+          await LogsModel.createLog(
+            user.id,
+            `User ### has changed their email.`
+          );
 
           res.cookie("refreshToken", tokens.refreshToken, {
             httpOnly: true,
@@ -280,12 +330,21 @@ export default class AuthenticationController {
             newFirstName,
             newLastName
           );
+
+          await LogsModel.createLog(
+            user.id,
+            `User ### has changed their name.`
+          );
           break;
       }
 
       res.send("OK");
     } catch (e) {
       console.log("Change Error: " + e);
+      await LogsModel.createLog(
+        user?.id as number,
+        `User ### has failed to change their ${type}.`
+      );
       next(e);
     }
   }

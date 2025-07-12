@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import MailService from "../services/mail-service";
 import { AuthRequest } from "../middlewares/auth-middleware";
 import { SafeUser } from "../dtos/userDTO";
+import LogsModel from "../model/logModel";
 
 interface InputData {
   subject: string;
@@ -11,7 +12,7 @@ interface InputData {
 
 export default class SupportController {
   static async sendSupportEmail(
-    req: Request,
+    req: AuthRequest,
     res: Response,
     next: NextFunction
   ) {
@@ -27,9 +28,17 @@ export default class SupportController {
         userData
       );
 
+      await LogsModel.createLog(
+        req.user?.id as number,
+        `User ### sent support request.`
+      );
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLog(
+        req.user?.id as number,
+        `There was an issue sending support request by user ###.`
+      );
       next(e);
     }
   }

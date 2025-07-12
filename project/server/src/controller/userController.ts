@@ -5,6 +5,7 @@ import { AuthRequest } from "../middlewares/auth-middleware";
 import ApiError from "../exceptions/api-error";
 import DBError from "../exceptions/db-error";
 import UserService from "../services/user-service";
+import LogsModel from "../model/logModel";
 
 export default class UserController {
   static async getAll(req: AuthRequest, res: Response, next: NextFunction) {
@@ -68,9 +69,17 @@ export default class UserController {
 
       await UserService.approveUser(userData[0]);
 
+      await LogsModel.createLog(
+        req.user?.id as number,
+        `User ${userData[0].first_name} ${userData[0].last_name} (${userData[0].id}) was approved by ###.`
+      );
       res.send("OK");
     } catch (e) {
       console.log(e);
+      await LogsModel.createLog(
+        req.user?.id as number,
+        `There was an error approving user with ID ${req.params.id} by ###.`
+      );
       next(e);
     }
   }
