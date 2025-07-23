@@ -5,7 +5,7 @@ import { routeTree } from "./routeTree.gen";
 import PopupProvider from "./CustomHooks/ModalPopup";
 
 // import { HeroUIProvider } from "@heroui/react";
-
+//
 // Set up a Router instance
 const router = createRouter({
   routeTree,
