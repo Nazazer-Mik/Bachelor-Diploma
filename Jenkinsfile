@@ -43,7 +43,7 @@ pipeline {
             steps {
                 echo 'Docker Composing server, db and pgadmin...'
                 sh "docker compose -f project/compose.prod.yml down"
-                sh "docker image rm project-backend"
+                sh "docker image rm project-backend || true"
                 sh "docker compose -f project/compose.prod.yml up -d --build"
             }
         }
